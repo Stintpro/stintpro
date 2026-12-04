@@ -4,6 +4,14 @@
     "api/ai-engineer.js": { "maxDuration": 30 },
     "api/apex-proxy.js": { "maxDuration": 15 }
   },
+  "redirects": [
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [{ "type": "host", "value": "stintpro.vercel.app" }],
+      "destination": "https://stintpro.112030.es/:path",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
