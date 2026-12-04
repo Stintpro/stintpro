@@ -6,6 +6,12 @@
   },
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "stintpro.vercel.app" }],
+      "destination": "https://stintpro.112030.es/",
+      "permanent": true
+    },
+    {
       "source": "/:path((?!api/).*)",
       "has": [{ "type": "host", "value": "stintpro.vercel.app" }],
       "destination": "https://stintpro.112030.es/:path",
