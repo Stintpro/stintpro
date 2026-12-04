@@ -110,7 +110,8 @@ function createServer({
 const app = express();
 app.use(express.json());
 const ALLOWED_ORIGINS = new Set([
-  'https://stintpro.vercel.app',
+  'https://stintpro.112030.es',
+  'https://stintpro.vercel.app', // dominio anterior: se mantiene mientras redirija
   'http://localhost:3000',
   'http://localhost:5173',
   'http://localhost:8080',

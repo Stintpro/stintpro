@@ -501,7 +501,7 @@ async function _autoDetectPort(slug) {
   if (!portInput) return;
   try {
     // apex-timing.com no manda CORS → se pasa por nuestro proxy (api/apex-proxy.js)
-    const res=await fetch('https://stintpro.vercel.app/api/apex-proxy', {
+    const res=await fetch(APEX_PROXY_URL, { // definida en apex-connector.js
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'config', slug }),

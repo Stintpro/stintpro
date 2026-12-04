@@ -2,9 +2,13 @@
 // Wrapper browser sobre ApexProtocol (src/apex-protocol.js).
 // Responsabilidades: WebSocket, grid HTML (DOMParser), ApexClock, comentarios.
 
-// URL absoluta a propósito: la usan tanto la web (stintpro.vercel.app) como
-// la app Electron (origen file://), que no puede resolver rutas relativas.
-const APEX_PROXY_URL = 'https://stintpro.vercel.app/api/apex-proxy';
+// En la web, ruta relativa: vale en cualquier dominio (stintpro.112030.es,
+// stintpro.vercel.app, previews) y cumple la CSP connect-src 'self'.
+// La app Electron (origen file://, deprecada) no resuelve rutas relativas:
+// va al dominio de producción.
+const APEX_PROXY_URL = (typeof location !== 'undefined' && /^https?:$/.test(location.protocol))
+  ? '/api/apex-proxy'
+  : 'https://stintpro.112030.es/api/apex-proxy';
 
 // Respaldo si el WebSocket no conecta (va a un puerto poco habitual que una red
 // puede bloquear): live_ajax.php sirve las mismas líneas por HTTPS normal, con
