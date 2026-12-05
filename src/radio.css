@@ -4,11 +4,34 @@
   --bg: #08090a; --cell: #141518; --line: #2a2c31; --text: #ffffff; --muted: #a3a7b0;
   --red: #d32f2f; --orange: #ff8a00; --blue: #1e5bff; --green: #22c55e; --amber: #fbbf24;
   --tap: 56px; --gap: 8px;
+  /* Tokens del cristal (los de styles.css y 112030.es); el material está en glass.css */
+  --glass-a: rgba(31,36,43,.50); --glass-b: rgba(12,15,20,.54);
+  --glass-blur: 18px; --glass-sat: 200%; --glass-bright: 122%;
+  --glass-edge: rgba(255,255,255,.34); --glass-edge-low: rgba(255,255,255,.07);
+  --glass-border: rgba(255,255,255,.19);
+  --glass-shadow: 0 16px 38px rgba(0,0,0,.52);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
   font: 16px/1.3 -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif; }
-body { overscroll-behavior: none; }
+body { overscroll-behavior: none; isolation: isolate; }
+
+/* Foto de fondo SOLO en entrar y elegir kart, como en 112030.es. En la pantalla
+   de mandar mensajes no: ahí manda el contraste a pleno sol (fondo opaco). */
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before { background: url('fondos/radio.jpg') 55% 50% / cover no-repeat; opacity: .34;
+  filter: saturate(.7) contrast(.95); animation: radio-foto 2.6s ease both; }
+body::after { background: linear-gradient(180deg, rgba(8,9,10,.62) 0%, rgba(8,9,10,.30) 38%, rgba(8,9,10,.45) 70%, rgba(8,9,10,.85) 100%); }
+body:has(#v-radio:not([hidden]))::before, body:has(#v-radio:not([hidden]))::after { display: none; }
+@keyframes radio-foto { from { opacity: 0; transform: scale(1.06); } to { opacity: .34; transform: scale(1); } }
+.marca { margin-top: 18px; }
+.marca h1 { font-family: 'Special Elite', ui-monospace, monospace; font-weight: 400; font-size: 44px; line-height: .95; letter-spacing: .02em; margin: 0; }
+.marca h1 span { color: #F5A623; }
+.marca p { margin: 8px 0 0; color: var(--muted); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; }
+.paso { font-size: 22px; margin: 6px 0 0; }
+/* Formularios de entrar y elegir kart: cristal de glass.css (.sp-glass); aquí forma y borde */
+.form.sp-glass { padding: 18px; border-radius: 18px; border: .5px solid var(--glass-border); }
+.pie { font-family: 'Special Elite', ui-monospace, monospace; font-size: 12.5px; color: var(--muted); opacity: .75; text-align: center; margin: auto 0 0; }
 #app { max-width: 430px; margin: 0 auto; min-height: 100%;
   padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 12px); }
 .view { display: flex; flex-direction: column; gap: 12px; min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px); }
@@ -54,4 +77,4 @@ button:disabled { opacity: .35; }
 .free { display: grid; grid-template-columns: 1fr auto; gap: var(--gap); align-items: center; }
 .free input { grid-column: 1 / -1; text-transform: uppercase; }
 .count { color: var(--muted); font-size: 13px; }
-@media (prefers-reduced-motion: reduce) { button:active:not(:disabled) { transform: none; } }
+@media (prefers-reduced-motion: reduce) { button:active:not(:disabled) { transform: none; } body::before { animation: none; } }

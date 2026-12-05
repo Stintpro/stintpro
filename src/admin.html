@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>StintPro — Admin</title>
   <link rel="icon" href="logo.png"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <meta name="theme-color" content="#07090F"/>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
   <script src="firebase-config.js"></script>
@@ -13,39 +14,56 @@
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
-      --bg:#080809;--bg-card:#0f0f12;--bg-raised:#18181e;
-      --border:rgba(255,255,255,0.06);--border-md:rgba(255,255,255,0.11);
-      --text-1:#f2f2f6;--text-2:#8888a0;--text-3:#444458;
+      --bg:#07090F;--bg-card:#0f121a;--bg-raised:rgba(255,255,255,0.05);
+      --border:rgba(255,255,255,0.08);--border-md:rgba(255,255,255,0.19);
+      --text-1:#f0f0f4;--text-2:#b8b8cc;--text-3:#9aa5b4;
+      --amber:#F5A623;--amber-ink:#1a1206;
       --green:#3ddb6f;--green-dim:rgba(61,219,111,0.1);--green-glow:rgba(61,219,111,0.2);
+      /* Tokens del cristal (los de styles.css y 112030.es); el material está en glass.css */
+      --glass-a:rgba(31,36,43,.50);--glass-b:rgba(12,15,20,.54);
+      --glass-blur:28px;--glass-sat:200%;--glass-bright:122%;
+      --glass-denso-a:rgba(22,26,32,.86);--glass-denso-b:rgba(7,9,13,.90);--glass-denso-blur:28px;
+      --glass-edge:rgba(255,255,255,.34);--glass-edge-low:rgba(255,255,255,.07);
+      --glass-border:rgba(255,255,255,.19);
+      --glass-shadow:0 16px 38px rgba(0,0,0,.52);
+      --depth-warm:rgba(245,166,35,.13);--depth-cool:rgba(120,170,255,.11);
       --red:#e85555;--red-dim:rgba(232,85,85,0.1);
       --blue:#F5A623;--purple:#c084fc;--orange:#f09040;
     }
-    body{background:var(--bg);color:var(--text-1);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+    body{background:var(--bg);color:var(--text-1);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+
+    /* Fondo: foto propia apagada + degradado, como en 112030.es */
+    .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+    .bg i{position:absolute;inset:0;background:url('fondos/admin.jpg') 42% 55%/cover no-repeat;opacity:0;transform:scale(1.06);filter:saturate(.7) contrast(.95);transition:opacity 2.6s ease,transform 16s linear}
+    .bg i.on{opacity:.34;transform:scale(1)}
+    .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 42% at 12% 0%,var(--depth-warm),transparent 70%),radial-gradient(70% 52% at 95% 100%,var(--depth-cool),transparent 70%),linear-gradient(180deg,rgba(7,9,15,.62) 0%,rgba(7,9,15,.30) 38%,rgba(7,9,15,.45) 70%,rgba(7,9,15,.85) 100%)}
+    #appNav,#appLayout{position:relative;z-index:1}
 
     /* NAV */
-    nav{display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:56px;background:var(--bg-card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
-    .nav-logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--text-1);text-decoration:none}
-    .nav-logo .ac{color:var(--green)}
-    .nav-badge{font-size:10px;font-weight:600;background:rgba(192,132,252,.15);color:var(--purple);border:1px solid rgba(192,132,252,.3);padding:2px 8px;border-radius:100px;letter-spacing:.05em}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:60px;border-bottom:.5px solid var(--glass-border);position:sticky;top:0;z-index:100}
+    .nav-logo{display:flex;align-items:center;gap:10px;font-family:'Special Elite','JetBrains Mono',monospace;font-size:26px;font-weight:400;line-height:1;letter-spacing:.02em;color:var(--text-1);text-decoration:none}
+    .nav-logo .ac{color:var(--amber)}
+    .nav-badge{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;background:rgba(192,132,252,.15);color:var(--purple);border:1px solid rgba(192,132,252,.3);padding:2px 8px;border-radius:100px;letter-spacing:.05em}
     .nav-r{display:flex;align-items:center;gap:8px}
     .nav-user{font-size:13px;color:var(--text-2)}
-    .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;text-decoration:none;border:none}
-    .btn-g{background:transparent;color:var(--text-2);border:1px solid var(--border)}
-    .btn-g:hover{color:var(--text-1);border-color:var(--border-md)}
-    .btn-p{background:var(--green);color:#050905;font-weight:700}
-    .btn-p:hover{background:#4deb7f}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;text-decoration:none;border:none}
+    .btn-g{background:rgba(12,15,20,.45);color:var(--text-2);border:.5px solid var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+    .btn-g:hover{color:var(--text-1);border-color:rgba(245,166,35,.55)}
+    .btn-p{background:var(--amber);color:var(--amber-ink);font-weight:600;box-shadow:0 6px 18px rgba(245,166,35,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+    .btn-p:hover{opacity:.9}
+    .btn:focus-visible,.sb-link:focus-visible,.nav-logo:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
     .btn-d{background:var(--red-dim);color:var(--red);border:1px solid rgba(232,85,85,.2)}
     .btn-d:hover{background:rgba(232,85,85,.2)}
     .btn-sm{padding:4px 10px;font-size:12px;border-radius:5px}
 
     /* LAYOUT */
     .layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 56px)}
-    .sidebar{background:var(--bg-card);border-right:1px solid var(--border);padding:20px 0}
+    .sidebar{border-right:.5px solid var(--glass-border);padding:20px 0}
     .sb-section{padding:0 12px;margin-bottom:4px}
     .sb-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:8px 12px 4px}
     .sb-link{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--text-2);cursor:pointer;transition:all .12s;text-decoration:none;border:none;background:transparent;width:100%;text-align:left}
     .sb-link:hover{background:var(--bg-raised);color:var(--text-1)}
-    .sb-link.active{background:var(--bg-raised);color:var(--text-1)}
+    .sb-link.active{background:rgba(245,166,35,.10);color:var(--text-1);box-shadow:inset 2px 0 0 var(--amber)}
     .sb-link .icon{font-size:16px;width:20px;text-align:center}
     .sb-back{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;color:var(--text-3);cursor:pointer;text-decoration:none;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:16px}
     .sb-back:hover{color:var(--text-2)}
@@ -59,13 +77,13 @@
 
     /* STATS ROW */
     .stats-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:28px}
-    .stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px 20px}
-    .stat-val{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;line-height:1;margin-bottom:4px}
+    .stat-card{border:.5px solid var(--glass-border);border-radius:18px;padding:16px 20px}
+    .stat-val{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:500;line-height:1;margin-bottom:4px}
     .stat-label{font-size:12px;color:var(--text-3)}
 
     /* TABLE */
-    .table-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-    .table-head{display:grid;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--bg-raised)}
+    .table-wrap{border:.5px solid var(--glass-border);border-radius:18px;overflow:hidden}
+    .table-head{display:grid;padding:10px 16px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.04)}
     .table-row{display:grid;padding:12px 16px;border-bottom:1px solid var(--border);align-items:center;transition:background .1s}
     .table-row:last-child{border-bottom:none}
     .table-row:hover{background:rgba(255,255,255,.025)}
@@ -81,12 +99,12 @@
 
     .role-badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.04em}
     .role-admin{background:rgba(192,132,252,.15);color:var(--purple);border:1px solid rgba(192,132,252,.25)}
-    .role-user{background:rgba(245,166,35,.1);color:var(--blue);border:1px solid rgba(245,166,35,.2)}
+    .role-user{background:rgba(245,166,35,.1);color:var(--amber);border:1px solid rgba(245,166,35,.2)}
 
     /* MODAL */
     .overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
     .overlay.open{opacity:1;pointer-events:all}
-    .modal{background:var(--bg-card);border:1px solid var(--border-md);border-radius:16px;padding:32px;width:100%;max-width:420px;position:relative;transform:scale(.96) translateY(6px);transition:transform .2s cubic-bezier(.34,1.56,.64,1);box-shadow:0 40px 80px rgba(0,0,0,.7)}
+    .modal{border:.5px solid var(--glass-border);border-radius:18px;padding:32px;width:100%;max-width:420px;position:relative;transform:scale(.96) translateY(6px);transition:transform .2s cubic-bezier(.34,1.56,.64,1);box-shadow:0 40px 80px rgba(0,0,0,.7)}
     .overlay.open .modal{transform:scale(1) translateY(0)}
     .modal-close{position:absolute;top:12px;right:12px;width:28px;height:28px;background:var(--bg-raised);border:1px solid var(--border);border-radius:50%;color:var(--text-2);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center}
     .modal-close:hover{color:var(--text-1)}
@@ -94,9 +112,9 @@
     .modal-desc{font-size:13px;color:var(--text-2);margin-bottom:24px}
     .form-group{margin-bottom:14px}
     .form-group label{display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:6px}
-    .form-group input,.form-group select{width:100%;background:var(--bg-raised);border:1px solid var(--border-md);border-radius:8px;color:var(--text-1);font-family:'DM Sans',sans-serif;font-size:14px;padding:9px 12px;outline:none;transition:border-color .15s}
-    .form-group input:focus,.form-group select:focus{border-color:var(--green)}
-    .form-group select option{background:var(--bg-raised)}
+    .form-group input,.form-group select{width:100%;background:rgba(7,9,15,.45);border:.5px solid var(--glass-border);border-radius:10px;color:var(--text-1);font-family:'Inter',sans-serif;font-size:14px;padding:9px 12px;outline:none;transition:border-color .15s}
+    .form-group input:focus,.form-group select:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,166,35,.16)}
+    .form-group select option{background:#151a21}
     .form-group input::placeholder{color:var(--text-3)}
     .modal-actions{display:flex;gap:8px;margin-top:20px;justify-content:flex-end}
     .modal-err{font-size:12px;color:var(--red);margin-top:8px;min-height:18px}
@@ -114,16 +132,21 @@
     .toast.err{border-color:rgba(232,85,85,.3);color:var(--red)}
 
     /* AUTH SCREEN */
+    .pie{font-family:'Special Elite','JetBrains Mono',monospace;font-size:12.5px;color:var(--text-3);opacity:.75;margin-top:36px}
+    @media (max-width:640px){:root{--glass-blur:18px;--glass-denso-blur:18px}}
+    @media (prefers-reduced-motion:reduce){*{transition:none!important}}
     #authScreen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:999;font-size:14px;color:var(--text-3)}
   </style>
+  <link rel="stylesheet" href="glass.css"/>
 </head>
 <body>
 
 <div id="authScreen">Verificando acceso…</div>
+<div class="bg" aria-hidden="true"><i id="bg-foto"></i></div>
 
-<nav id="appNav" style="display:none">
+<nav id="appNav" class="sp-glass" style="display:none">
   <a class="nav-logo" href="hub.html">
-    Stint<span class="ac">Pro</span>
+    <span>STINTPRO<span class="ac">.</span></span>
     <span class="nav-badge">ADMIN</span>
   </a>
   <div class="nav-r">
@@ -136,7 +159,7 @@
 
 <div class="layout" id="appLayout" style="display:none">
   <!-- SIDEBAR -->
-  <aside class="sidebar">
+  <aside class="sidebar sp-glass">
     <a href="hub.html" class="sb-back">← Volver al hub</a>
     <div class="sb-section">
       <div class="sb-label">Gestión</div>
@@ -165,7 +188,7 @@
         </div>
       </div>
       <div class="stats-row" id="userStats"></div>
-      <div class="table-wrap tbl-users">
+      <div class="table-wrap tbl-users sp-glass">
         <div class="table-head">
           <span>Email</span><span>Nombre</span><span>Rol</span><span>Creado</span><span style="text-align:right">Acciones</span>
         </div>
@@ -185,9 +208,9 @@
       <div style="max-width:520px">
         <p id="bb-recover" hidden style="padding:12px 16px;border-radius:8px;font-size:13px;line-height:1.5;background:rgba(240,144,64,.12);color:var(--orange);border:1px solid rgba(240,144,64,.25);margin-bottom:16px"></p>
 
-        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:28px 28px 24px">
+        <div class="sp-glass" style="border:.5px solid var(--glass-border);border-radius:18px;padding:28px 28px 24px">
           <div style="font-size:15px;font-weight:600;color:var(--text-1);margin-bottom:4px">Registro de eventos</div>
-          <div style="font-size:13px;color:var(--text-3);line-height:1.5;margin-bottom:20px">Descarga un volcado <code style="font-family:'DM Mono',monospace;font-size:12px;background:var(--bg-raised);padding:1px 6px;border-radius:4px">.json</code> con los últimos eventos registrados en esta sesión, o bórralo si ya no lo necesitas.</div>
+          <div style="font-size:13px;color:var(--text-3);line-height:1.5;margin-bottom:20px">Descarga un volcado <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--bg-raised);padding:1px 6px;border-radius:4px">.json</code> con los últimos eventos registrados en esta sesión, o bórralo si ya no lo necesitas.</div>
           <div style="display:flex;gap:8px">
             <button class="btn btn-p" id="bb-export" onclick="exportBlackbox()">Exportar caja negra</button>
             <button class="btn btn-d" id="bb-clear" onclick="clearBlackboxLog()">Borrar esta carrera</button>
@@ -196,12 +219,13 @@
       </div>
     </div>
 
+    <p class="pie">All Karting GP2 · Ariza</p>
   </main>
 </div>
 
 <!-- MODAL CREAR USUARIO -->
 <div class="overlay" id="modalUser" onclick="if(event.target===this)closeModal('modalUser')">
-  <div class="modal">
+  <div class="modal sp-glass-denso">
     <button class="modal-close" onclick="closeModal('modalUser')">✕</button>
     <h3>Nuevo usuario</h3>
     <p class="modal-desc">El usuario podrá iniciar sesión inmediatamente.</p>
@@ -224,7 +248,7 @@
 
 <!-- MODAL INVITAR USUARIO -->
 <div class="overlay" id="modalInvite" onclick="if(event.target===this)closeModal('modalInvite')">
-  <div class="modal">
+  <div class="modal sp-glass-denso">
     <button class="modal-close" onclick="closeModal('modalInvite')">✕</button>
     <h3>Invitar por email</h3>
     <p class="modal-desc">Le llegará un correo de Firebase para poner su contraseña.</p>
@@ -243,6 +267,12 @@
 
 <script src="en-blackbox.js"></script>
 <script>
+(function () {
+  var capa = document.getElementById('bg-foto'), img = new Image();
+  img.onload = function () { capa.classList.add('on'); };
+  img.src = 'fondos/admin.jpg';
+})();
+
 let _users   = [];
 
 // ── AUTH CHECK ────────────────────────────────────────────────
@@ -311,9 +341,9 @@ async function loadUsers() {
 function renderUserStats() {
   const admins = _users.filter(u => u.role === 'admin').length;
   document.getElementById('userStats').innerHTML = `
-    <div class="stat-card"><div class="stat-val">${_users.length}</div><div class="stat-label">Usuarios totales</div></div>
-    <div class="stat-card"><div class="stat-val" style="color:var(--purple)">${admins}</div><div class="stat-label">Admins</div></div>
-    <div class="stat-card"><div class="stat-val" style="color:var(--blue)">${_users.length - admins}</div><div class="stat-label">Usuarios</div></div>`;
+    <div class="stat-card sp-glass"><div class="stat-val">${_users.length}</div><div class="stat-label">Usuarios totales</div></div>
+    <div class="stat-card sp-glass"><div class="stat-val" style="color:var(--purple)">${admins}</div><div class="stat-label">Admins</div></div>
+    <div class="stat-card sp-glass"><div class="stat-val" style="color:var(--blue)">${_users.length - admins}</div><div class="stat-label">Usuarios</div></div>`;
 }
 
 function renderUsers() {

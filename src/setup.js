@@ -100,7 +100,7 @@ function _renderResumeBanner(snap) {
   document.getElementById('screen-setup').innerHTML = `
   <div style="height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;position:relative;">
     <div class="titlebar-drag" style="position:absolute;top:0;left:0;right:0;height:28px"></div>
-    <div style="width:100%;max-width:420px;background:#13141a;border:1px solid rgba(245,166,35,0.35);border-radius:12px;padding:28px 24px;text-align:center;">
+    <div class="sp-glass" style="width:100%;max-width:420px;border:.5px solid rgba(245,166,35,0.45);border-radius:18px;padding:28px 24px;text-align:center;">
       <div style="font-size:28px;margin-bottom:10px;">⚠</div>
       <div style="font-size:15px;font-weight:600;color:var(--text-1);margin-bottom:6px;font-family:sans-serif">Carrera en curso detectada</div>
       <div style="font-size:12.5px;color:var(--text-3);margin-bottom:18px;line-height:1.6;font-family:sans-serif">
@@ -108,8 +108,8 @@ function _renderResumeBanner(snap) {
         ${n} stint${n===1?'':'s'} registrado${n===1?'':'s'} · hace ${mins} min
       </div>
       <div style="display:flex;gap:10px;">
-        <button onclick="_enResumeRace()" style="flex:1;padding:11px;border-radius:6px;border:none;background:#F5A623;color:#08090a;font-weight:600;font-size:13px;cursor:pointer;font-family:sans-serif">Reanudar carrera</button>
-        <button onclick="_enDiscardRaceState()" style="flex:1;padding:11px;border-radius:6px;border:0.5px solid var(--border);background:transparent;color:var(--text-3);font-size:13px;cursor:pointer;font-family:sans-serif">Descartar</button>
+        <button onclick="_enResumeRace()" style="flex:1;padding:11px;border-radius:10px;border:none;background:#F5A623;box-shadow:0 6px 18px rgba(245,166,35,.28);color:#08090a;font-weight:600;font-size:13px;cursor:pointer;font-family:sans-serif">Reanudar carrera</button>
+        <button onclick="_enDiscardRaceState()" style="flex:1;padding:11px;border-radius:10px;border:0.5px solid var(--glass-border);background:rgba(7,9,15,0.45);color:var(--text-3);font-size:13px;cursor:pointer;font-family:sans-serif">Descartar</button>
       </div>
     </div>
   </div>`;
