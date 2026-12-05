@@ -34,6 +34,11 @@ const _CIRCUIT_CATALOG = [
   { id: 'cat_viana',         name: 'Viana do Castelo',             slug: 'kartodromodeviana',          port: 8983,  country: 'PT' },
   { id: 'cat_cabodomundo',   name: 'Cabo do Mundo',                slug: 'cabodomundokarting',         port: 8193,  country: 'PT' },
   { id: 'cat_baltar',        name: 'Baltar',                       slug: 'kartodromodebaltar',         port: 9803,  country: 'PT' },
+  // Hallados el 2026-12-05 en el directorio de clientes de Apex GoKarts (center=N). En el
+  // logger del VPS SIN grabar; sin muestrear aún su formato.
+  { id: 'cat_pinto',         name: 'Karting Pinto',                slug: 'karting-pinto',              port: 8773,  country: 'ES' }, // Madrid (configPort 8770 + 3)
+  { id: 'cat_zuera',         name: 'Zuera',                        slug: 'circuito-internacional-zuera', port: 6943, country: 'ES' }, // Zaragoza (configPort 6940 + 3)
+  { id: 'cat_sotoduenas',    name: 'Soto de Dueñas',               slug: 'karting-soto-de-duenas',     port: 10743, country: 'ES' }, // Palencia (configPort 10740 + 3)
   // Cronosystem = canal del CRONOMETRADOR, itinerante (no es un circuito fijo): 24H KIP
   // Portugal en sept-2026, 30H Campillos en oct-2026. Puerto real 8803 (el configPort
   // 8800 de Apex no hace TLS). El trazado va por trackAliases, más abajo.
@@ -200,7 +205,8 @@ window.CircuitDB.coords = {
   // Sin coordenadas aún (no se muestra el aviso de lluvia): misanino-kart,
   // worldkarts (OSM da dos sedes), grancanaria-karting y los 5 añadidos el
   // 2026-11-22 (karting-vendrell, karting-sevilla, kartodromodeviana,
-  // cabodomundokarting, kartodromodebaltar).
+  // cabodomundokarting, kartodromodebaltar) y los 3 del 2026-12-05 (karting-pinto,
+  // circuito-internacional-zuera, karting-soto-de-duenas).
 };
 window.CircuitDB.coordsOf = function(slug) {
   if (!slug) return null;

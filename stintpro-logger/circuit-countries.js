@@ -20,6 +20,7 @@ const BY_SLUG = {
   'grancanaria-karting': 'ES', 'henakart': 'ES', 'karting-lossantos': 'ES',
   'kartodromo-lucas-guerrero': 'ES', 'circuitosona': 'ES', 'rivas': 'ES', 'sevilla': 'ES',
   'karting-sevilla': 'ES', 'kartodromo-de-tapia': 'ES', 'karting-vendrell': 'ES',
+  'karting-pinto': 'ES', 'circuito-internacional-zuera': 'ES', 'karting-soto-de-duenas': 'ES',
   'kartalcanede': 'PT', 'kip-palmela': 'PT', 'kartodromodeviana': 'PT',
   'cabodomundokarting': 'PT', 'kartodromodebaltar': 'PT',
   'lemans-karting2': 'FR', 'prestige-karting': 'FR', 'rkc': 'FR', 'rkc2': 'FR',

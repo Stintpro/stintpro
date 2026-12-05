@@ -30,12 +30,14 @@ test('coordsOf devuelve null para un slug desconocido o vacío', () => {
 });
 
 const SIN_COORDS = ['misanino-kart', 'worldkarts', 'grancanaria-karting',
-  'karting-vendrell', 'karting-sevilla', 'kartodromodeviana', 'cabodomundokarting', 'kartodromodebaltar'];
+  'karting-vendrell', 'karting-sevilla', 'kartodromodeviana', 'cabodomundokarting', 'kartodromodebaltar',
+  'karting-pinto', 'circuito-internacional-zuera', 'karting-soto-de-duenas'];
 
-test('el catálogo incluye los 28 circuitos del VPS', () => {
-  strictEqual(DB.list.length, 28);
+test('el catálogo incluye los 31 circuitos del VPS', () => {
+  strictEqual(DB.list.length, 31);
   for (const s of ['korridas', 'kartodromo-de-tapia', 'misanino-kart', 'worldkarts', 'firstkartinn', 'grancanaria-karting', 'prestige-karting', 'kartalcanede', 'circuito-dr7',
-    'karting-vendrell', 'karting-sevilla', 'kartodromodeviana', 'cabodomundokarting', 'kartodromodebaltar'])
+    'karting-vendrell', 'karting-sevilla', 'kartodromodeviana', 'cabodomundokarting', 'kartodromodebaltar',
+    'karting-pinto', 'circuito-internacional-zuera', 'karting-soto-de-duenas'])
     ok(DB.list.some(c => c.slug === s), 'falta ' + s);
 });
 
