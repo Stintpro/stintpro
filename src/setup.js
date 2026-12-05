@@ -26,9 +26,9 @@ function renderSetup() {
   <div style="height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;position:relative;">
     <div class="titlebar-drag" style="position:absolute;top:0;left:0;right:0;height:28px"></div>
 
-    <div style="margin-bottom:48px;text-align:center;">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:#F5A623;letter-spacing:0.12em;margin-bottom:6px;">STINTPRO</div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#2A3848;letter-spacing:0.1em;">KARTING STRATEGY INTELLIGENCE</div>
+    <div style="margin-bottom:44px;text-align:center;">
+      <h1 class="setup-logo">STINTPRO<span>.</span></h1>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-3);letter-spacing:0.2em;margin-top:12px;">KARTING STRATEGY INTELLIGENCE</div>
     </div>
 
     <div style="width:100%;max-width:480px;margin-bottom:20px;">
@@ -37,13 +37,13 @@ function renderSetup() {
         <span style="font-size:12px;color:var(--text-2);font-weight:500;">Conexión</span>
       </div>
       <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
-        <div onclick="_connMode='apex';window.ApexConnector=_origApex;renderSetup()" style="flex:1;padding:9px;border-radius:3px;border:1px solid ${_connMode==='apex'?'#F5A623':'var(--border)'};background:${_connMode==='apex'?'rgba(245,166,35,0.08)':'transparent'};cursor:pointer;text-align:center;transition:all .15s;">
+        <div onclick="_connMode='apex';window.ApexConnector=_origApex;renderSetup()" class="setup-conn" style="flex:1;padding:10px;border-radius:10px;border:.5px solid ${_connMode==='apex'?'#F5A623':'var(--glass-border)'};background:${_connMode==='apex'?'rgba(245,166,35,0.10)':'rgba(7,9,15,0.45)'};cursor:pointer;text-align:center;transition:all .15s;">
           <div style="font-size:12px;font-weight:500;color:${_connMode==='apex'?'#F5A623':'var(--text-3)'};">⚡ Directo a Apex</div>
         </div>
-        <div onclick="_connMode='logger';renderSetup()" style="flex:1;padding:9px;border-radius:3px;border:1px solid ${_connMode==='logger'?'#F5A623':'var(--border)'};background:${_connMode==='logger'?'rgba(245,166,35,0.08)':'transparent'};cursor:pointer;text-align:center;transition:all .15s;">
+        <div onclick="_connMode='logger';renderSetup()" class="setup-conn" style="flex:1;padding:10px;border-radius:10px;border:.5px solid ${_connMode==='logger'?'#F5A623':'var(--glass-border)'};background:${_connMode==='logger'?'rgba(245,166,35,0.10)':'rgba(7,9,15,0.45)'};cursor:pointer;text-align:center;transition:all .15s;">
           <div style="font-size:12px;font-weight:500;color:${_connMode==='logger'?'#F5A623':'var(--text-3)'};">🖥 Logger</div>
         </div>
-        <div onclick="_connMode='replay';renderSetup()" style="flex:1;padding:9px;border-radius:3px;border:1px solid ${_connMode==='replay'?'#F5A623':'var(--border)'};background:${_connMode==='replay'?'rgba(245,166,35,0.08)':'transparent'};cursor:pointer;text-align:center;transition:all .15s;">
+        <div onclick="_connMode='replay';renderSetup()" class="setup-conn" style="flex:1;padding:10px;border-radius:10px;border:.5px solid ${_connMode==='replay'?'#F5A623':'var(--glass-border)'};background:${_connMode==='replay'?'rgba(245,166,35,0.10)':'rgba(7,9,15,0.45)'};cursor:pointer;text-align:center;transition:all .15s;">
           <div style="font-size:12px;font-weight:500;color:${_connMode==='replay'?'#F5A623':'var(--text-3)'};">📼 Replay</div>
         </div>
       </div>
@@ -77,12 +77,12 @@ function renderSetup() {
         <span style="font-size:12px;color:var(--text-2);font-weight:500;">Tipo de sesión</span>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <div onclick="selectRaceType('sprint')" style="border:1px solid var(--border);border-radius:4px;padding:24px 20px;cursor:pointer;text-align:center;transition:border-color .15s,background .15s;" onmouseover="this.style.borderColor='var(--blue)';this.style.background='var(--blue-dim)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='transparent'">
+        <div onclick="selectRaceType('sprint')" class="setup-type setup-type-sprint sp-glass">
           <div style="font-size:28px;margin-bottom:10px;">⚡</div>
           <div style="font-size:14px;font-weight:500;color:var(--text-1);margin-bottom:4px;">Sprint</div>
           <div style="font-size:11px;color:var(--text-3);line-height:1.5;">Solo circuito y dorsal<br>Dashboard con datos reales</div>
         </div>
-        <div onclick="selectRaceType('endurance')" style="border:1px solid var(--border);border-radius:4px;padding:24px 20px;cursor:pointer;text-align:center;transition:border-color .15s,background .15s;" onmouseover="this.style.borderColor='#F5A623';this.style.background='rgba(245,166,35,0.08)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='transparent'">
+        <div onclick="selectRaceType('endurance')" class="setup-type setup-type-endurance sp-glass">
           <div style="font-size:28px;margin-bottom:10px;">🏁</div>
           <div style="font-size:14px;font-weight:500;color:var(--text-1);margin-bottom:4px;">Endurance</div>
           <div style="font-size:11px;color:var(--text-3);line-height:1.5;">Setup completo de carrera<br>Estrategia y gestión de equipo</div>

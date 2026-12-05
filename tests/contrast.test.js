@@ -1295,12 +1295,13 @@ test('todo color de texto de .en-col-* es un token conocido o un literal ≥4.5:
 //     background:#F5A623 con color:#08090a, badges) — no componen con el cristal.
 //   · Se saltan los tokens de texto/estado (medidos en sus grupos).
 //   · Los tokens de marca (var(--green-txt), etc.) y los literales se miden.
-// El único apagado real es #2A3848, el subtítulo “KARTING STRATEGY INTELLIGENCE”
-// bajo el logo: va sobre el fondo OPACO de #screen-setup (no sobre cristal) y es
-// tipografía técnica tenue a propósito. Va en MARCADORES_SETUP, con su motivo, y
-// un test comprueba que sigue existiendo para que la lista no se pudra.
+// Hasta 2026-12-05 el único apagado era #2A3848, el subtítulo “KARTING
+// STRATEGY INTELLIGENCE” bajo el logo. Con la foto de fondo del setup ese texto
+// ya no va sobre opaco y pasó a var(--text-3): la lista queda vacía, lista para
+// cualquier marcador tenue futuro (con su motivo).
 const MARCADORES_SETUP = {
-  '#2a3848': 'subtítulo “KARTING STRATEGY INTELLIGENCE” bajo el logo (setup.js) — tipografía técnica tenue a propósito y sobre el fondo OPACO de #screen-setup, no sobre cristal; fuera del invariante del cristal',
+  // Vacía desde 2026-12-05: el subtítulo bajo el logo pasó de #2A3848 a
+  // var(--text-3) al poner la foto de fondo del setup (ya no va sobre opaco).
 };
 
 function coloresDeTextoInlineDe(src) {

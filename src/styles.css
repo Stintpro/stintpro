@@ -287,9 +287,29 @@ html,body { width:100%;height:100%;background:var(--bg);color:var(--text-1);font
    .screen es display:none cuando no está activa, así que pintar el fondo con la
    pantalla oculta es inocuo y el selector se mantiene simple. */
 #screen-setup { overflow:hidden; background:radial-gradient(58% 46% at 20% 6%, var(--depth-warm), transparent 70%),radial-gradient(66% 56% at 90% 94%, var(--depth-cool), transparent 70%),var(--bg); }
+/* Foto de fondo del setup, igual que en 112030.es, la landing y el hub: propia,
+   apagada al 34 %, desaturada y con degradado. Solo en #screen-setup (nunca
+   detrás de la parrilla de carrera) y fuera en ☀, que quita el cristal y la
+   luz de fondo a propósito. isolation:isolate deja las dos capas z-index:-1
+   ENCIMA del fondo opaco de la pantalla y DEBAJO de su contenido. */
+#screen-setup { position:relative; isolation:isolate; }
+#screen-setup::before, #screen-setup::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; }
+#screen-setup::before { background:url('fondos/app.jpg') 40% 55% / cover no-repeat; opacity:.34; filter:saturate(.7) contrast(.95); animation:setup-foto 2.6s ease both; }
+#screen-setup::after { background:linear-gradient(180deg, rgba(7,9,15,.62) 0%, rgba(7,9,15,.30) 38%, rgba(7,9,15,.45) 70%, rgba(7,9,15,.85) 100%); }
+@keyframes setup-foto { from { opacity:0; transform:scale(1.06); } to { opacity:.34; transform:scale(1); } }
+body.hc #screen-setup::before, body.hc #screen-setup::after { display:none; }
+@media (prefers-reduced-motion:reduce) { #screen-setup::before { animation:none; } }
+.setup-logo { font-family:'Special Elite',var(--font-mono);font-size:46px;font-weight:400;line-height:.95;color:var(--text-1);letter-spacing:.02em; }
+.setup-logo span { color:#F5A623; }
+.setup-conn:hover { border-color:rgba(245,166,35,.55) !important; }
+/* Sprint / Endurance: material de glass.css (.sp-glass); aquí forma, borde y estados */
+.setup-type { border:.5px solid var(--glass-border);border-radius:18px;padding:24px 20px;cursor:pointer;text-align:center;transition:border-color .15s,transform .12s ease; }
+.setup-type:active { transform:scale(.98); }
+.setup-type-sprint:hover { border-color:var(--blue); }
+.setup-type-endurance:hover { border-color:#F5A623; }
 .titlebar-drag { height:28px;-webkit-app-region:drag; }
 .app-icon { display:none; }
-.app-title { font-family:var(--font-mono);font-size:13px;font-weight:700;color:#F5A623;letter-spacing:0.12em; }
+.app-title { font-family:'Special Elite',var(--font-mono);font-size:22px;font-weight:400;line-height:1;color:var(--text-1);letter-spacing:.02em; }
 .app-ver { font-family:var(--font-mono);font-size:10px;color:#3E4E62;letter-spacing:0.1em;margin-top:3px; }
 .sec-label { font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:0.14em;color:#F5A623;text-transform:uppercase;margin-bottom:6px; }
 .card { background:var(--bg-card);border:0.5px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:10px; }
