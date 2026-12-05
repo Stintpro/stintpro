@@ -60,7 +60,7 @@ def generar(R, cfg, out):
     for k, (a, b) in enumerate(box_t):
         ax.text((a + b + 18) / 120, n + .5, f'mi BOX {k + 1}', ha='center', va='bottom', fontsize=7, color=SEC)
     ax.set_yticks(sorted({1, 5, 10, 15, 20, 25, 30, n, R.fpos[yo]} - {x for x in (5, 10, 15, 20, 25, 30) if x > n or abs(x - R.fpos[yo]) == 1 or 0 < n - x < 3}))
-    ax.set_xticks(range(0, int(end / 60) + 1, 5)); ax.set_xlabel('minuto de carrera' + relanz); ax.set_ylabel('posición en la clasificación')
+    ax.set_xticks(range(0, int(end / 60) + 1, 5 if end <= 5400 else 15)); ax.set_xlabel('minuto de carrera' + relanz); ax.set_ylabel('posición en la clasificación')
     ax.set_title('Evolución de la posición (clasificación en vivo, cada 5 s)'); ax.grid(axis='x', visible=False)
     save(fig, 'pos')
 
@@ -77,7 +77,10 @@ def generar(R, cfg, out):
         ax.plot([s['ini'], s['fin']], [s['media']] * 2, color=INK, lw=1.2, ls=(0, (4, 3)))
         ancho = s['fin'] - s['ini']
         txt = f"stint {i + 1} · media {fmt(s['media'])}" if ancho >= 22 else f"stint {i + 1}\n{fmt(s['media'])}" if ancho < 12 else f"stint {i + 1} · {fmt(s['media'])}"
-        ax.text(s['ini'] + (ancho - 20) / 2 if ancho >= 22 else s['ini'] - .4, ymin + .02 * (ymax - ymin), txt, ha='left', va='bottom', fontsize=8, fontweight='bold')
+        alto = .02 + (.075 * (i % 2) if max(L) > 120 else 0)     # carreras largas: etiquetas en dos alturas para que no se pisen
+        if max(L) > 120:
+            txt = f"stint {i + 1}\n{fmt(s['media'])}"
+        ax.text(s['ini'] + (ancho - 20) / 2 if ancho >= 22 and max(L) <= 120 else s['ini'] - .4, ymin + alto * (ymax - ymin), txt, ha='left', va='bottom', fontsize=8, fontweight='bold')
     ax.scatter([l for l, v in zip(L, V) if v < ymax], [v for v in V if v < ymax], s=20, color=AZUL, edgecolor='white', linewidth=.8, zorder=4)
     notas = cfg.get('anotaciones') or [dict(vuelta=L[V.index(best)], texto=f'mejor vuelta {fmt(best)}', dx=2, dy=-.2 * (ymax - ymin) / 3, ha='left')]
     for a in notas:
@@ -86,7 +89,9 @@ def generar(R, cfg, out):
                     arrowprops=dict(arrowstyle='-', color=SEC, lw=.7, shrinkB=3))
     fuera = [(l, v) for l, v in zip(L, V) if v >= ymax]
     if fuera:
-        ax.text(max(L) * .42, ymax - .02 * (ymax - ymin), 'fuera de escala: ' + ', '.join(f"v{l} {fmt(v)}" + (' (salida)' if l == 1 else '') for l, v in fuera),
+        txt = ('fuera de escala: ' + ', '.join(f"v{l} {fmt(v)}" + (' (salida)' if l == 1 else '') for l, v in fuera) if len(fuera) <= 5 else
+               f"fuera de escala: {len(fuera)} vueltas (v{fuera[0][0]}-v{fuera[-1][0]}) entre {fmt(min(v for _, v in fuera))} y {fmt(max(v for _, v in fuera))}")
+        ax.text(max(L) * .42, ymax - .02 * (ymax - ymin), txt,
                 fontsize=7, color=SEC, va='top')
     ax.yaxis.set_major_formatter(lapfmt); ax.yaxis.set_major_locator(MultipleLocator(paso(ymax - ymin)))
     ax.set_xlabel('vuelta oficial'); ax.set_title(f'Todas mis vueltas cronometradas — kart {yo}')
@@ -135,7 +140,7 @@ def generar(R, cfg, out):
     fig, ax = plt.subplots(figsize=(7.3, 2.5))
     ax.plot(xs, yr, '-o', color=GR, lw=1.8, ms=5, mec='white'); ax.plot(xs, ym, '-o', color=AZUL, lw=2.4, ms=6, mec='white')
     ax.text(xs[-1] + .6, ym[-1], SN(yo), fontweight='bold', va='center', fontsize=8); ax.text(xs[-1] + .6, yr[-1], f'otros {len(otros)} del grupo', va='center', fontsize=8)
-    ax.set_xlim(0, nb * 5 + 8); ax.set_xticks(range(0, nb * 5 + 1, 5)); ax.yaxis.set_major_formatter(lapfmt)
+    ax.set_xlim(0, nb * 5 + 8); ax.set_xticks(range(0, nb * 5 + 1, 5 if nb <= 18 else 15)); ax.yaxis.set_major_formatter(lapfmt)
     ax.set_xlabel('minuto de carrera (bloques de 5 min; el último llega a meta)'); ax.set_title('Mediana de vuelta por bloques de 5 minutos')
     save(fig, 'track')
 
@@ -221,7 +226,7 @@ def generar(R, cfg, out):
     ancho = len(xg) * .48 + 1.2
     a2.fill_between([xg[0] - .5, nl + ancho], 0, lim, color=BANDA, zorder=0)
     a2.text(nl + ancho - .2, lim * .94, 'delante de mí ▲', ha='right', va='top', fontsize=7.5, color=SEC); a2.text(nl + ancho - .2, -lim * .94, 'detrás de mí ▼', ha='right', va='bottom', fontsize=7.5, color=SEC)
-    a2.set_ylim(-lim, lim); a2.set_xlim(xg[0] - .5, nl + ancho); a2.set_xticks(xg); a2.set_ylabel('segundos respecto a mí'); a2.set_xlabel('vuelta oficial')
+    a2.set_ylim(-lim, lim); a2.set_xlim(xg[0] - .5, nl + ancho); a2.set_xticks(xg if len(xg) <= 14 else [l for l in xg if l % (2 if len(xg) <= 28 else 5) == 0]); a2.set_ylabel('segundos respecto a mí'); a2.set_xlabel('vuelta oficial')
     a2.set_title('Posición en pista de mis rivales respecto a mí, al paso por meta')
     save(fig, 'final')
     nl = nl0
@@ -240,7 +245,7 @@ def generar(R, cfg, out):
         ax.text(xt, i, fmt(np.mean(c), 1), va='center', fontsize=8, fontweight='bold' if d == yo else 'normal')
     ax.set_yticks(range(len(filas))); ax.set_yticklabels([f"P{R.fpos[d]} · {SN(d)}" for d in filas])
     k = filas.index(yo); ax.get_yticklabels()[k].set_fontweight('bold'); ax.get_yticklabels()[k].set_color(INK)
-    ax.invert_yaxis(); ax.set_xlim(lo - .12 * (hi - lo + 1), xt + .14 * (hi - lo + 1)); ax.xaxis.set_major_locator(MultipleLocator(1))
+    ax.invert_yaxis(); ax.set_xlim(lo - .12 * (hi - lo + 1), xt + .14 * (hi - lo + 1)); ax.xaxis.set_major_locator(MultipleLocator(next(p for p in (1, 2, 5, 10, 15, 30, 60) if (hi - lo) / p <= 10)))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{int(v // 60)}:{v % 60:02.0f}')); ax.grid(axis='y', visible=False)
     ax.text(xt, -.8, 'media', fontsize=7.5, color=SEC, va='center')
     ax.set_xlabel('paso completo por box (entrada + parada + salida), en min:s'); ax.set_title('Tiempo de paso completo por box (un punto por parada)')

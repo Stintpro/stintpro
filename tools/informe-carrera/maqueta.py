@@ -37,7 +37,16 @@ def P(t, s=body): return Paragraph(t, s)
 def B(items): return [Paragraph(t, bul, bulletText='•') for t in items or []]
 
 
+ESTRECHAS = []   # celdas cuyo texto no cabe en su columna (lo lee `informe.py pdf` para avisar)
+
+
 def tbl(data, cw, hl=None, fs=8, der=1, pad=3):
+    for i, fila in enumerate(data):
+        for j, c in enumerate(fila):
+            if isinstance(c, (str, int, float)) and j < len(cw):
+                w = pdfmetrics.stringWidth(str(c), FB if i == 0 or i in (hl or []) else FN, fs) + 8
+                if w > cw[j] + .5:
+                    ESTRECHAS.append(f'«{c}» no cabe en la columna «{data[0][j]}» ({w / mm:.0f} mm de texto en {cw[j] / mm:.0f} mm)')
     t = Table(data, colWidths=cw, repeatRows=1)
     s = [('FONT', (0, 0), (-1, -1), FN, fs), ('FONT', (0, 0), (-1, 0), FB, fs), ('TEXTCOLOR', (0, 0), (-1, 0), SEC), ('LINEBELOW', (0, 0), (-1, 0), .8, INK),
          ('LINEBELOW', (0, 1), (-1, -1), .3, LINE), ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'), ('TOPPADDING', (0, 0), (-1, -1), pad), ('BOTTOMPADDING', (0, 0), (-1, -1), pad),
@@ -54,16 +63,19 @@ def fecha_larga(ms):
 
 def construir(R, cfg, graf, salida):
     yo, tx = cfg['dorsal'], cfg['textos']
+    del ESTRECHAS[:]
     piloto, cat, circ = cfg['piloto'], cfg['categoria'], cfg['circuito']
     fl, d0 = fecha_larga(R.sesion.get('started_at') or R.t0)
     hora = d0.strftime('%H:%M')
+    if R.enganche:      # el registro empezó tarde: la salida real es la estimada
+        hora = datetime.datetime.fromtimestamp(R.t0 / 1000).strftime('%H:%M') + ' (estimada)'
     if R.relanzada:
         hora += ', relanzada a las ' + datetime.datetime.fromtimestamp(R.t0 / 1000).strftime('%H:%M')
     nl, n = len(R.T[yo]), len(R.T)
     dur = f"{int(R.fin // 60)} min {int(R.fin % 60)} s" + (' desde el relanzamiento' if R.relanzada else '')
     npar = len(R.paradas_vuelta(yo)); mand = R.snap.get('mandatoryPitSec')
     sprint = not any(R.stops.values())   # carrera sin paradas
-    linea3 = f"{n} karts · {R.tours[R.orden[0]]} vueltas · {dur} · " + ('sin paradas' if sprint else f"{npar} parada{'s' if npar != 1 else ''}") + (f" obligatoria{'s' if npar != 1 else ''} de {mand} s" if mand else '') + ' · datos: StintPro Logger'
+    linea3 = f"{n} karts · {R.vueltas(R.orden[0])} vueltas · {dur} · " + ('sin paradas' if sprint else f"{npar} parada{'s' if npar != 1 else ''}") + (f" obligatoria{'s' if npar != 1 else ''} de {mand} s" if mand else '') + ' · datos: StintPro Logger'
     pie = f"Informe de carrera · {cat} {circ} · {d0.strftime('%d-%m-%Y')} · Kart {yo} {piloto}"
 
     def page(c, doc):
@@ -93,7 +105,7 @@ def construir(R, cfg, graf, salida):
     q = R.q
     sint = set(cfg.get('crono_sin_tiempo') or [])   # vueltas de crono anuladas (p. ej. kart equivocado): se ven en el gráfico, no cuentan
     qtxt = lambda d: 'sin tiempo' if d in sint else f"P{q['pos'][d]} · {fmt(q['best'][d])}" if q and d in q['pos'] else '—'
-    paradas = lambda d: ' y '.join(f"{a / 60:.0f}" for a, b, _ in R.stops[d]) or '—'
+    paradas = lambda d: (', ' if len(R.stops[d]) > 3 else ' y ').join(f"{a / 60:.0f}" for a, b, _ in R.stops[d]) or '—'
 
     # ---------- página 1: resumen ----------
     tiles = tx['tiles']
@@ -107,9 +119,10 @@ def construir(R, cfg, graf, salida):
     top = [['Pos', 'Kart · piloto', 'Crono', 'Vueltas', 'Diferencia', 'Mejor vuelta', 'Ritmo medio*'] + ([] if sprint else ['Paradas (min)'])]
     for d in filas:
         e = R.eq[d]
-        top.append([f"P{e['pos']}", f"{d} · {R.nombre(d)}", qtxt(d), R.vueltas(d), e['gap'].replace('.', ',').replace('v', ' v') or 'ganador', fmt(e['bestLap']), fmt(R.stats(d)['media'])] + ([] if sprint else [paradas(d)]))
-    cwt = [10 * mm, 42 * mm, 26 * mm, 13 * mm, 19 * mm, 21 * mm, 22 * mm]
-    cwt += [] if sprint else [CW - 153 * mm]
+        top.append([f"P{e['pos']}", f"{d} · {R.nombre(d)}", qtxt(d), R.vueltas(d), (e.get('gap') or '').replace('.', ',').replace('v', ' v') or 'ganador', fmt(R.stats(d)['mejor'] if d in R.la else e['bestLap']), fmt(R.stats(d)['media'])] + ([] if sprint else [paradas(d)]))
+    largas = not sprint and max(len(R.stops[d]) for d in filas) > 3
+    cwt = [10 * mm, (34 if largas else 42) * mm, 26 * mm, 13 * mm, 19 * mm, 21 * mm, 22 * mm]
+    cwt += [] if sprint else [CW - sum(cwt)]
     if sprint:
         cwt[1] += CW - sum(cwt)
     s += [tbl(top, cwt, hl=[filas.index(yo) + 1], der=2),
@@ -172,6 +185,8 @@ def construir(R, cfg, graf, salida):
     if R.relanzada:
         ps = R.relanzada['paron_s']
         lim.append(f"La carrera se detuvo {R.relanzada['tras_s']:.0f} s después de la primera salida y se relanzó {int(ps // 60)} min {int(ps % 60)} s más tarde. Todo el informe cuenta desde el relanzamiento; la vuelta de la salida anulada no se incluye.")
+    if R.enganche:
+        lim.append(f"El registro empezó con la carrera en marcha: faltan las {R.enganche['vueltas']} primeras vueltas (unos {R.enganche['min']:.0f} min). Se cuentan para la numeración oficial, pero sin tiempos ni posiciones medidas; los minutos de carrera se miden desde una salida estimada (±1 vuelta).")
     if not sprint:
         lim.append('Las vueltas de entrada y salida de box no tienen tiempo publicado: se analiza el paso completo (3 vueltas oficiales) con las marcas de recepción del paso por meta, con resolución de unos 0,2 s.')
     lim.append('No hay sectores ni mensajes de dirección de carrera: los adelantamientos y las causas de las vueltas lentas se deducen del orden de paso por meta, no de lo que pasó en cada curva.')
@@ -192,9 +207,9 @@ def construir(R, cfg, graf, salida):
         if l in la:
             (d, g), _ = R.vecinos(yo, R.T[yo][l - 1]); v = la[l]
             nota = notas.get(l) or ('MEJOR VUELTA' if v == best else '1ª tras box' if (l - 1) in sal else '')
-            rows.append([l, fmt(v), '—' if l == 1 else '+' + coma(v - best, 3, False), f'P{pos[l]}', f"{d} a {coma(g, 1, False)}" if g is not None and g < 10 else '—', nota])
+            rows.append([l, fmt(v), '—' if l == min(la) else '+' + coma(v - best, 3, False), f'P{pos[l]}', f"{d} a {coma(g, 1, False)}" if g is not None and g < 10 else '—', nota])
         else:
-            rows.append([l, 'box', '', '', '', f'entrada a box {ent[l]}' if l in ent else 'parada + salida'])
+            rows.append([l, '—', '', '', '', 'sin grabar'] if l <= R.previas.get(yo, 0) else [l, 'box', '', '', '', f'entrada a box {ent[l]}' if l in ent else 'parada + salida'])
     hdr = ['V', 'Tiempo', 'Δ mejor', 'Pos', 'Delante', 'Nota']; mitad = (len(rows) + 1) // 2; cws = [7 * mm, 14 * mm, 13 * mm, 9 * mm, 15 * mm, 28 * mm]
 
     def lt(rs):
@@ -204,24 +219,30 @@ def construir(R, cfg, graf, salida):
                ('ALIGN', (0, 0), (2, -1), 'RIGHT'), ('ALIGN', (3, 0), (3, -1), 'CENTER'), ('TEXTCOLOR', (5, 1), (5, -1), SEC)]
         for i, r in enumerate(rs, 1):
             if r[1] == 'box': stl.append(('BACKGROUND', (0, i), (-1, i), SOFT))
+            elif r[0] not in la: stl.append(('TEXTCOLOR', (0, i), (-1, i), SEC))      # vuelta sin grabar
             elif la[r[0]] == best: stl += [('BACKGROUND', (0, i), (-1, i), HL), ('FONT', (0, i), (-1, i), FB, 7.2)]
             elif la[r[0]] > umbral and r[0] > 1: stl.append(('TEXTCOLOR', (1, i), (2, i), ORG))
         t.setStyle(TableStyle(stl)); return t
-    two = Table([[lt(rows[:mitad]), lt(rows[mitad:])]], colWidths=[CW / 2, CW / 2]); two.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 0), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
-    s += [two, Spacer(1, 5), P(f"V: vuelta oficial. Δ mejor: diferencia con mi mejor vuelta ({fmt(best)}). Pos: posición en la clasificación al pasar por meta (incluye karts con paradas pendientes). Delante: kart que cruza la meta justo antes y a cuántos segundos (puede ser un doblado, un líder o un kart con distinta parada). En naranja, vueltas por encima de {fmt(umbral)}.", cap)]
+    # en carreras largas la tabla ocupa varias páginas: bloques de dos columnas de hasta 56 filas cada una
+    pag = 112
+    for k in range(0, len(rows), pag):
+        bl = rows[k:k + pag]; mitad = (len(bl) + 1) // 2
+        two = Table([[lt(bl[:mitad]), lt(bl[mitad:])]], colWidths=[CW / 2, CW / 2]); two.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 0), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
+        s += ([PageBreak()] if k else []) + [two]
+    s += [Spacer(1, 5), P(f"V: vuelta oficial. Δ mejor: diferencia con mi mejor vuelta ({fmt(best)}). Pos: posición en la clasificación al pasar por meta (incluye karts con paradas pendientes). Delante: kart que cruza la meta justo antes y a cuántos segundos (puede ser un doblado, un líder o un kart con distinta parada). En naranja, vueltas por encima de {fmt(umbral)}.", cap)]
 
     # ---------- clasificación ----------
     s += [PageBreak(), P('Clasificación final' + ('' if sprint else ' y paradas'), h1)]
     rows = [['Pos', 'Kart', 'Piloto', 'Vueltas', 'Diferencia', 'Intervalo', 'Mejor vuelta', 'Crono'] + ([] if sprint else ['Parada 1', 'Parada 2'])]
     for e in R.snap['equipos']:
         d = e['dorsal']
-        ps = [f"min {coma(a / 60, 1, False)}" + (f" · {du_ // 1000} s" if du_ else '') for a, b, du_ in R.stops[d][:2]] + ['—'] * (2 - len(R.stops[d][:2]))
-        rows.append([f"P{e['pos']}", d, R.nombre(d), R.vueltas(d), e['gap'].replace('.', ',').replace('v', ' v') or '—', e['interval'].replace('.', ',').replace('v', ' v') or '—', fmt(e['bestLap']),
+        ps = [f"min {coma(a / 60, 1 if a < 6000 else 0, False)}" + (f" · {du_ // 1000}s" if du_ else '') for a, b, du_ in R.stops[d][:2]] + ['—'] * (2 - len(R.stops[d][:2]))
+        rows.append([f"P{e['pos']}", d, R.nombre(d), R.vueltas(d), (e.get('gap') or '').replace('.', ',').replace('v', ' v') or '—', (e.get('interval') or '').replace('.', ',').replace('v', ' v') or '—', fmt(R.stats(d)['mejor'] if d in R.la else e['bestLap']),
                      'sin tiempo' if d in sint else f"P{q['pos'][d]}" if q and d in q['pos'] else '—'] + ([] if sprint else [ps[0], ps[1]]))
-    cwc = [10 * mm, 10 * mm, 31 * mm, 13 * mm, 18 * mm, 16 * mm, 20 * mm, 14 * mm] + ([] if sprint else [(CW - 132 * mm) / 2] * 2)
+    cwc = [9 * mm, 9 * mm, 32 * mm, 13 * mm, 17 * mm, 15 * mm, 19 * mm, 18 * mm] + ([] if sprint else [(CW - 132 * mm) / 2] * 2)
     if sprint:
         cwc[2] += CW - sum(cwc)
     t = tbl(rows, cwc, hl=[R.orden.index(yo) + 1], fs=7.6 if n > 24 else 7.8, der=3, pad=2.2 if n > 24 else 2.6)
-    s += [t, Spacer(1, 5), P(f"Diferencia e intervalo tal como los publica el cronometraje (v = vueltas). " + ("" if sprint else "Paradas: minuto de carrera de la entrada{' (desde el relanzamiento)' if R.relanzada else ''} y duración según el cronómetro de parada del circuito (resolución de 1 s). ") + f"Fuente: StintPro Logger, sesión {R.id}.", cap)]
+    s += [t, Spacer(1, 5), P(f"Diferencia e intervalo tal como los publica el cronometraje (v = vueltas). " + ("" if sprint else f"Paradas: minuto de carrera de la entrada{' (desde el relanzamiento)' if R.relanzada else ''} y duración según el cronómetro de parada del circuito (resolución de 1 s). ") + f"Fuente: StintPro Logger, sesión {R.id}.", cap)]
     doc.build(s)
     return salida

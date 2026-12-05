@@ -29,16 +29,45 @@ def api(path):
         return json.load(r)
 
 
-def descargar(sid, carpeta):
+def sesiones(slug=None):
+    """Sesiones del logger. La API solo devuelve las 200 últimas en total y las 50 últimas de cada circuito:
+    con slug se unen las dos listas para llegar más atrás en ese circuito."""
+    ses = {s['id']: s for s in api('/api/sessions')}
+    if slug:
+        ses.update({s['id']: s for s in api(f'/api/sessions/{slug}')})
+    return sorted(ses.values(), key=lambda s: -s['id'])
+
+
+def descargar(sid, carpeta, refrescar=False, slug=None):
+    """Baja la sesión a la carpeta (caché). Devuelve los avisos sobre la calidad de lo descargado."""
     os.makedirs(carpeta, exist_ok=True)
-    for e in ('laps', 'pits', 'snapshot'):
-        f = os.path.join(carpeta, f'{e}-{sid}.json')
-        if not os.path.exists(f):
-            json.dump(api(f'/api/{e}/{sid}'), open(f, 'w'))
+    avisos = []
     f = os.path.join(carpeta, f'sesion-{sid}.json')
-    if not os.path.exists(f):
-        ses = [s for s in api('/api/sessions?limit=200') if s['id'] == sid]
-        json.dump(ses[0] if ses else {'id': sid}, open(f, 'w'))
+    previa = json.load(open(f)) if os.path.exists(f) else None
+    # se vuelve a bajar si se pide, o si la copia se hizo con la sesión abierta o sin metadatos
+    refrescar = refrescar or (previa is not None and (previa.get('is_active') or 'started_at' not in previa))
+    for e in ('laps', 'pits', 'snapshot'):
+        g = os.path.join(carpeta, f'{e}-{sid}.json')
+        if refrescar or not os.path.exists(g):
+            json.dump(api(f'/api/{e}/{sid}'), open(g, 'w'))
+    if refrescar or previa is None:
+        ses = [s for s in sesiones(slug or (previa or {}).get('slug')) if s['id'] == sid]
+        if ses:
+            previa = ses[0]
+        else:
+            # sesión más antigua que lo que lista la API: se reconstruye lo imprescindible del snapshot y las vueltas
+            snap = json.load(open(os.path.join(carpeta, f'snapshot-{sid}.json')))
+            laps = json.load(open(os.path.join(carpeta, f'laps-{sid}.json')))
+            previa = {'id': sid, 'title': ' · '.join(t for t in (snap.get('title1'), snap.get('title2')) if t),
+                      'started_at': min(l['timestamp'] for l in laps), 'sin_metadatos': True}
+            if slug:
+                previa['slug'] = slug
+        json.dump(previa, open(f, 'w'))
+    if previa.get('sin_metadatos'):
+        avisos.append(f'la sesión {sid} ya no está en el listado del logger: falta el nombre del circuito (pásalo con --circuito) y la fecha sale de la primera vuelta')
+    if previa.get('is_active'):
+        avisos.append(f'la sesión {sid} sigue abierta en el logger: los datos pueden estar incompletos (se volverán a bajar en el próximo analiza)')
+    return avisos
 
 
 def fmt(s, dec=3):
@@ -60,13 +89,20 @@ class Carrera:
         self.avisos, self.reparaciones = [], []
         # --- cero de carrera: relanzamiento si hubo parón largo al principio; si no, primer paso por meta
         first = min(l['timestamp'] for l in laps)
-        self.relanzada = None
+        self.relanzada, presalida = None, False
         ev = self.snap.get('raceEvents') or []
         for e in ev:
             if e['type'] == 'resumed' and e.get('durationMs', 0) > 60000 and e['time'] - first < 15 * 60000:
-                self.relanzada = dict(paron_s=e['durationMs'] / 1000, tras_s=(e['time'] - e['durationMs'] - first) / 1000)
+                # relanzamiento de verdad solo si el campo llegó a pasar por meta antes del parón. Si antes solo hay
+                # pasos sueltos (un kart que cruza al formar la parrilla, con la sesión ya abierta), el parón es la
+                # espera en parrilla: la carrera empieza en la reanudación y no se cuenta como relanzada.
+                antes = {l['dorsal'] for l in laps if l['timestamp'] < e['time'] - e['durationMs']}
+                if 2 * len(antes) >= len({l['dorsal'] for l in laps}):
+                    self.relanzada = dict(paron_s=e['durationMs'] / 1000, tras_s=(e['time'] - e['durationMs'] - first) / 1000)
                 t0 = e['time']
-        if self.relanzada:
+                presalida = not self.relanzada
+        previos = collections.Counter(l['dorsal'] for l in laps if self.relanzada is None and presalida and l['timestamp'] <= t0)
+        if self.relanzada or presalida:
             laps = [l for l in laps if l['timestamp'] > t0]
             self.pits = [p for p in self.pits_raw if p['timestamp'] > t0 + 60000]
         else:
@@ -96,17 +132,30 @@ class Carrera:
         self.eq = {e['dorsal']: e for e in self.snap['equipos']}
         self.orden = [e['dorsal'] for e in self.snap['equipos']]
         self.tours = {d: e['tours'] for d, e in self.eq.items()}
+        # sin columna de vueltas en el cronometraje (sprints de Cabanillas) `tours` no es un contador oficial:
+        # manda el total de vueltas del registro, sin los pasos anteriores a la salida
+        if 'tlp' not in (self.snap.get('colMap') or {}) and all(e.get('lapTotal') is not None for e in self.eq.values()):
+            self.tours = {d: e['lapTotal'] - previos.get(d, 0) for d, e in self.eq.items()}
         allv = sorted(v for K in by.values() for _, v in K)
         self.vuelta_tipo = allv[len(allv) // 2]
         self.T, self.LOG = {}, {}
-        for d, K in by.items():
+
+        def reconstruir(d, K, estricto):
+            """Vueltas oficiales del kart d. estricto: solo se inserta un paso perdido si la cuenta oficial lo pide."""
+            rep = []
             ev = [(t, v, True) for t, v in K if not any(a < t < b - 0.5 and t - a > 5 for a, b, _ in self.stops[d])]
             for a, b, _ in self.stops[d]:
                 ev.append((a, None, False))
                 nxt = [(t, v) for t, v, ok in ev if ok and t > b]
                 if nxt:
                     t, v = min(nxt)
-                    ev.append((t - v, None, False))
+                    if v < 0.75 * self.vuelta_tipo:
+                        # la vuelta de salida (de la salida del pit a meta) quedó registrada: el logger descarta las de
+                        # menos de 20 s, pero con la pista lenta (lluvia) pasan. Es el paso oculto de salida, no una vuelta.
+                        ev.remove((t, v, True))
+                        ev.append((t, None, False))
+                    else:
+                        ev.append((t - v, None, False))
             ev.sort(key=lambda e: e[0])
             Td = [e[0] for e in ev]
             i = 0
@@ -114,10 +163,13 @@ class Carrera:
             # paso por meta no registrado: hueco de ~2 vueltas entre pasos y la vuelta siguiente es normal
             # (la cuenta oficial del snapshot puede llegar atrasada en la última vuelta, así que no basta con ella)
             while i < len(Td) - 1:
-                if (1.85 * self.vuelta_tipo < Td[i + 1] - Td[i] < 2.15 * self.vuelta_tipo
-                        and (len(Td) < self.tours.get(d, 0) or (vt.get(Td[i + 1]) or 99 * self.vuelta_tipo) < 1.4 * self.vuelta_tipo)):
+                # referencia local: la vuelta siguiente (con lluvia la vuelta tipo en seco no sirve para medir el hueco)
+                ref = vt.get(Td[i + 1]) if vt.get(Td[i + 1]) and vt[Td[i + 1]] < 1.6 * self.vuelta_tipo else self.vuelta_tipo
+                if (1.85 * ref < Td[i + 1] - Td[i] < 2.15 * ref
+                        and (len(Td) < self.tours.get(d, 0)
+                             or (not estricto and (vt.get(Td[i + 1]) or 99 * self.vuelta_tipo) < 1.4 * self.vuelta_tipo))):
                     Td.insert(i + 1, (Td[i] + Td[i + 1]) / 2)
-                    self.reparaciones.append(('no registrado', d, round(Td[i + 1], 1)))
+                    rep.append(('no registrado', d, round(Td[i + 1], 1)))
                 i += 1
             log, k = [], 0
             for t, v, ok in ev:
@@ -126,14 +178,71 @@ class Carrera:
                 while abs(Td[k] - t) > 1e-6:
                     k += 1
                 log.append((t, v, k + 1))
-            self.T[d], self.LOG[d] = Td, log
-            if d in self.tours and len(Td) != self.tours[d]:
-                self.avisos.append(f'kart {d}: {len(Td)} vueltas reconstruidas frente a {self.tours[d]} oficiales')
+            return Td, log, rep
+
+        reps = {}
+        for d, K in by.items():
+            self.T[d], self.LOG[d], reps[d] = reconstruir(d, K, False)
+        # Un paso insertado que deja al kart con más vueltas que alguien clasificado por delante contradice la
+        # clasificación oficial: el cronometraje tampoco contó ese paso. Manda la clasificación oficial (las
+        # posiciones del informe son las del cronometraje), así que ese kart se rehace sin el paso de más.
+        delante = None
+        lid0 = next((d for d in self.orden if d in self.T), None)
+        # solo si la cuenta oficial es fiable: en algunas sesiones el snapshot se queda una vuelta atrás hasta para el líder
+        fiable = lid0 is not None and len(self.T[lid0]) == self.tours.get(lid0)
+        for d in self.orden if fiable else []:
+            if d not in self.T:
+                continue
+            if delante is not None and len(self.T[d]) > delante and len(self.T[d]) > self.tours.get(d, 0) and reps[d]:
+                Td, log, rep = reconstruir(d, by[d], True)
+                for x in reps[d]:
+                    if x not in rep:
+                        self.reparaciones.append(('paso no contado por el cronometraje', d, x[2]))
+                self.T[d], self.LOG[d], reps[d] = Td, log, rep
+            n_d = max(len(self.T[d]), self.tours.get(d, 0))
+            delante = n_d if delante is None else min(delante, n_d)
+        for d in by:
+            self.reparaciones += reps[d]
+            if d in self.tours and len(self.T[d]) != self.tours[d]:
+                self.avisos.append(f'kart {d}: {len(self.T[d])} vueltas reconstruidas frente a {self.tours[d]} oficiales')
+        # --- enganche tardío: el logger abrió la sesión con la carrera en marcha (p. ej. tras un reinicio o un corte).
+        # A casi todos los karts les faltan las mismas primeras vueltas frente a la cuenta oficial. Se anteponen
+        # estimadas (hacia atrás con su primera vuelta cronometrada), sin tiempo, para conservar la numeración oficial,
+        # y el cero pasa a la salida estimada.
+        self.previas, self.enganche = {}, None
+        falta = {d: self.tours[d] - len(self.T[d]) for d in self.T if d in self.tours}
+        if (self.relanzada is None and not presalida and falta
+                and 2 * sum(1 for k in falta.values() if k >= 2) >= len(falta)):
+            # vueltas previas de cada kart: desde una salida común (mediana de las que sugiere cada kart), no desde
+            # la cuenta oficial, que puede llevar vueltas descontadas por sanción o pasos perdidos a mitad de carrera
+            v0 = {d: self.LOG[d][0][1] if self.LOG[d] and self.LOG[d][0][2] == 1 else self.vuelta_tipo for d in falta}
+            s0 = float(np.median([self.T[d][0] - k * v0[d] for d, k in falta.items() if k > 0]))
+            falta = {d: max(0, round((self.T[d][0] - s0) / v0[d])) for d in falta}
+            for d, k in falta.items():
+                if k <= 0:
+                    continue
+                v0d = v0[d]
+                self.T[d] = [self.T[d][0] - v0d * j for j in range(k, 0, -1)] + self.T[d]
+                self.LOG[d] = [(t, v, L + k) for t, v, L in self.LOG[d]]
+                self.previas[d] = k
+                self.avisos = [a for a in self.avisos if not a.startswith(f'kart {d}:')]
+                if len(self.T[d]) != self.tours[d]:
+                    self.avisos.append(f'kart {d}: {len(self.T[d])} vueltas reconstruidas frente a {self.tours[d]} oficiales')
+            s = min(T[0] for T in self.T.values()) - self.vuelta_tipo     # salida estimada
+            for d in self.T:
+                self.T[d] = [t - s for t in self.T[d]]
+                self.LOG[d] = [(t - s, v, L) for t, v, L in self.LOG[d]]
+            for d in self.by:
+                self.by[d] = [(t - s, v) for t, v in self.by[d]]
+            for d in self.stops:
+                self.stops[d] = [[a - s, b - s, x] for a, b, x in self.stops[d]]
+            self.t0 = t0 = t0 + s * 1000
+            self.enganche = dict(min=-s / 60, vueltas=max(self.previas.values()))
         # paso por meta no registrado al principio o al final: el kart está en la vuelta del líder según la diferencia oficial,
         # pero le falta el paso final; se reconstruye con el paso del líder + su diferencia oficial
         lid = self.orden[0]
         for e in self.snap['equipos']:
-            d, g = e['dorsal'], e['gap'] or ''
+            d, g = e['dorsal'], e.get('gap') or ''
             if d == lid or d not in self.T or 'v' in g or not g.startswith('+') or len(self.T[d]) != len(self.T[lid]) - 1:
                 continue
             t = self.T[lid][-1] + float(g)
@@ -154,7 +263,6 @@ class Carrera:
         nor = {(d, t) for k, d, t in self.reparaciones if k == 'no registrado'}
         self.reparaciones = [(k, d, t) for k, d, t in self.reparaciones
                              if not (k == 'duplicado' and any(d == d2 and abs(t - t2) < 15 for d2, t2 in nor))]
-        dup = {(d, t) for k, d, t in self.reparaciones if k == 'duplicado'}
         self.fin = max(max(t) for t in self.T.values())
         self.la = {d: {l: v for _, v, l in self.LOG[d]} for d in self.T}
         self.fpos = {e['dorsal']: e['pos'] for e in self.snap['equipos']}
@@ -182,17 +290,30 @@ class Carrera:
                 qb[a_carrera(l['dorsal'], l['name'])].append(l['lap_time_ms'] / 1000)
             num = lambda g: float(g) if g and g[0] == '+' and 'v' not in g else 0.0
             dq = {e['dorsal']: a_carrera(e['dorsal'], e.get('name') or qn.get(e['dorsal'])) for e in eqs}
-            self.q = dict(pos={dq[e['dorsal']]: e['pos'] for e in eqs},
-                          best={dq[e['dorsal']]: base + num(e['gap']) for e in eqs},
+            best = {dq[e['dorsal']]: base + num(e['gap']) for e in eqs}
+            pos = {dq[e['dorsal']]: e['pos'] for e in eqs}
+            # snapshot del crono pisado por otra sesión (p. ej. la salida de la carrera con el crono aún abierto):
+            # su orden y sus diferencias no son de mejor vuelta. Mandan las vueltas registradas del crono.
+            mal_q = sum(1 for e in eqs if e.get('bestLap') and abs(best[dq[e['dorsal']]] - e['bestLap']) > 0.002)
+            if 2 * mal_q > len(eqs):
+                best = {d: min(v) for d, v in qb.items() if d in dq.values()}
+                pos = {d: i + 1 for i, d in enumerate(sorted(best, key=best.get))}
+                eqs = sorted(eqs, key=lambda e: best.get(dq[e['dorsal']], 999))
+                self.avisos.append('la clasificación guardada del crono no corresponde a mejores vueltas (el registro la pisó al empezar la carrera): el crono se ordena por la mejor vuelta registrada de cada kart')
+            self.q = dict(pos=pos,
+                          best=best,
                           kart={v: k for k, v in dq.items()},
                           laps=dict(qb), orden=[dq[e['dorsal']] for e in eqs])
 
     # ---------- utilidades ----------
     def nombre(self, d, corto=False):
         """Nombre del piloto; corto = 'dorsal Apellido' (con inicial si el apellido se repite)."""
-        n = getattr(self, 'alias', {}).get(d) or self.names.get(d, d).title()
+        al = getattr(self, 'alias', {}).get(d)
+        n = al or self.names.get(d, d).title()
         if not corto:
             return n
+        if al:
+            return f"{d} {al}"                   # alias elegido a mano (p. ej. nombre de equipo): tal cual
         p = n.split()
         ap = p[-1] if len(p[-1]) > 2 else n
         rep = sum(1 for x in self.names if (getattr(self, 'alias', {}).get(x) or self.names[x].title()).split()[-1] == p[-1])
@@ -212,7 +333,7 @@ class Carrera:
 
     def ocultas(self, d):
         logged = set(self.la[d])
-        return [l for l in range(1, len(self.T[d]) + 1) if l not in logged]
+        return [l for l in range(self.previas.get(d, 0) + 1, len(self.T[d]) + 1) if l not in logged]
 
     def paradas_vuelta(self, d):
         """Pares (vuelta de entrada, vuelta de salida) de cada parada."""
@@ -269,6 +390,8 @@ class Carrera:
         return self.T[r][L - 1] - self.T[yo][L - 1]
 
     def comparable(self, yo, r, L):
+        if L <= max(self.previas.get(yo, 0), self.previas.get(r, 0)):
+            return False                         # vueltas sin grabar (enganche tardío): pasos estimados
         a, b = self.estado(yo, L), self.estado(r, L)
         return a is not None and a == b and self.hueco(yo, r, L) is not None
 
@@ -288,7 +411,7 @@ class Carrera:
         """Diferencia oficial en meta (positivo = acabo delante). None si no están en la misma vuelta."""
         base, grupo = {}, 0
         for e in self.snap['equipos']:
-            g = e['gap']
+            g = e.get('gap') or ''
             if 'v' in g:
                 grupo += 1; base[e['dorsal']] = (grupo, 0.0)
             else:
