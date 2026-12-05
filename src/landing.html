@@ -5,61 +5,101 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>StintPro — Acceso</title>
   <link rel="icon" href="logo.png"/>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <meta name="theme-color" content="#07090F"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
   <style>
+    /* Material de cristal: mismos tokens que el panel 112030.es y src/glass.css */
+    :root {
+      --bg: #07090F;
+      --text-1: #f0f0f4; --text-2: #b8b8cc; --text-3: #9aa5b4;
+      --amber: #F5A623; --amber-ink: #1a1206;
+      --glass-a: rgba(31,36,43,.50); --glass-b: rgba(12,15,20,.54);
+      --glass-blur: 28px; --glass-sat: 200%; --glass-bright: 122%;
+      --glass-edge: rgba(255,255,255,.34); --glass-edge-low: rgba(255,255,255,.07);
+      --glass-border: rgba(255,255,255,.19);
+      --glass-shadow: 0 16px 38px rgba(0,0,0,.52);
+      --hair: rgba(255,255,255,.10);
+      --depth-warm: rgba(245,166,35,.13); --depth-cool: rgba(120,170,255,.11);
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100%;
-      background: #07090F;
-      color: #C8D0DB;
+      background: var(--bg);
+      color: var(--text-1);
       font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
-      min-height: 100vh;
+      min-height: 100vh; min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 32px 16px;
-      /* Halo ámbar muy tenue detrás de la tarjeta */
+      padding: calc(env(safe-area-inset-top) + 32px) 16px calc(env(safe-area-inset-bottom) + 32px);
+    }
+
+    /* Fondo: foto propia apagada + degradado, como en 112030.es */
+    .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .bg i {
+      position: absolute; inset: 0;
+      background: url('fondos/acceso.jpg') 55% 55% / cover no-repeat;
+      opacity: 0; transform: scale(1.06);
+      filter: saturate(.7) contrast(.95);
+      transition: opacity 2.6s ease, transform 16s linear;
+    }
+    .bg i.on { opacity: .34; transform: scale(1); }
+    .bg::after {
+      content: ""; position: absolute; inset: 0;
       background:
-        radial-gradient(ellipse 60% 45% at 50% 42%, rgba(245,166,35,.07), transparent 70%),
-        #07090F;
+        radial-gradient(60% 42% at 12% 0%, var(--depth-warm), transparent 70%),
+        radial-gradient(70% 52% at 95% 100%, var(--depth-cool), transparent 70%),
+        linear-gradient(180deg, rgba(7,9,15,.62) 0%, rgba(7,9,15,.30) 38%, rgba(7,9,15,.45) 70%, rgba(7,9,15,.85) 100%);
     }
 
     .wrap {
+      position: relative; z-index: 1;
       width: 100%;
-      max-width: 340px;
+      max-width: 360px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
     .logo {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 22px;
-      font-weight: 700;
-      color: #F5A623;
-      letter-spacing: 0.16em;
+      font-family: 'Special Elite', 'JetBrains Mono', monospace;
+      font-size: 46px;
+      font-weight: 400;
+      line-height: .95;
+      color: var(--text-1);
+      letter-spacing: .02em;
     }
+    .logo span { color: var(--amber); }
 
     .tagline {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: #4E5E72;
-      letter-spacing: 0.14em;
-      margin-top: 8px;
+      font-size: 10.5px;
+      color: var(--text-3);
+      letter-spacing: 0.22em;
+      margin-top: 10px;
       margin-bottom: 28px;
     }
 
     .card {
       width: 100%;
-      background: #0D1018;
-      border: 1px solid #1A2030;
-      border-radius: 6px;
       padding: 28px;
-      box-shadow: 0 18px 50px rgba(0,0,0,.45);
+      border-radius: 18px;
+      background: linear-gradient(158deg, var(--glass-a), var(--glass-b));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+      box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 -1px 0 var(--glass-edge-low), var(--glass-shadow);
+      border: .5px solid var(--glass-border);
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .card { background: #151a21; }
     }
 
     .card[hidden] { display: none; }
@@ -67,8 +107,9 @@
     .card-title {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      color: #F5A623;
-      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: 0.14em;
       margin-bottom: 20px;
     }
 
@@ -78,61 +119,85 @@
 
     label {
       font-size: 11px;
-      color: #4E5E72;
+      color: var(--text-3);
       letter-spacing: 0.06em;
     }
 
     input {
-      background: #07090F;
-      border: 1px solid #1A2030;
-      border-radius: 3px;
-      padding: 10px 12px;
-      font-size: 14px;
-      color: #EDF0F4;
+      background: rgba(7,9,15,.45);
+      border: .5px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 16px; /* 16px: iOS no hace zoom al enfocar */
+      color: var(--text-1);
       font-family: 'Inter', sans-serif;
       outline: none;
       width: 100%;
-      transition: border-color 0.15s;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.35);
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
 
-    input:focus { border-color: #F5A623; }
-    input::placeholder { color: #2A3848; }
+    input:focus {
+      border-color: var(--amber);
+      background: rgba(7,9,15,.6);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.35), 0 0 0 3px rgba(245,166,35,.16);
+    }
+    input::placeholder { color: #5b6676; }
 
     .err {
       font-size: 12px;
-      color: #c04444;
+      color: #ff8a80;
       min-height: 16px;
       text-align: center;
     }
 
     .btn-submit {
       width: 100%;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 500;
-      color: #07090F;
-      background: #F5A623;
+      color: var(--amber-ink);
+      background: var(--amber);
       border: none;
-      padding: 11px;
-      border-radius: 3px;
+      padding: 12px;
+      border-radius: 10px;
       cursor: pointer;
       font-family: 'Inter', sans-serif;
-      transition: opacity 0.15s;
+      box-shadow: 0 6px 18px rgba(245,166,35,.28), inset 0 1px 0 rgba(255,255,255,.35);
+      transition: opacity 0.15s, transform .12s ease;
     }
 
-    .btn-submit:hover { opacity: 0.88; }
-    .btn-submit:disabled { opacity: 0.6; cursor: default; }
+    .btn-submit:hover { opacity: 0.9; }
+    .btn-submit:active { transform: scale(.98); }
+    .btn-submit:disabled { opacity: 0.6; cursor: default; transform: none; }
+    .btn-submit:focus-visible, .note a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 
     .note {
       font-size: 12px;
-      color: #3E4E62;
+      color: var(--text-3);
       text-align: center;
       margin-top: 18px;
     }
+    .note a { color: var(--text-2); text-decoration: none; border-bottom: .5px solid rgba(255,255,255,.25); }
+    .note a:hover { color: var(--amber); border-color: var(--amber); }
+
+    .pie {
+      font-family: 'Special Elite', 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--text-3);
+      opacity: .75;
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) { :root { --glass-blur: 18px; } }
+    @media (max-width: 360px) { .logo { font-size: 40px; } .card { padding: 22px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i id="bg-foto"></i></div>
 <main class="wrap">
-  <div class="logo">STINTPRO</div>
+  <h1 class="logo">STINTPRO<span>.</span></h1>
   <div class="tagline">KARTING STRATEGY</div>
 
   <!-- Login -->
@@ -152,8 +217,9 @@
     </div>
   </form>
 
-  <p class="note"><a href="#" id="reset-link" onclick="handleReset(); return false;" style="color:#8A9AAE">¿Has olvidado la contraseña?</a></p>
+  <p class="note"><a href="#" id="reset-link" onclick="handleReset(); return false;">¿Has olvidado la contraseña?</a></p>
   <p class="note">Acceso solo por invitación</p>
+  <p class="pie">All Karting GP1 · Henakart inverso</p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
@@ -161,6 +227,13 @@
 <script src="firebase-config.js"></script>
 <script src="firebase-auth.js"></script>
 <script>
+  // Fondo: entra con fundido cuando la foto ya está cargada
+  (function () {
+    var capa = document.getElementById('bg-foto'), img = new Image();
+    img.onload = function () { capa.classList.add('on'); };
+    img.src = 'fondos/acceso.jpg';
+  })();
+
   var NO_ACCESS_MSG = 'Tu cuenta no tiene acceso a StintPro. Pide una invitación al administrador.';
   if (new URLSearchParams(location.search).has('sin-acceso')) {
     document.getElementById('login-err').textContent = NO_ACCESS_MSG;
