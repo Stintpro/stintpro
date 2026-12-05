@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
   <style>
-    /* Material de cristal: mismos tokens que el panel 112030.es y src/glass.css */
+    /* Tokens del cristal (los mismos de styles.css y del panel 112030.es); el material está en glass.css */
     :root {
       --bg: #07090F;
       --text-1: #f0f0f4; --text-2: #b8b8cc; --text-3: #9aa5b4;
@@ -88,18 +88,13 @@
       margin-bottom: 28px;
     }
 
+    /* El material (fondo, desenfoque, sombras) viene de glass.css (.sp-glass);
+       aquí solo la forma y el borde, que glass.css deja a cada consumidor. */
     .card {
       width: 100%;
       padding: 28px;
       border-radius: 18px;
-      background: linear-gradient(158deg, var(--glass-a), var(--glass-b));
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
-      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
-      box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 -1px 0 var(--glass-edge-low), var(--glass-shadow);
       border: .5px solid var(--glass-border);
-    }
-    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .card { background: #151a21; }
     }
 
     .card[hidden] { display: none; }
@@ -193,6 +188,7 @@
     @media (max-width: 360px) { .logo { font-size: 40px; } .card { padding: 22px; } }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
+  <link rel="stylesheet" href="glass.css"/>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i id="bg-foto"></i></div>
@@ -201,7 +197,7 @@
   <div class="tagline">KARTING STRATEGY</div>
 
   <!-- Login -->
-  <form id="card-login" class="card" onsubmit="handleLogin(); return false;">
+  <form id="card-login" class="card sp-glass" onsubmit="handleLogin(); return false;">
     <div class="card-title">INICIAR SESIÓN</div>
     <div class="fields">
       <div class="field">
