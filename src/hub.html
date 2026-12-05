@@ -5,33 +5,105 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>StintPro — Hub</title>
   <link rel="icon" href="logo.png"/>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <meta name="theme-color" content="#07090F"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; background: #07090F; color: #C8D0DB; font-family: 'Inter', sans-serif; }
-    .page { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; gap: 48px; }
-    .logo { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #F5A623; letter-spacing: 0.12em; }
-    .subtitle { font-size: 13px; color: #3E4E62; margin-top: 6px; text-align: center; }
-    .cards { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 340px; }
-    .card {
-      display: flex; align-items: center; gap: 18px;
-      background: #0D1018; border: 1px solid #1A2030; border-radius: 6px;
-      padding: 20px 22px; cursor: pointer; text-decoration: none;
-      transition: border-color 0.15s, background 0.15s;
+    /* Tokens del cristal (los mismos de styles.css y del panel 112030.es); el material está en glass.css */
+    :root {
+      --bg: #07090F;
+      --text-1: #f0f0f4; --text-2: #b8b8cc; --text-3: #9aa5b4;
+      --amber: #F5A623;
+      --glass-a: rgba(31,36,43,.50); --glass-b: rgba(12,15,20,.54);
+      --glass-a-hi: rgba(44,51,61,.58); --glass-b-hi: rgba(18,22,29,.60);
+      --glass-blur: 28px; --glass-sat: 200%; --glass-bright: 122%;
+      --glass-edge: rgba(255,255,255,.34); --glass-edge-low: rgba(255,255,255,.07);
+      --glass-border: rgba(255,255,255,.19);
+      --glass-shadow: 0 16px 38px rgba(0,0,0,.52);
+      --depth-warm: rgba(245,166,35,.13); --depth-cool: rgba(120,170,255,.11);
     }
-    .card:hover { border-color: #F5A623; background: rgba(245,166,35,0.04); }
-    .card-icon { font-size: 22px; flex-shrink: 0; width: 28px; text-align: center; }
-    .card-title { font-size: 14px; font-weight: 500; color: #EDF0F4; margin-bottom: 3px; }
-    .card-desc { font-size: 12px; color: #3E4E62; }
-    .signout { font-size: 12px; color: #2A3848; background: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
-    .signout:hover { color: #4E5E72; }
-    .top-nav { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 16px 28px; }
-    .nav-user { font-size: 12px; color: #2A3848; font-family: 'JetBrains Mono', monospace; }
-    .nav-btn { font-size: 12px; color: #3E4E62; background: none; border: 1px solid #1A2030; border-radius: 3px; padding: 6px 14px; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: color .15s, border-color .15s; }
-    .nav-btn:hover { color: #C8D0DB; border-color: #2A3848; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; background: var(--bg); color: var(--text-1); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+
+    /* Fondo: foto propia apagada + degradado, como en 112030.es */
+    .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .bg i {
+      position: absolute; inset: 0;
+      background: url('fondos/hub.jpg') 42% 50% / cover no-repeat;
+      opacity: 0; transform: scale(1.06);
+      filter: saturate(.7) contrast(.95);
+      transition: opacity 2.6s ease, transform 16s linear;
+    }
+    .bg i.on { opacity: .34; transform: scale(1); }
+    .bg::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(60% 42% at 12% 0%, var(--depth-warm), transparent 70%),
+        radial-gradient(70% 52% at 95% 100%, var(--depth-cool), transparent 70%),
+        linear-gradient(180deg, rgba(7,9,15,.62) 0%, rgba(7,9,15,.30) 38%, rgba(7,9,15,.45) 70%, rgba(7,9,15,.85) 100%);
+    }
+
+    .page {
+      position: relative; z-index: 1;
+      min-height: 100vh; min-height: 100dvh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: calc(env(safe-area-inset-top) + 72px) 18px calc(env(safe-area-inset-bottom) + 40px);
+      gap: 34px;
+    }
+    .logo { font-family: 'Special Elite', 'JetBrains Mono', monospace; font-size: 46px; font-weight: 400; line-height: .95; color: var(--text-1); letter-spacing: .02em; }
+    .logo span { color: var(--amber); }
+    .subtitle { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-3); letter-spacing: .18em; text-transform: uppercase; margin-top: 12px; text-align: center; }
+
+    .cards { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 360px; }
+    /* El material viene de glass.css (.sp-glass); aquí forma, borde y estados */
+    .card {
+      position: relative;
+      display: flex; align-items: center; gap: 16px;
+      border: .5px solid var(--glass-border); border-radius: 18px;
+      padding: 18px 20px; cursor: pointer; text-decoration: none; color: inherit;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .12s ease, border-color .15s ease;
+    }
+    .card.sp-glass:hover { background: linear-gradient(158deg, var(--glass-a-hi), var(--glass-b-hi)); border-color: rgba(245,166,35,.55); }
+    .card:active { transform: scale(.98); }
+    .card:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    .card-icon {
+      flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      font-size: 21px; background: rgba(245,166,35,.10); border: .5px solid rgba(245,166,35,.28);
+    }
+    .card-title { font-size: 15px; font-weight: 500; color: var(--text-1); margin-bottom: 3px; }
+    .card-desc { font-size: 12.5px; color: var(--text-2); }
+    .card-arrow { margin-left: auto; color: var(--text-3); font-size: 18px; transition: transform .15s ease, color .15s ease; }
+    .card:hover .card-arrow { transform: translateX(2px); color: var(--amber); }
+
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 2;
+      display: flex; justify-content: flex-end; align-items: center; gap: 10px;
+      padding: calc(env(safe-area-inset-top) + 16px) 22px 16px;
+    }
+    .nav-user { font-size: 12px; color: var(--text-3); font-family: 'JetBrains Mono', monospace; margin-right: 4px; }
+    .nav-btn {
+      font-size: 12px; color: var(--text-2); background: rgba(12,15,20,.45);
+      border: .5px solid var(--glass-border); border-radius: 999px; padding: 7px 14px;
+      cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    .nav-btn:hover { color: var(--text-1); border-color: rgba(245,166,35,.55); background: rgba(12,15,20,.6); }
+    .nav-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+    .pie { font-family: 'Special Elite', 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--text-3); opacity: .75; text-align: center; }
+
+    @media (max-width: 640px) { :root { --glass-blur: 18px; } }
+    @media (max-width: 380px) { .logo { font-size: 40px; } .nav-user { display: none; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
+  <link rel="stylesheet" href="glass.css"/>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i id="bg-foto"></i></div>
 <div class="top-nav">
   <span class="nav-user" id="nav-user"></span>
   <a href="/profile.html" class="nav-btn">Mi perfil</a>
@@ -40,11 +112,13 @@
 
 <div class="page">
   <div style="text-align:center">
-    <div class="logo">STINTPRO</div>
+    <h1 class="logo">STINTPRO<span>.</span></h1>
     <div class="subtitle">¿A dónde vas?</div>
   </div>
 
   <div class="cards" id="cards"></div>
+
+  <p class="pie">Henakart 3H · noviembre 2026</p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
@@ -52,6 +126,13 @@
 <script src="firebase-config.js"></script>
 <script src="firebase-auth.js"></script>
 <script>
+  // Fondo: entra con fundido cuando la foto ya está cargada
+  (function () {
+    var capa = document.getElementById('bg-foto'), img = new Image();
+    img.onload = function () { capa.classList.add('on'); };
+    img.src = 'fondos/hub.jpg';
+  })();
+
   SPAuth.ready().then(async function (u) {
     if (!u) { window.location.replace('/landing.html'); return; }
     if (!(await SPAuth.isAdmin())) { window.location.replace('/index.html'); return; }
@@ -71,9 +152,10 @@
       cards.push({ href: '/admin.html', icon: '⚙️', title: 'Panel Admin', desc: 'Usuarios y diagnóstico' });
     }
     document.getElementById('cards').innerHTML = cards.map(function(c) {
-      return '<a class="card" href="' + c.href + '">' +
+      return '<a class="card sp-glass" href="' + c.href + '">' +
         '<div class="card-icon">' + c.icon + '</div>' +
         '<div><div class="card-title">' + c.title + '</div><div class="card-desc">' + c.desc + '</div></div>' +
+        '<span class="card-arrow" aria-hidden="true">›</span>' +
         '</a>';
     }).join('');
   }
