@@ -368,6 +368,15 @@ body.hc #screen-setup::before, body.hc #screen-setup::after { display:none; }
 
 /* ═══ DASHBOARD ═══════════════════════════════════════════════════════ */
 #screen-dash { overflow:hidden; }
+/* Foto de fondo SOLO en el panel de endurance (gestión de carrera), elegida por
+   el dueño. Más apagada que en las pantallas de entrada (.22 y velo más oscuro)
+   porque detrás hay tiempos que leer. isolation:isolate deja las capas z-index:-1
+   ENCIMA del fondo opaco y DEBAJO del contenido. En ☀ se quita, como el cristal. */
+#screen-dash.modo-endurance{position:relative;isolation:isolate;}
+#screen-dash.modo-endurance::before,#screen-dash.modo-endurance::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;}
+#screen-dash.modo-endurance::before{background:url('fondos/endurance.jpg') 50% 22%/cover no-repeat;opacity:.22;filter:saturate(.75) contrast(.95);}
+#screen-dash.modo-endurance::after{background:linear-gradient(180deg,rgba(14,15,17,.35) 0%,rgba(14,15,17,.20) 40%,rgba(14,15,17,.55) 100%);}
+body.hc #screen-dash.modo-endurance::before,body.hc #screen-dash.modo-endurance::after{display:none;}
 .nav-btn { flex:1;padding:8px 6px;font-size:13.5px;font-weight:500;color:var(--text-2);background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;justify-content:center;gap:5px; }
 .nav-btn:hover { color:var(--text-1); }
 .nav-btn.active { color:var(--text-1);border-bottom:2px solid var(--text-1);background:var(--bg-card); }

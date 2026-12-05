@@ -377,6 +377,7 @@ window.showSprintDashboard=function(cfg){
   document.getElementById('screen-setup').classList.remove('active');
   const el=document.getElementById('screen-dash');
   el.classList.add('active');
+  el.classList.remove('modo-endurance'); // la foto de fondo es solo de endurance
   el.innerHTML=''; // Limpiar dashboard anterior
   _spInjectSetupBtn();
 

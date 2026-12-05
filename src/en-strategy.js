@@ -848,7 +848,7 @@ window.showEnduranceDashboard=function(cfg){
 
   document.getElementById('screen-setup').classList.remove('active');
   const el=document.getElementById('screen-dash');
-  el.classList.add('active');
+  el.classList.add('active','modo-endurance'); // modo-endurance: foto de fondo (panel.css)
   el.innerHTML=''; // Limpiar dashboard anterior
   _enInjectSetupBtn();
   if(typeof _enInjectRaceCfgBtn==='function')_enInjectRaceCfgBtn();
@@ -1420,7 +1420,7 @@ window._enGoBack=function(){
   _enPilotHistoryFetching=false;
   _enPilotRatings={};
   _enPilotRatingsFetching=false;
-  document.getElementById('screen-dash').classList.remove('active');
+  document.getElementById('screen-dash').classList.remove('active','modo-endurance');
   document.getElementById('screen-setup').classList.add('active');
   if(typeof renderSetup==='function')renderSetup();
 };
