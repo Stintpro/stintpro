@@ -1,0 +1,8048 @@
+[
+ {
+  "fp": "FP1",
+  "t0": 1794492958249,
+  "n": 14,
+  "files": [
+   "campillos_FP1-FP1_2026-11-12T14-15-58.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "41",
+    "best": 103.221,
+    "laps": 1
+   },
+   {
+    "pos": 2,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "45",
+    "best": 104.084,
+    "laps": 1
+   },
+   {
+    "pos": 3,
+    "name": "IWO GURDAK",
+    "kart": "35",
+    "best": 104.488,
+    "laps": 2
+   },
+   {
+    "pos": 4,
+    "name": "RUBÉN CASADO",
+    "kart": "51",
+    "best": 104.85,
+    "laps": 1
+   },
+   {
+    "pos": 5,
+    "name": "MIHAJLO VUCINIC",
+    "kart": "42",
+    "best": 104.851,
+    "laps": 1
+   },
+   {
+    "pos": 6,
+    "name": "ÁLVARO CÁRCELES",
+    "kart": "44",
+    "best": 105.35,
+    "laps": 1
+   },
+   {
+    "pos": 7,
+    "name": "KEVIN SÁEZ",
+    "kart": "31",
+    "best": 105.644,
+    "laps": 1
+   },
+   {
+    "pos": 8,
+    "name": "NICOLAS FERRER",
+    "kart": "53",
+    "best": 105.82300000000001,
+    "laps": 1
+   },
+   {
+    "pos": 9,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "43",
+    "best": 106.719,
+    "laps": 1
+   },
+   {
+    "pos": 10,
+    "name": "CARLOS SALVAT",
+    "kart": "38",
+    "best": 106.918,
+    "laps": 1
+   },
+   {
+    "pos": 11,
+    "name": "NICO SCHWEINZER",
+    "kart": "56",
+    "best": 107.741,
+    "laps": 1
+   },
+   {
+    "pos": 12,
+    "name": "JULIÁN SUAZO PEREZ",
+    "kart": "47",
+    "best": 108.245,
+    "laps": 1
+   },
+   {
+    "pos": 13,
+    "name": "ALEXANDER RÖCK",
+    "kart": "32",
+    "best": 109.076,
+    "laps": 1
+   },
+   {
+    "pos": 14,
+    "name": "MARIO BELLIDO",
+    "kart": "58",
+    "best": 112.42,
+    "laps": 2
+   }
+  ]
+ },
+ {
+  "fp": "FP2",
+  "t0": 1794493652953,
+  "n": 6,
+  "files": [
+   "campillos_FP2-FP2_2026-11-12T14-27-32.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "32",
+    "best": 134.144,
+    "laps": 4
+   },
+   {
+    "pos": 2,
+    "name": "ANTONIO HERNÁNDEZ PALAU",
+    "kart": "42",
+    "best": 135.222,
+    "laps": 3
+   },
+   {
+    "pos": 3,
+    "name": "IWO GURDAK",
+    "kart": "43",
+    "best": 135.773,
+    "laps": 3
+   },
+   {
+    "pos": 4,
+    "name": "RUBÉN CASADO",
+    "kart": "31",
+    "best": 136.826,
+    "laps": 4
+   },
+   {
+    "pos": 5,
+    "name": "ADRIAN SIRVENT",
+    "kart": "56",
+    "best": 137.369,
+    "laps": 3
+   },
+   {
+    "pos": 6,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "47",
+    "best": 140.074,
+    "laps": 3
+   }
+  ]
+ },
+ {
+  "fp": "FP3",
+  "t0": 1794494545278,
+  "n": 14,
+  "files": [
+   "campillos_FP3-FP3_2026-11-12T14-42-25.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "RUBÉN CASADO",
+    "kart": "38",
+    "best": 135.915,
+    "laps": 4
+   },
+   {
+    "pos": 2,
+    "name": "CARLOS SALVAT",
+    "kart": "53",
+    "best": 136.089,
+    "laps": 3
+   },
+   {
+    "pos": 3,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "32",
+    "best": 137.142,
+    "laps": 4
+   },
+   {
+    "pos": 4,
+    "name": "ÁLVARO CÁRCELES",
+    "kart": "35",
+    "best": 137.56,
+    "laps": 5
+   },
+   {
+    "pos": 5,
+    "name": "ADRIAN SIRVENT",
+    "kart": "47",
+    "best": 138.019,
+    "laps": 3
+   },
+   {
+    "pos": 6,
+    "name": "HENRIK BACH HANSEN",
+    "kart": "43",
+    "best": 139.813,
+    "laps": 3
+   },
+   {
+    "pos": 7,
+    "name": "NICOLAS FERRER",
+    "kart": "51",
+    "best": 140.526,
+    "laps": 3
+   },
+   {
+    "pos": 8,
+    "name": "JULIÁN SUAZO PEREZ",
+    "kart": "45",
+    "best": 140.852,
+    "laps": 3
+   },
+   {
+    "pos": 9,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "44",
+    "best": 141.016,
+    "laps": 3
+   },
+   {
+    "pos": 10,
+    "name": "EJSING LUND",
+    "kart": "56",
+    "best": 141.363,
+    "laps": 3
+   },
+   {
+    "pos": 11,
+    "name": "NIKOLA GEORGIEV",
+    "kart": "58",
+    "best": 141.689,
+    "laps": 3
+   },
+   {
+    "pos": 12,
+    "name": "JACOB SKALLERGÅRD",
+    "kart": "31",
+    "best": 142.272,
+    "laps": 3
+   },
+   {
+    "pos": 13,
+    "name": "MARIO BELLIDO",
+    "kart": "41",
+    "best": 143.654,
+    "laps": 3
+   },
+   {
+    "pos": 14,
+    "name": "MICHAEL HAVE",
+    "kart": "42",
+    "best": 143.678,
+    "laps": 3
+   }
+  ]
+ },
+ {
+  "fp": "FP4",
+  "t0": 1794495598957,
+  "n": 11,
+  "files": [
+   "campillos_FP4-FP4_2026-11-12T14-59-58.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "41",
+    "best": 131.955,
+    "laps": 4
+   },
+   {
+    "pos": 2,
+    "name": "IWO GURDAK",
+    "kart": "31",
+    "best": 132.567,
+    "laps": 5
+   },
+   {
+    "pos": 3,
+    "name": "CARLOS SALVAT",
+    "kart": "53",
+    "best": 133.544,
+    "laps": 3
+   },
+   {
+    "pos": 4,
+    "name": "RUBÉN CASADO",
+    "kart": "45",
+    "best": 134.122,
+    "laps": 3
+   },
+   {
+    "pos": 5,
+    "name": "ALVARO CARCELES",
+    "kart": "47",
+    "best": 135.882,
+    "laps": 5
+   },
+   {
+    "pos": 6,
+    "name": "NICOLAS FERRER",
+    "kart": "56",
+    "best": 137.101,
+    "laps": 3
+   },
+   {
+    "pos": 7,
+    "name": "NICO SCHWEINZER",
+    "kart": "43",
+    "best": 138.527,
+    "laps": 3
+   },
+   {
+    "pos": 8,
+    "name": "ALEXANDER RÖCK",
+    "kart": "58",
+    "best": 138.54500000000002,
+    "laps": 3
+   },
+   {
+    "pos": 9,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "51",
+    "best": 138.949,
+    "laps": 3
+   },
+   {
+    "pos": 10,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "42",
+    "best": 139.313,
+    "laps": 3
+   },
+   {
+    "pos": 11,
+    "name": "MIHAJLO VUCINIC",
+    "kart": "44",
+    "best": 140.999,
+    "laps": 3
+   }
+  ]
+ },
+ {
+  "fp": "FP5",
+  "t0": 1794497000240,
+  "n": 24,
+  "files": [
+   "campillos_FP5-FP5_2026-11-12T15-23-20.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "58",
+    "best": 126.289,
+    "laps": 4
+   },
+   {
+    "pos": 2,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "4",
+    "best": 127.391,
+    "laps": 4
+   },
+   {
+    "pos": 3,
+    "name": "IWO GURDAK",
+    "kart": "30",
+    "best": 127.615,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "FRANCISCO RAMIREZ",
+    "kart": "13",
+    "best": 127.814,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "47",
+    "best": 128.501,
+    "laps": 6
+   },
+   {
+    "pos": 6,
+    "name": "RUBÉN CASADO",
+    "kart": "48",
+    "best": 128.562,
+    "laps": 4
+   },
+   {
+    "pos": 7,
+    "name": "ANTONIO HERNÁNDEZ PALAU",
+    "kart": "51",
+    "best": 129.963,
+    "laps": 4
+   },
+   {
+    "pos": 8,
+    "name": "ADRIAN SIRVENT",
+    "kart": "50",
+    "best": 130.368,
+    "laps": 4
+   },
+   {
+    "pos": 9,
+    "name": "GÁBOR SULLER",
+    "kart": "42",
+    "best": 130.773,
+    "laps": 4
+   },
+   {
+    "pos": 10,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "60",
+    "best": 131.154,
+    "laps": 4
+   },
+   {
+    "pos": 11,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "44",
+    "best": 131.35399999999998,
+    "laps": 4
+   },
+   {
+    "pos": 12,
+    "name": "TOMAS SEMPERE",
+    "kart": "20",
+    "best": 131.875,
+    "laps": 4
+   },
+   {
+    "pos": 13,
+    "name": "ZOLTAN TAMBA",
+    "kart": "41",
+    "best": 132.293,
+    "laps": 4
+   },
+   {
+    "pos": 14,
+    "name": "JACOB SKALLERGÅRD",
+    "kart": "38",
+    "best": 133.252,
+    "laps": 4
+   },
+   {
+    "pos": 15,
+    "name": "EJSING LUND",
+    "kart": "32",
+    "best": 133.252,
+    "laps": 4
+   },
+   {
+    "pos": 16,
+    "name": "JULIÁN SUAZO PEREZ",
+    "kart": "54",
+    "best": 134.594,
+    "laps": 4
+   },
+   {
+    "pos": 17,
+    "name": "ANDRÀS BOA",
+    "kart": "31",
+    "best": 134.86599999999999,
+    "laps": 3
+   },
+   {
+    "pos": 18,
+    "name": "PIPE NAVARRO",
+    "kart": "35",
+    "best": 135.084,
+    "laps": 4
+   },
+   {
+    "pos": 19,
+    "name": "HENRIK BACH HANSEN",
+    "kart": "53",
+    "best": 135.217,
+    "laps": 4
+   },
+   {
+    "pos": 20,
+    "name": "JOSE CORBALAN SOCARRADES",
+    "kart": "40",
+    "best": 135.823,
+    "laps": 4
+   },
+   {
+    "pos": 21,
+    "name": "THOMAS FARRAN",
+    "kart": "45",
+    "best": 138.942,
+    "laps": 3
+   },
+   {
+    "pos": 22,
+    "name": "VIKTOR NEMETH",
+    "kart": "56",
+    "best": 138.963,
+    "laps": 3
+   },
+   {
+    "pos": 23,
+    "name": "MICHAEL HAVE",
+    "kart": "43",
+    "best": 139.995,
+    "laps": 3
+   },
+   {
+    "pos": 24,
+    "name": "MIRIAM DURÁ",
+    "kart": "37",
+    "best": 142.571,
+    "laps": 3
+   }
+  ]
+ },
+ {
+  "fp": "FP6",
+  "t0": 1794498066225,
+  "n": 8,
+  "files": [
+   "campillos_FP6-FP6_2026-11-12T15-41-06.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "RUBÉN CASADO",
+    "kart": "40",
+    "best": 119.162,
+    "laps": 5
+   },
+   {
+    "pos": 2,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "20",
+    "best": 119.345,
+    "laps": 4
+   },
+   {
+    "pos": 3,
+    "name": "ADRIAN SIRVENT",
+    "kart": "42",
+    "best": 120.996,
+    "laps": 4
+   },
+   {
+    "pos": 4,
+    "name": "GÁBOR SULLER",
+    "kart": "35",
+    "best": 121.235,
+    "laps": 4
+   },
+   {
+    "pos": 5,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "51",
+    "best": 121.521,
+    "laps": 4
+   },
+   {
+    "pos": 6,
+    "name": "VIKTOR NEMETH",
+    "kart": "41",
+    "best": 122.906,
+    "laps": 4
+   },
+   {
+    "pos": 7,
+    "name": "ZOLTAN TAMBA",
+    "kart": "54",
+    "best": 125.246,
+    "laps": 4
+   },
+   {
+    "pos": 8,
+    "name": "ANDRÀS BOA",
+    "kart": "53",
+    "best": 125.682,
+    "laps": 4
+   }
+  ]
+ },
+ {
+  "fp": "FP7",
+  "t0": 1794499011739,
+  "n": 15,
+  "files": [
+   "campillos_FP7-FP7_2026-11-12T15-56-51.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "45",
+    "best": 108.61500000000001,
+    "laps": 5
+   },
+   {
+    "pos": 2,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "31",
+    "best": 108.888,
+    "laps": 6
+   },
+   {
+    "pos": 3,
+    "name": "IWO GURDAK",
+    "kart": "56",
+    "best": 109.15100000000001,
+    "laps": 4
+   },
+   {
+    "pos": 4,
+    "name": "JAVIER MARTINEZ",
+    "kart": "38",
+    "best": 109.175,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "ANTONIO HERNÁNDEZ PALAU",
+    "kart": "37",
+    "best": 109.664,
+    "laps": 4
+   },
+   {
+    "pos": 6,
+    "name": "MIHAJLO VUCINIC",
+    "kart": "58",
+    "best": 110.48599999999999,
+    "laps": 4
+   },
+   {
+    "pos": 7,
+    "name": "NICO SCHWEINZER",
+    "kart": "4",
+    "best": 110.62700000000001,
+    "laps": 4
+   },
+   {
+    "pos": 8,
+    "name": "JULIÁN SUAZO PEREZ",
+    "kart": "47",
+    "best": 111.4,
+    "laps": 4
+   },
+   {
+    "pos": 9,
+    "name": "NIKOLA GEORGIEV",
+    "kart": "50",
+    "best": 111.696,
+    "laps": 4
+   },
+   {
+    "pos": 10,
+    "name": "MORRISON MEUNIER",
+    "kart": "48",
+    "best": 111.985,
+    "laps": 4
+   },
+   {
+    "pos": 11,
+    "name": "RUBÉN CASADO",
+    "kart": "44",
+    "best": 111.994,
+    "laps": 4
+   },
+   {
+    "pos": 12,
+    "name": "RALITSA GADEVA",
+    "kart": "60",
+    "best": 114.366,
+    "laps": 4
+   },
+   {
+    "pos": 13,
+    "name": "JAIME GÓMEZ GÓMEZ",
+    "kart": "43",
+    "best": 114.374,
+    "laps": 4
+   },
+   {
+    "pos": 14,
+    "name": "IVAN DIMCHEV",
+    "kart": "13",
+    "best": 114.517,
+    "laps": 4
+   },
+   {
+    "pos": 15,
+    "name": "THOMAS FARRAN",
+    "kart": "32",
+    "best": 118.41,
+    "laps": 4
+   }
+  ]
+ },
+ {
+  "fp": "FP8",
+  "t0": 1794499954686,
+  "n": 19,
+  "files": [
+   "campillos_FP8-FP8_2026-11-12T16-12-34.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "42",
+    "best": 97.333,
+    "laps": 5
+   },
+   {
+    "pos": 2,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "51",
+    "best": 98.512,
+    "laps": 7
+   },
+   {
+    "pos": 3,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "20",
+    "best": 98.654,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "IWO GURDAK",
+    "kart": "54",
+    "best": 98.866,
+    "laps": 5
+   },
+   {
+    "pos": 5,
+    "name": "EJSING LUND",
+    "kart": "43",
+    "best": 99.07300000000001,
+    "laps": 5
+   },
+   {
+    "pos": 6,
+    "name": "ANDRÀS BOA",
+    "kart": "41",
+    "best": 99.31,
+    "laps": 5
+   },
+   {
+    "pos": 7,
+    "name": "NIKOLA GEORGIEV",
+    "kart": "4",
+    "best": 99.712,
+    "laps": 5
+   },
+   {
+    "pos": 8,
+    "name": "GÁBOR SULLER",
+    "kart": "35",
+    "best": 99.77799999999999,
+    "laps": 5
+   },
+   {
+    "pos": 9,
+    "name": "JAIME GÓMEZ GÓMEZ",
+    "kart": "13",
+    "best": 100.507,
+    "laps": 5
+   },
+   {
+    "pos": 10,
+    "name": "RUBÉN CASADO",
+    "kart": "58",
+    "best": 100.687,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "50",
+    "best": 101.19200000000001,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "JACOB SKALLERGÅRD",
+    "kart": "56",
+    "best": 101.243,
+    "laps": 5
+   },
+   {
+    "pos": 13,
+    "name": "MORRISON MEUNIER",
+    "kart": "38",
+    "best": 101.44200000000001,
+    "laps": 5
+   },
+   {
+    "pos": 14,
+    "name": "JAVIER MARTINEZ",
+    "kart": "37",
+    "best": 101.751,
+    "laps": 5
+   },
+   {
+    "pos": 15,
+    "name": "DANI SARRÓ GALERA",
+    "kart": "44",
+    "best": 102.333,
+    "laps": 4
+   },
+   {
+    "pos": 16,
+    "name": "HENRIK BACH HANSEN",
+    "kart": "48",
+    "best": 103.27600000000001,
+    "laps": 5
+   },
+   {
+    "pos": 17,
+    "name": "ZOLTAN TAMBA",
+    "kart": "53",
+    "best": 104.856,
+    "laps": 4
+   },
+   {
+    "pos": 18,
+    "name": "MICHAEL HAVE",
+    "kart": "60",
+    "best": 104.887,
+    "laps": 4
+   },
+   {
+    "pos": 19,
+    "name": "VIKTOR NEMETH",
+    "kart": "32",
+    "best": 105.279,
+    "laps": 4
+   }
+  ]
+ },
+ {
+  "fp": "FP9",
+  "t0": 1794500866777,
+  "n": 20,
+  "files": [
+   "campillos_FP9-FP9_2026-11-12T16-27-46.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "ADRIAN SIRVENT",
+    "kart": "20",
+    "best": 92.977,
+    "laps": 5
+   },
+   {
+    "pos": 2,
+    "name": "GÁBOR SULLER",
+    "kart": "45",
+    "best": 94.265,
+    "laps": 7
+   },
+   {
+    "pos": 3,
+    "name": "MORRISON MEUNIER",
+    "kart": "58",
+    "best": 94.39500000000001,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "ANDRÀS BOA",
+    "kart": "40",
+    "best": 94.404,
+    "laps": 5
+   },
+   {
+    "pos": 5,
+    "name": "ANTONIO HERNÁNDEZ PALAU",
+    "kart": "47",
+    "best": 94.962,
+    "laps": 5
+   },
+   {
+    "pos": 6,
+    "name": "JULIÁN SUAZO PEREZ",
+    "kart": "51",
+    "best": 95.08500000000001,
+    "laps": 5
+   },
+   {
+    "pos": 7,
+    "name": "DANI SARRÓ GALERA",
+    "kart": "50",
+    "best": 95.576,
+    "laps": 5
+   },
+   {
+    "pos": 8,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "43",
+    "best": 95.768,
+    "laps": 5
+   },
+   {
+    "pos": 9,
+    "name": "PIPE NAVARRO",
+    "kart": "48",
+    "best": 95.803,
+    "laps": 5
+   },
+   {
+    "pos": 10,
+    "name": "VIKTOR NEMETH",
+    "kart": "31",
+    "best": 95.846,
+    "laps": 5
+   },
+   {
+    "pos": 11,
+    "name": "JOSE CORBALAN SOCARRADES",
+    "kart": "56",
+    "best": 95.932,
+    "laps": 5
+   },
+   {
+    "pos": 12,
+    "name": "RALITSA GADEVA",
+    "kart": "41",
+    "best": 96.542,
+    "laps": 5
+   },
+   {
+    "pos": 13,
+    "name": "RUBÉN CASADO",
+    "kart": "4",
+    "best": 96.574,
+    "laps": 5
+   },
+   {
+    "pos": 14,
+    "name": "JAVIER MARTINEZ",
+    "kart": "44",
+    "best": 96.75999999999999,
+    "laps": 5
+   },
+   {
+    "pos": 15,
+    "name": "TOMAS SEMPERE",
+    "kart": "54",
+    "best": 97.26400000000001,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "THOMAS FARRAN",
+    "kart": "38",
+    "best": 97.513,
+    "laps": 5
+   },
+   {
+    "pos": 17,
+    "name": "ALEXANDER RÖCK",
+    "kart": "37",
+    "best": 98.062,
+    "laps": 5
+   },
+   {
+    "pos": 18,
+    "name": "JAVIER VELASCO REDONDO",
+    "kart": "60",
+    "best": 98.10300000000001,
+    "laps": 5
+   },
+   {
+    "pos": 19,
+    "name": "ZOLTAN TAMBA",
+    "kart": "30",
+    "best": 98.203,
+    "laps": 5
+   },
+   {
+    "pos": 20,
+    "name": "MIRIAM DURÁ",
+    "kart": "42",
+    "best": 100.063,
+    "laps": 5
+   }
+  ]
+ },
+ {
+  "fp": "FP10",
+  "t0": 1794501783323,
+  "n": 19,
+  "files": [
+   "campillos_FP10-FP10_2026-11-12T16-43-03.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "31",
+    "best": 91.007,
+    "laps": 8
+   },
+   {
+    "pos": 2,
+    "name": "JAVIER MARTINEZ",
+    "kart": "45",
+    "best": 91.088,
+    "laps": 7
+   },
+   {
+    "pos": 3,
+    "name": "NIKOLA GEORGIEV",
+    "kart": "20",
+    "best": 91.45400000000001,
+    "laps": 8
+   },
+   {
+    "pos": 4,
+    "name": "JACOB SKALLERGÅRD",
+    "kart": "38",
+    "best": 91.464,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "ALEXANDER RÖCK",
+    "kart": "47",
+    "best": 91.563,
+    "laps": 6
+   },
+   {
+    "pos": 6,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "44",
+    "best": 91.69,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "EJSING LUND",
+    "kart": "60",
+    "best": 91.72,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "VIKTOR NEMETH",
+    "kart": "56",
+    "best": 91.85,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "MIHAJLO VUCINIC",
+    "kart": "51",
+    "best": 91.896,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "GÁBOR SULLER",
+    "kart": "41",
+    "best": 91.998,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "NOE TORRELLO",
+    "kart": "13",
+    "best": 92.024,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "RALITSA GADEVA",
+    "kart": "48",
+    "best": 92.207,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "IWO GURDAK",
+    "kart": "4",
+    "best": 92.431,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "RUBÉN CASADO",
+    "kart": "50",
+    "best": 92.56700000000001,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "HENRIK BACH HANSEN",
+    "kart": "37",
+    "best": 92.73400000000001,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "MICHAEL HAVE",
+    "kart": "54",
+    "best": 92.75200000000001,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "DANI SARRÓ GALERA",
+    "kart": "40",
+    "best": 92.94200000000001,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "JAVIER VELASCO REDONDO",
+    "kart": "58",
+    "best": 93.001,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "ZOLTAN TAMBA",
+    "kart": "43",
+    "best": 93.557,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP11",
+  "t0": 1794502738945,
+  "n": 19,
+  "files": [
+   "campillos_FP11-FP11_2026-11-12T16-58-58.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "45",
+    "best": 88.992,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "50",
+    "best": 89.226,
+    "laps": 5
+   },
+   {
+    "pos": 3,
+    "name": "IWO GURDAK",
+    "kart": "41",
+    "best": 89.26599999999999,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "NICOLAS FERRER",
+    "kart": "42",
+    "best": 89.362,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "13",
+    "best": 89.37,
+    "laps": 6
+   },
+   {
+    "pos": 6,
+    "name": "CARLOS SALVAT",
+    "kart": "35",
+    "best": 89.53,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "RUBÉN CASADO",
+    "kart": "56",
+    "best": 89.539,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "ANTONIO HERNÁNDEZ PALAU",
+    "kart": "44",
+    "best": 89.65299999999999,
+    "laps": 5
+   },
+   {
+    "pos": 9,
+    "name": "DANI SARRÓ GALERA",
+    "kart": "51",
+    "best": 89.737,
+    "laps": 5
+   },
+   {
+    "pos": 10,
+    "name": "JAIME GÓMEZ GÓMEZ",
+    "kart": "31",
+    "best": 90.257,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "40",
+    "best": 90.398,
+    "laps": 5
+   },
+   {
+    "pos": 12,
+    "name": "ALVARO SEGURA TOLEDO",
+    "kart": "20",
+    "best": 90.564,
+    "laps": 5
+   },
+   {
+    "pos": 13,
+    "name": "JULIÁN SUAZO PEREZ",
+    "kart": "54",
+    "best": 90.713,
+    "laps": 5
+   },
+   {
+    "pos": 14,
+    "name": "PEDRO GÓMEZ CONTRERAS",
+    "kart": "37",
+    "best": 91.056,
+    "laps": 5
+   },
+   {
+    "pos": 15,
+    "name": "NOE TORELLO",
+    "kart": "48",
+    "best": 91.155,
+    "laps": 5
+   },
+   {
+    "pos": 16,
+    "name": "THOMAS FARRAN",
+    "kart": "58",
+    "best": 91.163,
+    "laps": 5
+   },
+   {
+    "pos": 17,
+    "name": "SAMUEL LUQUE VILCHEZ",
+    "kart": "47",
+    "best": 91.23400000000001,
+    "laps": 5
+   },
+   {
+    "pos": 18,
+    "name": "JAVIER MARTINEZ",
+    "kart": "60",
+    "best": 91.723,
+    "laps": 5
+   },
+   {
+    "pos": 19,
+    "name": "MARIO BELLIDO",
+    "kart": "38",
+    "best": 91.799,
+    "laps": 5
+   }
+  ]
+ },
+ {
+  "fp": "FP12",
+  "t0": 1794503653304,
+  "n": 12,
+  "files": [
+   "campillos_FP12-FP12_2026-11-12T17-14-13.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "LUCAS CLARENNE",
+    "kart": "58",
+    "best": 88.118,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "54",
+    "best": 88.515,
+    "laps": 6
+   },
+   {
+    "pos": 3,
+    "name": "JAIME GÓMEZ GÓMEZ",
+    "kart": "56",
+    "best": 88.529,
+    "laps": 5
+   },
+   {
+    "pos": 4,
+    "name": "JAVIER VELASCO",
+    "kart": "20",
+    "best": 88.905,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "RALITSA GADEVA",
+    "kart": "50",
+    "best": 89.033,
+    "laps": 5
+   },
+   {
+    "pos": 6,
+    "name": "ALVARO SEGURA",
+    "kart": "38",
+    "best": 89.086,
+    "laps": 5
+   },
+   {
+    "pos": 7,
+    "name": "RUBÉN CASADO",
+    "kart": "48",
+    "best": 89.17,
+    "laps": 5
+   },
+   {
+    "pos": 8,
+    "name": "JAVIER MARTINEZ",
+    "kart": "37",
+    "best": 89.352,
+    "laps": 5
+   },
+   {
+    "pos": 9,
+    "name": "ADRIAN SIRVENT",
+    "kart": "44",
+    "best": 89.356,
+    "laps": 5
+   },
+   {
+    "pos": 10,
+    "name": "MARIO BELLIDO",
+    "kart": "42",
+    "best": 89.504,
+    "laps": 5
+   },
+   {
+    "pos": 11,
+    "name": "IVAN DIMCHEV",
+    "kart": "51",
+    "best": 89.759,
+    "laps": 5
+   },
+   {
+    "pos": 12,
+    "name": "NIKOLA GEORGIEV",
+    "kart": "31",
+    "best": 90.39099999999999,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP13",
+  "t0": 1794504595821,
+  "n": 16,
+  "files": [
+   "campillos_FP13-FP13_2026-11-12T17-29-55.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "ALVARO SEGURA TOLEDO",
+    "kart": "20",
+    "best": 86.961,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "42",
+    "best": 87.471,
+    "laps": 7
+   },
+   {
+    "pos": 3,
+    "name": "EJSING LUND",
+    "kart": "51",
+    "best": 87.533,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "NOE TORRELLO",
+    "kart": "35",
+    "best": 87.607,
+    "laps": 5
+   },
+   {
+    "pos": 5,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "45",
+    "best": 87.66,
+    "laps": 5
+   },
+   {
+    "pos": 6,
+    "name": "IWO GURDAK",
+    "kart": "37",
+    "best": 87.67,
+    "laps": 5
+   },
+   {
+    "pos": 7,
+    "name": "TIBOR GÁBOR SAJGÓ-SO",
+    "kart": "40",
+    "best": 87.82300000000001,
+    "laps": 5
+   },
+   {
+    "pos": 8,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "38",
+    "best": 87.826,
+    "laps": 5
+   },
+   {
+    "pos": 9,
+    "name": "RUBÉN CASADO",
+    "kart": "31",
+    "best": 87.913,
+    "laps": 5
+   },
+   {
+    "pos": 10,
+    "name": "JAVIER MARTINEZ",
+    "kart": "47",
+    "best": 87.963,
+    "laps": 5
+   },
+   {
+    "pos": 11,
+    "name": "HENRIK BACH HANSEN",
+    "kart": "50",
+    "best": 88.143,
+    "laps": 5
+   },
+   {
+    "pos": 12,
+    "name": "RALITSA GADEVA",
+    "kart": "13",
+    "best": 88.36,
+    "laps": 5
+   },
+   {
+    "pos": 13,
+    "name": "SAMUEL LUQUE VILCHEZ",
+    "kart": "58",
+    "best": 88.441,
+    "laps": 5
+   },
+   {
+    "pos": 14,
+    "name": "PEDRO GÓMEZ CONTRERAS",
+    "kart": "56",
+    "best": 88.526,
+    "laps": 5
+   },
+   {
+    "pos": 15,
+    "name": "MICHAEL HAVE",
+    "kart": "44",
+    "best": 88.89,
+    "laps": 4
+   },
+   {
+    "pos": 16,
+    "name": "ÁNGEL CABALLERO AGUILERA",
+    "kart": "54",
+    "best": 88.945,
+    "laps": 5
+   }
+  ]
+ },
+ {
+  "fp": "FP14",
+  "t0": 1794505495739,
+  "n": 20,
+  "files": [
+   "campillos_FP14-FP14_2026-11-12T17-44-55.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "TIBOR GÁBOR SAJGÓ-SO",
+    "kart": "38",
+    "best": 85.919,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "ILAN SZEKELY",
+    "kart": "35",
+    "best": 86.092,
+    "laps": 6
+   },
+   {
+    "pos": 3,
+    "name": "NOE TORRELLO",
+    "kart": "45",
+    "best": 86.276,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "RUBÉN CASADO",
+    "kart": "54",
+    "best": 86.309,
+    "laps": 7
+   },
+   {
+    "pos": 5,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "56",
+    "best": 86.319,
+    "laps": 8
+   },
+   {
+    "pos": 6,
+    "name": "JAVIER MARTINEZ",
+    "kart": "4",
+    "best": 86.471,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "MIHAJLO VUCINIC",
+    "kart": "20",
+    "best": 86.475,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "MICHAEL HAVE",
+    "kart": "31",
+    "best": 86.511,
+    "laps": 7
+   },
+   {
+    "pos": 9,
+    "name": "EJSING LUND",
+    "kart": "51",
+    "best": 86.55,
+    "laps": 8
+   },
+   {
+    "pos": 10,
+    "name": "IWO GURDAK",
+    "kart": "53",
+    "best": 86.564,
+    "laps": 8
+   },
+   {
+    "pos": 11,
+    "name": "HENRIK BACH HANSEN",
+    "kart": "42",
+    "best": 86.57900000000001,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "ANTONIO HERNÁNDEZ PALAU",
+    "kart": "41",
+    "best": 86.626,
+    "laps": 7
+   },
+   {
+    "pos": 13,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "43",
+    "best": 86.662,
+    "laps": 8
+   },
+   {
+    "pos": 14,
+    "name": "NIKOLA GEORGIEV",
+    "kart": "47",
+    "best": 87.18,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "MIGUEL GORJÓN",
+    "kart": "58",
+    "best": 87.189,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "ALVARO SEGURA",
+    "kart": "48",
+    "best": 87.44800000000001,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "32",
+    "best": 87.525,
+    "laps": 7
+   },
+   {
+    "pos": 18,
+    "name": "JAVIER VELASCO",
+    "kart": "44",
+    "best": 88.033,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "RALITSA GADEVA",
+    "kart": "13",
+    "best": 88.053,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "ÁNGEL CABALLERO AGUILERA",
+    "kart": "50",
+    "best": 88.76,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP16",
+  "t0": 1794568883944,
+  "n": 32,
+  "files": [
+   "campillos_FP16-FP16_2026-11-13T11-21-23.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "24",
+    "best": 87.156,
+    "laps": 10
+   },
+   {
+    "pos": 2,
+    "name": "RUBÉN CASADO",
+    "kart": "8",
+    "best": 87.65899999999999,
+    "laps": 8
+   },
+   {
+    "pos": 3,
+    "name": "JUAN ESTEBAN BERMUDEZ",
+    "kart": "12",
+    "best": 88.417,
+    "laps": 7
+   },
+   {
+    "pos": 4,
+    "name": "LÁZARO VALERA GARCÍA",
+    "kart": "20",
+    "best": 88.633,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "ALVARO SEGURA TOLEDO",
+    "kart": "30",
+    "best": 88.673,
+    "laps": 6
+   },
+   {
+    "pos": 6,
+    "name": "MIGUEL ARAUJO",
+    "kart": "41",
+    "best": 88.702,
+    "laps": 7
+   },
+   {
+    "pos": 7,
+    "name": "TOMAS SEMPERE",
+    "kart": "27",
+    "best": 88.724,
+    "laps": 10
+   },
+   {
+    "pos": 8,
+    "name": "MARCOS FERNANDEZ DOVAL",
+    "kart": "32",
+    "best": 88.746,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "3",
+    "best": 88.751,
+    "laps": 8
+   },
+   {
+    "pos": 10,
+    "name": "GUILLERMO CHAPATTE",
+    "kart": "1",
+    "best": 88.811,
+    "laps": 8
+   },
+   {
+    "pos": 11,
+    "name": "IAN ANDERSEN",
+    "kart": "34",
+    "best": 89.04599999999999,
+    "laps": 7
+   },
+   {
+    "pos": 12,
+    "name": "CARLOS MACIÁN GÓMEZ",
+    "kart": "18",
+    "best": 89.245,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "JOSE CORBALAN SOCARRADES",
+    "kart": "7",
+    "best": 89.275,
+    "laps": 4
+   },
+   {
+    "pos": 14,
+    "name": "GRUNFELD ADAM",
+    "kart": "10",
+    "best": 89.30199999999999,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "RALITSA GADEVA",
+    "kart": "28",
+    "best": 89.303,
+    "laps": 7
+   },
+   {
+    "pos": 16,
+    "name": "ALEJANDRO CODOÑER LEAL",
+    "kart": "22",
+    "best": 89.438,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "KRISTÓF KÓKAI",
+    "kart": "6",
+    "best": 89.465,
+    "laps": 7
+   },
+   {
+    "pos": 18,
+    "name": "PIPE NAVARRO",
+    "kart": "14",
+    "best": 89.595,
+    "laps": 5
+   },
+   {
+    "pos": 19,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "15",
+    "best": 89.695,
+    "laps": 7
+   },
+   {
+    "pos": 20,
+    "name": "GUSTAVO ZIMMERMANN",
+    "kart": "11",
+    "best": 90.036,
+    "laps": 7
+   },
+   {
+    "pos": 21,
+    "name": "IVAN SZANA",
+    "kart": "37",
+    "best": 90.385,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "BRUNO SEDES BLANCO",
+    "kart": "33",
+    "best": 90.40299999999999,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "MILAN WENINGER",
+    "kart": "21",
+    "best": 90.44200000000001,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "ADRIÁN MOSQUERA RIAL",
+    "kart": "16",
+    "best": 90.637,
+    "laps": 5
+   },
+   {
+    "pos": 25,
+    "name": "JESÚS MOLERO CABELLO",
+    "kart": "2",
+    "best": 91.04599999999999,
+    "laps": 5
+   },
+   {
+    "pos": 26,
+    "name": "MARIO BRICEÑO GONZALEZ",
+    "kart": "35",
+    "best": 91.212,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "ALBA BEDOYA BELLVER",
+    "kart": "4",
+    "best": 91.316,
+    "laps": 5
+   },
+   {
+    "pos": 28,
+    "name": "ATTILA PATAKI",
+    "kart": "13",
+    "best": 91.331,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "DIEGO GONZALEZ LORENZO",
+    "kart": "19",
+    "best": 91.344,
+    "laps": 5
+   },
+   {
+    "pos": 30,
+    "name": "MIRIAM DURÁ",
+    "kart": "31",
+    "best": 92.144,
+    "laps": 5
+   },
+   {
+    "pos": 31,
+    "name": "JAKUB NOWICKI",
+    "kart": "26",
+    "best": 92.518,
+    "laps": 5
+   },
+   {
+    "pos": 32,
+    "name": "ADRIÁN MORENO ANAYA",
+    "kart": "38",
+    "best": 93.38300000000001,
+    "laps": 5
+   }
+  ]
+ },
+ {
+  "fp": "FP17",
+  "t0": 1794569842938,
+  "n": 39,
+  "files": [
+   "campillos_FP17-FP17_2026-11-13T11-37-22.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "10",
+    "best": 85.673,
+    "laps": 8
+   },
+   {
+    "pos": 2,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "8",
+    "best": 85.865,
+    "laps": 7
+   },
+   {
+    "pos": 3,
+    "name": "IAN ANDERSEN",
+    "kart": "34",
+    "best": 85.952,
+    "laps": 8
+   },
+   {
+    "pos": 4,
+    "name": "ADRIAN SIRVENT",
+    "kart": "24",
+    "best": 85.968,
+    "laps": 7
+   },
+   {
+    "pos": 5,
+    "name": "NICO SCHWEINZER",
+    "kart": "23",
+    "best": 86.002,
+    "laps": 6
+   },
+   {
+    "pos": 6,
+    "name": "MARIO LUCAS",
+    "kart": "18",
+    "best": 86.038,
+    "laps": 7
+   },
+   {
+    "pos": 7,
+    "name": "GUSTAVO ZIMMERMANN",
+    "kart": "21",
+    "best": 86.054,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "RUBÉN CASADO",
+    "kart": "20",
+    "best": 86.086,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "32",
+    "best": 86.14099999999999,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "RALITSA GADEVA",
+    "kart": "27",
+    "best": 86.211,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "BORJA MARTINEZ CORBELLAS",
+    "kart": "29",
+    "best": 86.285,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "NOÉ TORELLÓ",
+    "kart": "3",
+    "best": 86.297,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "ALVARO SEGURA TOLEDO",
+    "kart": "31",
+    "best": 86.435,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "ASH CHIVERS",
+    "kart": "2",
+    "best": 86.476,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "MARCOS FERNANDEZ DOVAL",
+    "kart": "6",
+    "best": 86.485,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "GABRIEL SANTANA MÉNDEZ",
+    "kart": "22",
+    "best": 86.523,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "HUGO MORALES ZACARÉS",
+    "kart": "16",
+    "best": 86.548,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "RICARDO LÓPEZ",
+    "kart": "15",
+    "best": 86.588,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "CARLOS MACIÁN GÓMEZ",
+    "kart": "37",
+    "best": 86.688,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "KEVIN SÁEZ",
+    "kart": "14",
+    "best": 86.712,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "ALVARO GIL IGLESIAS",
+    "kart": "17",
+    "best": 86.764,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "JASPER FITZGERALD-WOOLFE",
+    "kart": "11",
+    "best": 86.798,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "KACPER ASTNER",
+    "kart": "5",
+    "best": 86.826,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "ADRIÁN MOSQUERA RIAL",
+    "kart": "1",
+    "best": 86.837,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "ALEJANDRO SANCHEZ PICÓN",
+    "kart": "41",
+    "best": 86.98400000000001,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "MARIO BRICEÑO GONZALEZ",
+    "kart": "9",
+    "best": 87,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "ANWAR BEROUAL-SMITH",
+    "kart": "36",
+    "best": 87.005,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "JULIÁN SUAZO PEREZ",
+    "kart": "28",
+    "best": 87.092,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "NACHO BENAVENT MUÑOZ",
+    "kart": "26",
+    "best": 87.26,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "DAVID SCHMIDJÖRG",
+    "kart": "35",
+    "best": 87.424,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "ALICIA BERROCAL DIAZ",
+    "kart": "39",
+    "best": 87.63,
+    "laps": 5
+   },
+   {
+    "pos": 32,
+    "name": "JOSE ANTONIO PAÍNO GARCÍA",
+    "kart": "7",
+    "best": 87.775,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "JAVIER VELASCO REDONDO",
+    "kart": "13",
+    "best": 87.943,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "ALEX MARQUEZ",
+    "kart": "4",
+    "best": 87.98400000000001,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "HUGO SANCHIS RODRIGUEZ",
+    "kart": "30",
+    "best": 87.98400000000001,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "ADRIÁN ARIAS PEREZ",
+    "kart": "25",
+    "best": 88.468,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "RODRIGO MARTÍNEZ ESPINOSA",
+    "kart": "19",
+    "best": 88.707,
+    "laps": 6
+   },
+   {
+    "pos": 38,
+    "name": "FELIX NICOLAS JIMÉNEZ FERNÁNDEZ",
+    "kart": "40",
+    "best": 88.762,
+    "laps": 6
+   },
+   {
+    "pos": 39,
+    "name": "OMAR PINTO",
+    "kart": "38",
+    "best": 89.246,
+    "laps": 5
+   }
+  ]
+ },
+ {
+  "fp": "FP18",
+  "t0": 1794570927206,
+  "n": 36,
+  "files": [
+   "campillos_FP18-FP18_2026-11-13T11-55-27.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "26",
+    "best": 85.428,
+    "laps": 7
+   },
+   {
+    "pos": 2,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "39",
+    "best": 85.444,
+    "laps": 7
+   },
+   {
+    "pos": 3,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "25",
+    "best": 85.59,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "JUAN ESTEBAN BERMUDEZ",
+    "kart": "21",
+    "best": 85.6,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "2",
+    "best": 85.60900000000001,
+    "laps": 6
+   },
+   {
+    "pos": 6,
+    "name": "RICARDO LÓPEZ",
+    "kart": "35",
+    "best": 85.741,
+    "laps": 7
+   },
+   {
+    "pos": 7,
+    "name": "ALEX MARQUEZ",
+    "kart": "11",
+    "best": 86.107,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "KEVIN SÁEZ",
+    "kart": "8",
+    "best": 86.111,
+    "laps": 7
+   },
+   {
+    "pos": 9,
+    "name": "LUCAS CLARENNE",
+    "kart": "16",
+    "best": 86.243,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "MARIO LUCAS",
+    "kart": "34",
+    "best": 86.268,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "ANWAR BEROUAL-SMITH",
+    "kart": "5",
+    "best": 86.283,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "RUBEN ORTEGA",
+    "kart": "37",
+    "best": 86.32,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "GABRIEL SANTANA MENDEZ",
+    "kart": "6",
+    "best": 86.337,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "IWO GURDAK",
+    "kart": "38",
+    "best": 86.514,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "KEVIN GONZÁLEZ",
+    "kart": "9",
+    "best": 86.52,
+    "laps": 7
+   },
+   {
+    "pos": 16,
+    "name": "GUSTAVO ZIMMERMANN",
+    "kart": "13",
+    "best": 86.648,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "DÍDAC LÓPEZ",
+    "kart": "10",
+    "best": 86.67099999999999,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "ASH CHIVERS",
+    "kart": "12",
+    "best": 86.68,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "MIHAJLO VUCINIC",
+    "kart": "24",
+    "best": 86.786,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "JAVIER VELASCO REDONDO",
+    "kart": "32",
+    "best": 86.833,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "ALBA BEDOYA BELLVER",
+    "kart": "22",
+    "best": 86.84700000000001,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "NICO SCHWEINZER",
+    "kart": "3",
+    "best": 86.912,
+    "laps": 5
+   },
+   {
+    "pos": 23,
+    "name": "NIKOLA GEORGIEV",
+    "kart": "23",
+    "best": 87.127,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "ADRIÁN MOSQUERA RIAL",
+    "kart": "18",
+    "best": 87.15,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "ALEXANDER RÖCK",
+    "kart": "28",
+    "best": 87.202,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "MARCOS FERNANDEZ DOVAL",
+    "kart": "17",
+    "best": 87.301,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "ERIK REDONDO RODRÍGUEZ",
+    "kart": "33",
+    "best": 87.301,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "DIEGO GONZALEZ LORENZO",
+    "kart": "29",
+    "best": 87.362,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "THOMAS FARRAN",
+    "kart": "30",
+    "best": 87.40299999999999,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "ATTILA PATAKI",
+    "kart": "4",
+    "best": 87.709,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "CARLOS MACIÁN GÓMEZ",
+    "kart": "19",
+    "best": 87.712,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "JAKUB NOWICKI",
+    "kart": "31",
+    "best": 87.742,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "MARIO BRICEÑO GONZALEZ",
+    "kart": "1",
+    "best": 87.864,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "FELIX NICOLAS JIMÉNEZ FERNÁNDEZ",
+    "kart": "40",
+    "best": 87.868,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "ALVARO GIL IGLESIAS",
+    "kart": "7",
+    "best": 87.888,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "UROS VESELINOVIC",
+    "kart": "15",
+    "best": 88.979,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP19",
+  "t0": 1794571942782,
+  "n": 37,
+  "files": [
+   "campillos_FP19-FP19_2026-11-13T12-12-22.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "ADRIAN SIRVENT",
+    "kart": "10",
+    "best": 84.762,
+    "laps": 7
+   },
+   {
+    "pos": 2,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "36",
+    "best": 84.82300000000001,
+    "laps": 6
+   },
+   {
+    "pos": 3,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "39",
+    "best": 84.838,
+    "laps": 7
+   },
+   {
+    "pos": 4,
+    "name": "MORRISON MEUNIER",
+    "kart": "22",
+    "best": 84.846,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "17",
+    "best": 84.854,
+    "laps": 9
+   },
+   {
+    "pos": 6,
+    "name": "MARIO LUCAS",
+    "kart": "9",
+    "best": 84.88,
+    "laps": 7
+   },
+   {
+    "pos": 7,
+    "name": "IAN ANDERSEN",
+    "kart": "1",
+    "best": 84.996,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "LÁZARO VALERA GARCÍA",
+    "kart": "37",
+    "best": 85.042,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "IWO GURDAK",
+    "kart": "14",
+    "best": 85.045,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "34",
+    "best": 85.068,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "BORJA MARTINEZ CORBELLAS",
+    "kart": "32",
+    "best": 85.093,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "KRISTÓF KÓKAI",
+    "kart": "21",
+    "best": 85.142,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "IVAN SZANA",
+    "kart": "27",
+    "best": 85.16499999999999,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "GUSTAVO ZIMMERMANN",
+    "kart": "5",
+    "best": 85.18299999999999,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "ALEJANDRO CODOÑER LEAL",
+    "kart": "33",
+    "best": 85.194,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "JULIÁN SUAZO PEREZ",
+    "kart": "18",
+    "best": 85.225,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "NIKOLA GEORGIEV",
+    "kart": "3",
+    "best": 85.402,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "GRUNFELD ADAM",
+    "kart": "25",
+    "best": 85.441,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "NOÉ TORELLÓ",
+    "kart": "19",
+    "best": 85.631,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "KACPER ASTNER",
+    "kart": "24",
+    "best": 85.733,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "GABRIEL SANTANA MÉNDEZ",
+    "kart": "30",
+    "best": 85.85300000000001,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "MILAN WENINGER",
+    "kart": "20",
+    "best": 85.889,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "DAVID SCHMIDJÖRG",
+    "kart": "28",
+    "best": 85.902,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "GUILLERMO CHAPATTE",
+    "kart": "38",
+    "best": 85.924,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "RALITSA GADEVA",
+    "kart": "23",
+    "best": 85.94,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "BRUNO SEDES BLANCO",
+    "kart": "6",
+    "best": 85.94800000000001,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "ALEJANDRO SANCHEZ PICÓN",
+    "kart": "11",
+    "best": 85.952,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "MARCOS FERNANDEZ DOVAL",
+    "kart": "13",
+    "best": 85.993,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "MARIO BRICEÑO GONZALEZ",
+    "kart": "16",
+    "best": 85.994,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "ADRIÁN MOSQUERA RIAL",
+    "kart": "7",
+    "best": 86.09700000000001,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "JASPER FITZGERALD-WOOLFE",
+    "kart": "29",
+    "best": 86.158,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "JUAN ESTEBAN BERMUDEZ",
+    "kart": "15",
+    "best": 86.213,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "ADRIÁN ARIAS PEREZ",
+    "kart": "26",
+    "best": 86.241,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "CARLOS MACIÁN GÓMEZ",
+    "kart": "4",
+    "best": 86.449,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "FELIX NICOLAS JIMÉNEZ FERNÁNDEZ",
+    "kart": "40",
+    "best": 86.583,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "RODRIGO MARTÍNEZ ESPINOSA",
+    "kart": "2",
+    "best": 86.864,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "ADRIÁN MORENO ANAYA",
+    "kart": "35",
+    "best": 87.314,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP20",
+  "t0": 1794572935697,
+  "n": 38,
+  "files": [
+   "campillos_FP20-FP20_2026-11-13T12-28-55.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "ANWAR BEROUAL-SMITH",
+    "kart": "16",
+    "best": 84.958,
+    "laps": 5
+   },
+   {
+    "pos": 2,
+    "name": "MIGUEL ARAUJO",
+    "kart": "25",
+    "best": 84.965,
+    "laps": 7
+   },
+   {
+    "pos": 3,
+    "name": "JASPER FITZGERALD-WOOLFE",
+    "kart": "24",
+    "best": 85.154,
+    "laps": 5
+   },
+   {
+    "pos": 4,
+    "name": "RUBÉN CASADO",
+    "kart": "35",
+    "best": 85.172,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "GABRIEL SANTANA MENDEZ",
+    "kart": "17",
+    "best": 85.26,
+    "laps": 6
+   },
+   {
+    "pos": 6,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "39",
+    "best": 85.289,
+    "laps": 5
+   },
+   {
+    "pos": 7,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "37",
+    "best": 85.32300000000001,
+    "laps": 5
+   },
+   {
+    "pos": 8,
+    "name": "TOMAS SEMPERE",
+    "kart": "26",
+    "best": 85.35900000000001,
+    "laps": 5
+   },
+   {
+    "pos": 9,
+    "name": "ADRIAN SIRVENT",
+    "kart": "32",
+    "best": 85.429,
+    "laps": 5
+   },
+   {
+    "pos": 10,
+    "name": "HUGO GARCÍA",
+    "kart": "3",
+    "best": 85.49,
+    "laps": 7
+   },
+   {
+    "pos": 11,
+    "name": "ALBA BEDOYA BELLVER",
+    "kart": "10",
+    "best": 85.512,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "DÍDAC LÓPEZ",
+    "kart": "6",
+    "best": 85.563,
+    "laps": 5
+   },
+   {
+    "pos": 13,
+    "name": "KEVIN GONZÁLEZ",
+    "kart": "5",
+    "best": 85.668,
+    "laps": 5
+   },
+   {
+    "pos": 14,
+    "name": "NICO SCHWEINZER",
+    "kart": "11",
+    "best": 85.789,
+    "laps": 5
+   },
+   {
+    "pos": 15,
+    "name": "KEVIN SÁEZ",
+    "kart": "9",
+    "best": 85.789,
+    "laps": 5
+   },
+   {
+    "pos": 16,
+    "name": "IAN ANDERSEN",
+    "kart": "20",
+    "best": 85.856,
+    "laps": 5
+   },
+   {
+    "pos": 17,
+    "name": "BASTIAN KINDLE",
+    "kart": "28",
+    "best": 85.875,
+    "laps": 5
+   },
+   {
+    "pos": 18,
+    "name": "NACHO BENAVENT MUÑOZ",
+    "kart": "18",
+    "best": 85.961,
+    "laps": 5
+   },
+   {
+    "pos": 19,
+    "name": "NIKOLA GEORGIEV",
+    "kart": "31",
+    "best": 85.991,
+    "laps": 5
+   },
+   {
+    "pos": 20,
+    "name": "GUSTAVO ZIMMERMANN",
+    "kart": "14",
+    "best": 86.027,
+    "laps": 5
+   },
+   {
+    "pos": 21,
+    "name": "JOSE CORBALAN SOCARRADES",
+    "kart": "21",
+    "best": 86.066,
+    "laps": 5
+   },
+   {
+    "pos": 22,
+    "name": "ALVARO GIL IGLESIAS",
+    "kart": "13",
+    "best": 86.148,
+    "laps": 5
+   },
+   {
+    "pos": 23,
+    "name": "ALEJANDRO CODOÑER LEAL",
+    "kart": "19",
+    "best": 86.176,
+    "laps": 5
+   },
+   {
+    "pos": 24,
+    "name": "NOÉ TORELLÓ",
+    "kart": "1",
+    "best": 86.306,
+    "laps": 5
+   },
+   {
+    "pos": 25,
+    "name": "JAVIER VELASCO REDONDO",
+    "kart": "29",
+    "best": 86.408,
+    "laps": 5
+   },
+   {
+    "pos": 26,
+    "name": "FELIX NICOLAS JIMÉNEZ FERNÁNDEZ",
+    "kart": "40",
+    "best": 86.563,
+    "laps": 5
+   },
+   {
+    "pos": 27,
+    "name": "ASH CHIVERS",
+    "kart": "2",
+    "best": 86.589,
+    "laps": 5
+   },
+   {
+    "pos": 28,
+    "name": "PIPE NAVARRO",
+    "kart": "27",
+    "best": 86.713,
+    "laps": 5
+   },
+   {
+    "pos": 29,
+    "name": "BRUNO SEDES BLANCO",
+    "kart": "12",
+    "best": 87.001,
+    "laps": 5
+   },
+   {
+    "pos": 30,
+    "name": "JULIÁN SUAZO PEREZ",
+    "kart": "38",
+    "best": 87.009,
+    "laps": 5
+   },
+   {
+    "pos": 31,
+    "name": "CARLOS MACIÁN GÓMEZ",
+    "kart": "15",
+    "best": 87.021,
+    "laps": 5
+   },
+   {
+    "pos": 32,
+    "name": "PABLO PARDILLA VIDAL",
+    "kart": "33",
+    "best": 87.076,
+    "laps": 5
+   },
+   {
+    "pos": 33,
+    "name": "ATTILA PATAKI",
+    "kart": "4",
+    "best": 87.263,
+    "laps": 5
+   },
+   {
+    "pos": 34,
+    "name": "ERIK REDONDO RODRÍGUEZ",
+    "kart": "36",
+    "best": 87.464,
+    "laps": 5
+   },
+   {
+    "pos": 35,
+    "name": "MIRIAM DURÁ",
+    "kart": "22",
+    "best": 87.48,
+    "laps": 5
+   },
+   {
+    "pos": 36,
+    "name": "DENNIS BERKENBOSCH",
+    "kart": "34",
+    "best": 87.711,
+    "laps": 5
+   },
+   {
+    "pos": 37,
+    "name": "ADRIÁN MORENO ANAYA",
+    "kart": "8",
+    "best": 87.92099999999999,
+    "laps": 5
+   },
+   {
+    "pos": 38,
+    "name": "ALEXANDER LIFTINGER",
+    "kart": "7",
+    "best": 88.676,
+    "laps": 5
+   }
+  ]
+ },
+ {
+  "fp": "FP21",
+  "t0": 1794574139053,
+  "n": 37,
+  "files": [
+   "campillos_FP21-FP21_2026-11-13T12-48-59.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "10",
+    "best": 85.168,
+    "laps": 7
+   },
+   {
+    "pos": 2,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "28",
+    "best": 85.257,
+    "laps": 8
+   },
+   {
+    "pos": 3,
+    "name": "LUCAS CLARENNE",
+    "kart": "21",
+    "best": 85.315,
+    "laps": 8
+   },
+   {
+    "pos": 4,
+    "name": "MARIO LUCAS",
+    "kart": "3",
+    "best": 85.385,
+    "laps": 8
+   },
+   {
+    "pos": 5,
+    "name": "BASTIAN KINDLE",
+    "kart": "22",
+    "best": 85.462,
+    "laps": 7
+   },
+   {
+    "pos": 6,
+    "name": "RUBÉN CASADO",
+    "kart": "27",
+    "best": 85.474,
+    "laps": 8
+   },
+   {
+    "pos": 7,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "9",
+    "best": 85.545,
+    "laps": 7
+   },
+   {
+    "pos": 8,
+    "name": "ALEJANDRO SANCHEZ PICÓN",
+    "kart": "16",
+    "best": 85.557,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "HUGO MORALES ZACARÉS",
+    "kart": "2",
+    "best": 85.608,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "MILAN WENINGER",
+    "kart": "5",
+    "best": 85.676,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "RUBEN ORTEGA",
+    "kart": "8",
+    "best": 85.702,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "MIGUEL ARAUJO",
+    "kart": "25",
+    "best": 85.77,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "RICARDO LÓPEZ",
+    "kart": "34",
+    "best": 85.774,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "JUAN ESTEBAN BERMUDEZ",
+    "kart": "23",
+    "best": 85.949,
+    "laps": 7
+   },
+   {
+    "pos": 15,
+    "name": "ALEXANDER RÖCK",
+    "kart": "26",
+    "best": 86.027,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "ALBA BEDOYA BELLVER",
+    "kart": "20",
+    "best": 86.099,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "THOMAS FARRAN",
+    "kart": "33",
+    "best": 86.166,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "GABRIEL SANTANA MÉNDEZ",
+    "kart": "35",
+    "best": 86.223,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "ALEX MARQUEZ",
+    "kart": "7",
+    "best": 86.244,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "MORRISON MEUNIER",
+    "kart": "31",
+    "best": 86.362,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "RODRIGO MARTÍNEZ ESPINOSA",
+    "kart": "6",
+    "best": 86.489,
+    "laps": 5
+   },
+   {
+    "pos": 22,
+    "name": "CARLOS MACIÁN GÓMEZ",
+    "kart": "18",
+    "best": 86.5,
+    "laps": 8
+   },
+   {
+    "pos": 23,
+    "name": "MIHAJLO VUCINIC",
+    "kart": "29",
+    "best": 86.568,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "NACHO BENAVENT MUÑOZ",
+    "kart": "1",
+    "best": 86.612,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "14",
+    "best": 86.782,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "OMAR PINTO",
+    "kart": "11",
+    "best": 86.806,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "ERIK REDONDO RODRÍGUEZ",
+    "kart": "37",
+    "best": 87.015,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "IWO GURDAK",
+    "kart": "15",
+    "best": 87.048,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "IVAN DIMCHEV",
+    "kart": "30",
+    "best": 87.093,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "JESÚS MOLERO CABELLO",
+    "kart": "38",
+    "best": 87.281,
+    "laps": 5
+   },
+   {
+    "pos": 31,
+    "name": "DIEGO GONZALEZ LORENZO",
+    "kart": "36",
+    "best": 87.337,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "ADRIÁN ARIAS PEREZ",
+    "kart": "17",
+    "best": 87.364,
+    "laps": 5
+   },
+   {
+    "pos": 33,
+    "name": "HUGO SANCHIS RODRIGUEZ",
+    "kart": "19",
+    "best": 87.402,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "JAKUB NOWICKI",
+    "kart": "32",
+    "best": 87.408,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "JOSE ANTONIO PAÍNO GARCÍA",
+    "kart": "12",
+    "best": 87.502,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "ALICIA BERROCAL DIAZ",
+    "kart": "4",
+    "best": 87.621,
+    "laps": 5
+   },
+   {
+    "pos": 37,
+    "name": "KACPER ASTNER",
+    "kart": "13",
+    "best": 87.623,
+    "laps": 5
+   }
+  ]
+ },
+ {
+  "fp": "FP22",
+  "t0": 1794575051542,
+  "n": 37,
+  "files": [
+   "campillos_FP22-FP22_2026-11-13T13-04-11.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "MARCOS FERNANDEZ DOVAL",
+    "kart": "24",
+    "best": 84.371,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "JUAN ESTEBAN BERMUDEZ",
+    "kart": "11",
+    "best": 84.44200000000001,
+    "laps": 8
+   },
+   {
+    "pos": 3,
+    "name": "IWO GURDAK",
+    "kart": "37",
+    "best": 84.452,
+    "laps": 7
+   },
+   {
+    "pos": 4,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "36",
+    "best": 84.455,
+    "laps": 7
+   },
+   {
+    "pos": 5,
+    "name": "RUBEN ORTEGA",
+    "kart": "21",
+    "best": 84.495,
+    "laps": 7
+   },
+   {
+    "pos": 6,
+    "name": "ANWAR BEROUAL-SMITH",
+    "kart": "26",
+    "best": 84.499,
+    "laps": 7
+   },
+   {
+    "pos": 7,
+    "name": "GUILLERMO CHAPATTE",
+    "kart": "32",
+    "best": 84.509,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "LÁZARO VALERA GARCÍA",
+    "kart": "27",
+    "best": 84.525,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "ATTILA PATAKI",
+    "kart": "34",
+    "best": 84.648,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "NIKOLA GEORGIEV",
+    "kart": "6",
+    "best": 84.662,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "NOÉ TORELLÓ",
+    "kart": "12",
+    "best": 84.67,
+    "laps": 8
+   },
+   {
+    "pos": 12,
+    "name": "KRISTÓF KÓKAI",
+    "kart": "35",
+    "best": 84.70400000000001,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "MARIO LUCAS",
+    "kart": "33",
+    "best": 84.72,
+    "laps": 7
+   },
+   {
+    "pos": 14,
+    "name": "JOSE FRANCISCO GONZÁLEZ JIMÉNEZ",
+    "kart": "19",
+    "best": 84.724,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "KEVIN GONZÁLEZ",
+    "kart": "25",
+    "best": 84.755,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "RICARDO LÓPEZ",
+    "kart": "5",
+    "best": 84.78,
+    "laps": 8
+   },
+   {
+    "pos": 17,
+    "name": "JASPER FITZGERALD-WOOLFE",
+    "kart": "17",
+    "best": 84.832,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "CARLOS MACIÁN GÓMEZ",
+    "kart": "18",
+    "best": 84.838,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "ALEX MARQUEZ",
+    "kart": "20",
+    "best": 84.889,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "ADRIAN SIRVENT",
+    "kart": "1",
+    "best": 84.916,
+    "laps": 7
+   },
+   {
+    "pos": 21,
+    "name": "RALITSA GADEVA",
+    "kart": "10",
+    "best": 84.932,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "MIGUEL ARAUJO",
+    "kart": "14",
+    "best": 85.006,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "DÍDAC LÓPEZ",
+    "kart": "22",
+    "best": 85.055,
+    "laps": 7
+   },
+   {
+    "pos": 24,
+    "name": "GÁBOR SULLER",
+    "kart": "31",
+    "best": 85.09700000000001,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "7",
+    "best": 85.1,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "ALVARO CARCELES IGLESIAS",
+    "kart": "29",
+    "best": 85.115,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "GRUNFELD ADAM",
+    "kart": "30",
+    "best": 85.158,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "IVAN SZANA",
+    "kart": "39",
+    "best": 85.184,
+    "laps": 7
+   },
+   {
+    "pos": 29,
+    "name": "JAVIER VELASCO REDONDO",
+    "kart": "8",
+    "best": 85.23,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "ZOLTAN TAMBA",
+    "kart": "3",
+    "best": 85.257,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "ANTONIO HERNÁNDEZ PALAU",
+    "kart": "28",
+    "best": 85.31,
+    "laps": 7
+   },
+   {
+    "pos": 32,
+    "name": "IVAN DIMCHEV",
+    "kart": "9",
+    "best": 85.344,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "ADRIÁN MOSQUERA RIAL",
+    "kart": "16",
+    "best": 85.513,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "ASH CHIVERS",
+    "kart": "23",
+    "best": 86.107,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "VIKTOR NEMETH",
+    "kart": "41",
+    "best": 86.136,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "38",
+    "best": 86.52,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "DAVID SCHMIDJÖRG",
+    "kart": "13",
+    "best": 86.59100000000001,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP23",
+  "t0": 1794575953407,
+  "n": 37,
+  "files": [
+   "campillos_FP23-FP23_2026-11-13T13-19-13.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "BORIS MARTÍN GÓMEZ",
+    "kart": "3",
+    "best": 84.133,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "21",
+    "best": 84.213,
+    "laps": 7
+   },
+   {
+    "pos": 3,
+    "name": "JOSE FRANCISCO GONZÁLEZ JIMÉNEZ",
+    "kart": "28",
+    "best": 84.215,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "JASPER FITZGERALD-WOOLFE",
+    "kart": "26",
+    "best": 84.324,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "IAN ANDERSEN",
+    "kart": "24",
+    "best": 84.339,
+    "laps": 6
+   },
+   {
+    "pos": 6,
+    "name": "KEVIN GONZÁLEZ",
+    "kart": "6",
+    "best": 84.344,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "MARCOS FERNANDEZ DOVAL",
+    "kart": "18",
+    "best": 84.41,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "ADRIAN SIRVENT",
+    "kart": "31",
+    "best": 84.42699999999999,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "NIKOLA GEORGIEV",
+    "kart": "35",
+    "best": 84.439,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "DÍDAC LÓPEZ",
+    "kart": "12",
+    "best": 84.45,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "ALEJANDRO CODOÑER LEAL",
+    "kart": "29",
+    "best": 84.467,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "MARIO LUCAS",
+    "kart": "8",
+    "best": 84.554,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "34",
+    "best": 84.568,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "HUGO MORALES ZACARÉS",
+    "kart": "27",
+    "best": 84.65899999999999,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "EJSING LUND",
+    "kart": "32",
+    "best": 84.71600000000001,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "NOÉ TORELLÓ",
+    "kart": "33",
+    "best": 84.815,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "MIGUEL ANGEL MONTES ALZA",
+    "kart": "37",
+    "best": 84.855,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "GÁBOR SULLER",
+    "kart": "2",
+    "best": 84.881,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "ALICIA BERROCAL DIAZ",
+    "kart": "17",
+    "best": 84.949,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "RENÉ SPANNRING",
+    "kart": "16",
+    "best": 85.131,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "ADRIÁN MOSQUERA RIAL",
+    "kart": "22",
+    "best": 85.245,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "OMAR PINTO",
+    "kart": "14",
+    "best": 85.344,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "ATTILA PATAKI",
+    "kart": "5",
+    "best": 85.357,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "CARLOS MACIÁN GÓMEZ",
+    "kart": "25",
+    "best": 85.42699999999999,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "ALEX SANDOR HEGEDÜS",
+    "kart": "9",
+    "best": 85.561,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "NACHO BENAVENT MUÑOZ",
+    "kart": "23",
+    "best": 85.564,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "RALITSA GADEVA",
+    "kart": "30",
+    "best": 85.69800000000001,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "VIKTOR NEMETH",
+    "kart": "13",
+    "best": 85.827,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "MIHAJLO VUCINIC",
+    "kart": "38",
+    "best": 85.87,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "RODRIGO MARTÍNEZ ESPINOSA",
+    "kart": "19",
+    "best": 86.013,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "JAKUB NOWICKI",
+    "kart": "41",
+    "best": 86.032,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "ZOLTAN TAMBA",
+    "kart": "15",
+    "best": 86.048,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "DAVID SCHMIDJÖRG",
+    "kart": "36",
+    "best": 86.093,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "ANDRÀS BOA",
+    "kart": "4",
+    "best": 86.184,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "ALINA LOIBNEGGER",
+    "kart": "11",
+    "best": 86.255,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "MARCO ORAZE",
+    "kart": "7",
+    "best": 86.787,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "PABLO PARDILLA VIDAL",
+    "kart": "39",
+    "best": 87.787,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP24",
+  "t0": 1794576907355,
+  "n": 36,
+  "files": [
+   "campillos_FP24-FP24_2026-11-13T13-35-07.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "6",
+    "best": 83.717,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "IWO GURDAK",
+    "kart": "24",
+    "best": 83.73,
+    "laps": 7
+   },
+   {
+    "pos": 3,
+    "name": "FRANCISCO RAMÍREZ MUÑOZ",
+    "kart": "28",
+    "best": 83.965,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "MILAN WENINGER",
+    "kart": "3",
+    "best": 84.053,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "LUCAS CLARENNE",
+    "kart": "26",
+    "best": 84.069,
+    "laps": 8,
+    "flag": 81.477
+   },
+   {
+    "pos": 6,
+    "name": "ALEJANDRO CODOÑER LEAL",
+    "kart": "37",
+    "best": 84.213,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "MARIO LUCAS",
+    "kart": "5",
+    "best": 84.328,
+    "laps": 7,
+    "flag": 77.40899999999999
+   },
+   {
+    "pos": 8,
+    "name": "GUILLERMO CHAPATTE",
+    "kart": "17",
+    "best": 84.366,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "RUBEN ORTEGA",
+    "kart": "18",
+    "best": 84.514,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "JAYDEN POELVOORDE",
+    "kart": "23",
+    "best": 84.533,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "RUBÉN CASADO",
+    "kart": "39",
+    "best": 84.551,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "ALEJANDRO SANCHEZ PICÓN",
+    "kart": "16",
+    "best": 84.617,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "MARCOS FERNANDEZ DOVAL",
+    "kart": "33",
+    "best": 84.625,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "RICARDO LÓPEZ",
+    "kart": "27",
+    "best": 84.64,
+    "laps": 5
+   },
+   {
+    "pos": 15,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "14",
+    "best": 84.717,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "ALVARO CARCELES IGLESIAS",
+    "kart": "34",
+    "best": 84.745,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "35",
+    "best": 84.761,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "JUAN ESTEBAN BERMUDEZ",
+    "kart": "41",
+    "best": 84.769,
+    "laps": 7,
+    "flag": 79.254
+   },
+   {
+    "pos": 19,
+    "name": "HUGO GARCÍA",
+    "kart": "2",
+    "best": 84.803,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "ALEXANDER RÖCK",
+    "kart": "12",
+    "best": 84.855,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "ALEX MARQUEZ",
+    "kart": "25",
+    "best": 85.114,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "BASTIAN KINDLE",
+    "kart": "8",
+    "best": 85.164,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "MIGUEL ARAUJO",
+    "kart": "15",
+    "best": 85.494,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "ADRIÁN MOSQUERA RIAL",
+    "kart": "11",
+    "best": 85.557,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "DANI SARRÓ GALERA",
+    "kart": "7",
+    "best": 85.606,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "KACPER ASTNER",
+    "kart": "31",
+    "best": 85.614,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "IAN ANDERSEN",
+    "kart": "36",
+    "best": 85.623,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "MIGUEL ANGEL MONTES ALZA",
+    "kart": "22",
+    "best": 85.733,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "ANWAR BEROUAL-SMITH",
+    "kart": "4",
+    "best": 85.801,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "CHRISTIAN COMSA",
+    "kart": "32",
+    "best": 85.80799999999999,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "UROS VESELINOVIC",
+    "kart": "30",
+    "best": 85.991,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "CARLOS MACIÁN GÓMEZ",
+    "kart": "38",
+    "best": 86.043,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "ASH CHIVERS",
+    "kart": "13",
+    "best": 86.195,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "DIEGO GONZALEZ LORENZO",
+    "kart": "29",
+    "best": 86.307,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "HUGO SANCHIS RODRIGUEZ",
+    "kart": "19",
+    "best": 86.343,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "PABLO PARDILLA VIDAL",
+    "kart": "9",
+    "best": 86.68299999999999,
+    "laps": 4
+   }
+  ]
+ },
+ {
+  "fp": "FP25",
+  "t0": 1794578258507,
+  "n": 38,
+  "files": [
+   "campillos_FP25-FP25_2026-11-13T13-57-38.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "ANTONIO HERNÁNDEZ PALAU",
+    "kart": "6",
+    "best": 85.01,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "JOSE FRANCISCO GONZÁLEZ JIMÉNEZ",
+    "kart": "35",
+    "best": 85.02799999999999,
+    "laps": 7
+   },
+   {
+    "pos": 3,
+    "name": "MIGUEL ARAUJO",
+    "kart": "30",
+    "best": 85.10900000000001,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "5",
+    "best": 85.259,
+    "laps": 7
+   },
+   {
+    "pos": 5,
+    "name": "BORIS MARTÍN GÓMEZ",
+    "kart": "17",
+    "best": 85.334,
+    "laps": 7
+   },
+   {
+    "pos": 6,
+    "name": "IVAN DIMCHEV",
+    "kart": "26",
+    "best": 85.34,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "21",
+    "best": 85.443,
+    "laps": 5
+   },
+   {
+    "pos": 8,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "13",
+    "best": 85.449,
+    "laps": 5
+   },
+   {
+    "pos": 9,
+    "name": "JUAN ESTEBAN BERMUDEZ",
+    "kart": "38",
+    "best": 85.46000000000001,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "KRISTÓF KÓKAI",
+    "kart": "18",
+    "best": 85.462,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "ALEX MARQUEZ",
+    "kart": "2",
+    "best": 85.488,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "IWO GURDAK",
+    "kart": "23",
+    "best": 85.507,
+    "laps": 5
+   },
+   {
+    "pos": 13,
+    "name": "RALITSA GADEVA",
+    "kart": "33",
+    "best": 85.543,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "MARIO LUCAS",
+    "kart": "11",
+    "best": 85.551,
+    "laps": 5
+   },
+   {
+    "pos": 15,
+    "name": "VIKTOR NEMETH",
+    "kart": "9",
+    "best": 85.624,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "ALEX SANDOR HEGEDÜS",
+    "kart": "12",
+    "best": 85.63,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "GÁBOR SULLER",
+    "kart": "10",
+    "best": 85.661,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "RUBEN ORTEGA",
+    "kart": "3",
+    "best": 85.666,
+    "laps": 7
+   },
+   {
+    "pos": 19,
+    "name": "FRANCISCO RAMÍREZ MUÑOZ",
+    "kart": "7",
+    "best": 85.851,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "IVAN SZANA",
+    "kart": "22",
+    "best": 85.864,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "CARLOS MACIÁN GÓMEZ",
+    "kart": "39",
+    "best": 85.959,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "NOÉ TORELLÓ",
+    "kart": "27",
+    "best": 85.964,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "GRUNFELD ADAM",
+    "kart": "8",
+    "best": 85.974,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "RICARDO LÓPEZ",
+    "kart": "20",
+    "best": 85.97800000000001,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "ADRIÁN MOSQUERA RIAL",
+    "kart": "14",
+    "best": 86.005,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "MOISÉS ÁLVAREZ",
+    "kart": "31",
+    "best": 86.047,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "ATTILA PATAKI",
+    "kart": "16",
+    "best": 86.075,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "DANI SARRÓ GALERA",
+    "kart": "28",
+    "best": 86.202,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "DAVID SCHMIDJÖRG",
+    "kart": "34",
+    "best": 86.331,
+    "laps": 5
+   },
+   {
+    "pos": 30,
+    "name": "ANDRÀS BOA",
+    "kart": "25",
+    "best": 86.338,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "MARCOS FERNANDEZ DOVAL",
+    "kart": "4",
+    "best": 86.351,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "JASPER FITZGERALD-WOOLFE",
+    "kart": "29",
+    "best": 86.378,
+    "laps": 5
+   },
+   {
+    "pos": 33,
+    "name": "ZOLTAN TAMBA",
+    "kart": "19",
+    "best": 86.398,
+    "laps": 5
+   },
+   {
+    "pos": 34,
+    "name": "IU GIMBERT COLLADO",
+    "kart": "24",
+    "best": 86.464,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "BASTIAN KINDLE",
+    "kart": "36",
+    "best": 86.634,
+    "laps": 5
+   },
+   {
+    "pos": 36,
+    "name": "CHRISTIAN COMSA",
+    "kart": "32",
+    "best": 86.679,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "PABLO PARDILLA VIDAL",
+    "kart": "37",
+    "best": 86.98,
+    "laps": 5
+   },
+   {
+    "pos": 38,
+    "name": "NAHUEL IBAÑEZ",
+    "kart": "1",
+    "best": 88.53,
+    "laps": 5
+   }
+  ]
+ },
+ {
+  "fp": "FP26",
+  "t0": 1794579229131,
+  "n": 40,
+  "files": [
+   "campillos_FP26-FP26_2026-11-13T14-13-49.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "ALVARO CARCELES IGLESIAS",
+    "kart": "26",
+    "best": 85.15299999999999,
+    "laps": 7
+   },
+   {
+    "pos": 2,
+    "name": "GUILLERMO CHAPATTE",
+    "kart": "25",
+    "best": 85.623,
+    "laps": 6
+   },
+   {
+    "pos": 3,
+    "name": "HENRIK BACH HANSEN",
+    "kart": "21",
+    "best": 85.794,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "MARIO LUCAS",
+    "kart": "28",
+    "best": 85.85,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "DÍDAC LÓPEZ",
+    "kart": "12",
+    "best": 85.932,
+    "laps": 7
+   },
+   {
+    "pos": 6,
+    "name": "IVAN DIMCHEV",
+    "kart": "37",
+    "best": 85.958,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "KEVIN GONZÁLEZ",
+    "kart": "8",
+    "best": 86.001,
+    "laps": 7
+   },
+   {
+    "pos": 8,
+    "name": "MICHAEL HAVE",
+    "kart": "16",
+    "best": 86.03,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "MIHAJLO VUCINIC",
+    "kart": "33",
+    "best": 86.076,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "HUGO MORALES ZACARÉS",
+    "kart": "17",
+    "best": 86.083,
+    "laps": 8
+   },
+   {
+    "pos": 11,
+    "name": "JAUME MORATÓ MONTILLA",
+    "kart": "31",
+    "best": 86.101,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "ADRIAN SIRVENT",
+    "kart": "39",
+    "best": 86.117,
+    "laps": 7
+   },
+   {
+    "pos": 13,
+    "name": "ALVARO GIL IGLESIAS",
+    "kart": "10",
+    "best": 86.144,
+    "laps": 7
+   },
+   {
+    "pos": 14,
+    "name": "GABRIEL SANTANA MÉNDEZ",
+    "kart": "3",
+    "best": 86.15299999999999,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "ATTILA PATAKI",
+    "kart": "19",
+    "best": 86.15899999999999,
+    "laps": 7
+   },
+   {
+    "pos": 16,
+    "name": "RENÉ SPANNRING",
+    "kart": "18",
+    "best": 86.243,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "OMAR PINTO",
+    "kart": "20",
+    "best": 86.383,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "LÁZARO VALERA GARCÍA",
+    "kart": "27",
+    "best": 86.389,
+    "laps": 8
+   },
+   {
+    "pos": 19,
+    "name": "RODRIGO MARTÍNEZ ESPINOSA",
+    "kart": "24",
+    "best": 86.399,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "DANI SARRÓ GALERA",
+    "kart": "6",
+    "best": 86.437,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "VIKTOR NEMETH",
+    "kart": "13",
+    "best": 86.563,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "ZOLTAN TAMBA",
+    "kart": "1",
+    "best": 86.606,
+    "laps": 5
+   },
+   {
+    "pos": 23,
+    "name": "KACPER ASTNER",
+    "kart": "9",
+    "best": 86.662,
+    "laps": 5
+   },
+   {
+    "pos": 24,
+    "name": "THOMAS FARRAN",
+    "kart": "5",
+    "best": 86.774,
+    "laps": 7
+   },
+   {
+    "pos": 25,
+    "name": "JACOB SKALLERGÅRD",
+    "kart": "11",
+    "best": 86.827,
+    "laps": 8
+   },
+   {
+    "pos": 26,
+    "name": "HUGO SANCHIS RODRIGUEZ",
+    "kart": "32",
+    "best": 86.85300000000001,
+    "laps": 9
+   },
+   {
+    "pos": 27,
+    "name": "CARLOS MACIÁN GÓMEZ",
+    "kart": "36",
+    "best": 86.955,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "DAVID SCHMIDJÖRG",
+    "kart": "35",
+    "best": 87.108,
+    "laps": 8,
+    "flag": 80.243
+   },
+   {
+    "pos": 29,
+    "name": "RALITSA GADEVA",
+    "kart": "34",
+    "best": 87.133,
+    "laps": 8
+   },
+   {
+    "pos": 30,
+    "name": "GÁBOR SULLER",
+    "kart": "7",
+    "best": 87.20400000000001,
+    "laps": 7
+   },
+   {
+    "pos": 31,
+    "name": "MARCO ORAZE",
+    "kart": "14",
+    "best": 87.289,
+    "laps": 5
+   },
+   {
+    "pos": 32,
+    "name": "ERIK REDONDO RODRÍGUEZ",
+    "kart": "4",
+    "best": 87.3,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "ALINA LOIBNEGGER",
+    "kart": "22",
+    "best": 87.34100000000001,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "BRUNO SEDES BLANCO",
+    "kart": "29",
+    "best": 87.523,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "NACHO BENAVENT MUÑOZ",
+    "kart": "23",
+    "best": 87.525,
+    "laps": 5
+   },
+   {
+    "pos": 36,
+    "name": "NAHUEL IBAÑEZ",
+    "kart": "2",
+    "best": 87.554,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "JAVIER VELASCO",
+    "kart": "41",
+    "best": 88.138,
+    "laps": 8
+   },
+   {
+    "pos": 38,
+    "name": "ADRIÁN MORENO ANAYA",
+    "kart": "30",
+    "best": 88.21600000000001,
+    "laps": 5
+   },
+   {
+    "pos": 39,
+    "name": "JASPER FITZGERALD-WOOLFE",
+    "kart": "15",
+    "best": 88.988,
+    "laps": 4
+   },
+   {
+    "pos": 40,
+    "name": "PABLO PARDILLA VIDAL",
+    "kart": "38",
+    "best": 89.2,
+    "laps": 5
+   }
+  ]
+ },
+ {
+  "fp": "FP27",
+  "t0": 1794580397101,
+  "n": 38,
+  "files": [
+   "campillos_FP27-FP27_2026-11-13T14-33-17.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "TOMAS SEMPERE",
+    "kart": "26",
+    "best": 84.402,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "FRANCISCO RAMÍREZ MUÑOZ",
+    "kart": "2",
+    "best": 84.414,
+    "laps": 6
+   },
+   {
+    "pos": 3,
+    "name": "RICARDO LÓPEZ",
+    "kart": "35",
+    "best": 84.44200000000001,
+    "laps": 7
+   },
+   {
+    "pos": 4,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "3",
+    "best": 84.52199999999999,
+    "laps": 8
+   },
+   {
+    "pos": 5,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "7",
+    "best": 84.701,
+    "laps": 7
+   },
+   {
+    "pos": 6,
+    "name": "IWO GURDAK",
+    "kart": "5",
+    "best": 84.748,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "ALEJANDRO SANCHEZ PICÓN",
+    "kart": "16",
+    "best": 84.768,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "JUAN ESTEBAN BERMUDEZ",
+    "kart": "29",
+    "best": 84.858,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "JOSE FRANCISCO GONZÁLEZ JIMÉNEZ",
+    "kart": "23",
+    "best": 84.888,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "GUILLERMO CHAPATTE",
+    "kart": "38",
+    "best": 84.892,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "GABRIEL SANTANA MENDEZ",
+    "kart": "12",
+    "best": 84.92,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "RUBEN ORTEGA",
+    "kart": "11",
+    "best": 84.934,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "LUCAS CLARENNE",
+    "kart": "17",
+    "best": 85.03,
+    "laps": 7
+   },
+   {
+    "pos": 14,
+    "name": "ANWAR BEROUAL-SMITH",
+    "kart": "9",
+    "best": 85.202,
+    "laps": 7
+   },
+   {
+    "pos": 15,
+    "name": "ANTON SAMOKHIN",
+    "kart": "34",
+    "best": 85.218,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "MILAN WENINGER",
+    "kart": "1",
+    "best": 85.22200000000001,
+    "laps": 7
+   },
+   {
+    "pos": 17,
+    "name": "NICO SCHWEINZER",
+    "kart": "6",
+    "best": 85.237,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "EJSING LUND",
+    "kart": "22",
+    "best": 85.249,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "BASTIAN KINDLE",
+    "kart": "18",
+    "best": 85.253,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "MIGUEL ALMEIDA",
+    "kart": "24",
+    "best": 85.287,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "MORRISON MEUNIER",
+    "kart": "10",
+    "best": 85.48400000000001,
+    "laps": 5
+   },
+   {
+    "pos": 22,
+    "name": "JAUME MORATÓ MONTILLA",
+    "kart": "37",
+    "best": 85.52199999999999,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "ALBA BEDOYA BELLVER",
+    "kart": "30",
+    "best": 85.586,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "DANI SARRÓ GALERA",
+    "kart": "21",
+    "best": 85.622,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "ALEX SANDOR HEGEDÜS",
+    "kart": "8",
+    "best": 85.74,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "JASPER FITZGERALD-WOOLFE",
+    "kart": "20",
+    "best": 85.77,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "PABLO PARDILLA VIDAL",
+    "kart": "31",
+    "best": 85.83500000000001,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "PIPE NAVARRO",
+    "kart": "25",
+    "best": 85.84100000000001,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "ALEX MARQUEZ",
+    "kart": "13",
+    "best": 85.967,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "JOSE CORBALAN SOCARRADES",
+    "kart": "28",
+    "best": 86.124,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "SAMUEL BLANCO",
+    "kart": "15",
+    "best": 86.125,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "ERIK REDONDO RODRÍGUEZ",
+    "kart": "36",
+    "best": 86.15899999999999,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "ASH CHIVERS",
+    "kart": "14",
+    "best": 86.605,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "MIRIAM DURÁ",
+    "kart": "27",
+    "best": 86.695,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "NAHUEL IBAÑEZ",
+    "kart": "39",
+    "best": 86.731,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "ANDRÀS BOA",
+    "kart": "4",
+    "best": 86.9,
+    "laps": 5
+   },
+   {
+    "pos": 37,
+    "name": "CHRISTIAN COMSA",
+    "kart": "19",
+    "best": 86.902,
+    "laps": 6
+   },
+   {
+    "pos": 38,
+    "name": "IU GIMBERT COLLADO",
+    "kart": "32",
+    "best": 87.041,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP28",
+  "t0": 1794581276912,
+  "n": 38,
+  "files": [
+   "campillos_FP28-FP28_2026-11-13T14-47-56.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "JOSE FCO GONZÁLEZ",
+    "kart": "26",
+    "best": 83.81,
+    "laps": 7
+   },
+   {
+    "pos": 2,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "24",
+    "best": 83.95400000000001,
+    "laps": 8
+   },
+   {
+    "pos": 3,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "2",
+    "best": 84.04599999999999,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "HUGO GARCÍA",
+    "kart": "12",
+    "best": 84.229,
+    "laps": 7
+   },
+   {
+    "pos": 5,
+    "name": "IWO GURDAK",
+    "kart": "5",
+    "best": 84.269,
+    "laps": 7
+   },
+   {
+    "pos": 6,
+    "name": "FRANCISCO RAMÍREZ MUÑOZ",
+    "kart": "1",
+    "best": 84.289,
+    "laps": 7
+   },
+   {
+    "pos": 7,
+    "name": "RICARDO LÓPEZ",
+    "kart": "22",
+    "best": 84.294,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "ALVARO CARCELES IGLESIAS",
+    "kart": "18",
+    "best": 84.318,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "JORGE IBARS",
+    "kart": "35",
+    "best": 84.33500000000001,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "MARCO CORONADO LUQUE",
+    "kart": "34",
+    "best": 84.34700000000001,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "ZOLTAN TAMBA",
+    "kart": "3",
+    "best": 84.368,
+    "laps": 7
+   },
+   {
+    "pos": 12,
+    "name": "KRISTÓF KÓKAI",
+    "kart": "9",
+    "best": 84.38,
+    "laps": 7
+   },
+   {
+    "pos": 13,
+    "name": "GÁBOR SULLER",
+    "kart": "10",
+    "best": 84.479,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "11",
+    "best": 84.557,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "8",
+    "best": 84.576,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "IVAN SZANA",
+    "kart": "6",
+    "best": 84.71600000000001,
+    "laps": 7
+   },
+   {
+    "pos": 17,
+    "name": "BORIS MARTÍN GÓMEZ",
+    "kart": "14",
+    "best": 84.73400000000001,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "RUBEN ORTEGA",
+    "kart": "21",
+    "best": 84.75,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "MARKO SÁNCHEZ DEL VALLE",
+    "kart": "16",
+    "best": 84.761,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "ANTONIO HERNÁNDEZ PALAU",
+    "kart": "20",
+    "best": 84.764,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "FERNANDO DORADO RUEDA",
+    "kart": "19",
+    "best": 84.789,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "ALVARO GIL IGLESIAS",
+    "kart": "27",
+    "best": 84.797,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "DANI SARRÓ GALERA",
+    "kart": "39",
+    "best": 84.80799999999999,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "RUBEN CASADO",
+    "kart": "23",
+    "best": 84.926,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "ALEX MARQUEZ",
+    "kart": "30",
+    "best": 84.947,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "GRUNFELD ADAM",
+    "kart": "17",
+    "best": 85.072,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "MARIO BRICEÑO GONZALEZ",
+    "kart": "7",
+    "best": 85.134,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "MOISÉS ÁLVAREZ",
+    "kart": "41",
+    "best": 85.138,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "UROS VESELINOVIC",
+    "kart": "33",
+    "best": 85.15,
+    "laps": 7
+   },
+   {
+    "pos": 30,
+    "name": "SAMUEL BLANCO",
+    "kart": "32",
+    "best": 85.313,
+    "laps": 5
+   },
+   {
+    "pos": 31,
+    "name": "GUILLERMO CHAPATTE",
+    "kart": "15",
+    "best": 85.326,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "THOMAS FARRAN",
+    "kart": "25",
+    "best": 85.486,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "JACOB SKALLERGÅRD",
+    "kart": "38",
+    "best": 85.499,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "VIKTOR NEMETH",
+    "kart": "13",
+    "best": 85.512,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "RODRIGO MARTÍNEZ ESPINOSA",
+    "kart": "31",
+    "best": 85.513,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "CHRISTIAN COMSA",
+    "kart": "37",
+    "best": 85.581,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "ANDRÀS BOA",
+    "kart": "4",
+    "best": 86.039,
+    "laps": 6
+   },
+   {
+    "pos": 38,
+    "name": "BASTIAN KINDLE",
+    "kart": "36",
+    "best": 86.086,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP29",
+  "t0": 1794582204496,
+  "n": 39,
+  "files": [
+   "campillos_FP29-FP29_2026-11-13T15-03-24.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "ALEJANDRO FLORIDO",
+    "kart": "35",
+    "best": 83.94800000000001,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "NICO SCHWEINZER",
+    "kart": "2",
+    "best": 84.138,
+    "laps": 7
+   },
+   {
+    "pos": 3,
+    "name": "MORRISON MEUNIER",
+    "kart": "18",
+    "best": 84.35,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "DANI SARRÓ GALERA",
+    "kart": "31",
+    "best": 84.556,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "37",
+    "best": 84.57900000000001,
+    "laps": 5
+   },
+   {
+    "pos": 6,
+    "name": "JAUME MORATÓ MONTILLA",
+    "kart": "33",
+    "best": 84.587,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "EJSING LUND",
+    "kart": "32",
+    "best": 84.595,
+    "laps": 7
+   },
+   {
+    "pos": 8,
+    "name": "ALEJANDRO RUIZ-CABELLO PÉREZ",
+    "kart": "19",
+    "best": 84.663,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "ALVARO GIL IGLESIAS",
+    "kart": "21",
+    "best": 84.67,
+    "laps": 7
+   },
+   {
+    "pos": 10,
+    "name": "GABRIEL SANTANA MENDEZ",
+    "kart": "20",
+    "best": 84.688,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "BORJA MARTINEZ CORBELLAS",
+    "kart": "11",
+    "best": 84.688,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "JAIME GÓMEZ GÓMEZ",
+    "kart": "9",
+    "best": 84.718,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "DÍDAC LÓPEZ",
+    "kart": "24",
+    "best": 84.726,
+    "laps": 7
+   },
+   {
+    "pos": 14,
+    "name": "MARCO CORONADO LUQUE",
+    "kart": "28",
+    "best": 84.819,
+    "laps": 7
+   },
+   {
+    "pos": 15,
+    "name": "VIKTOR NEMETH",
+    "kart": "6",
+    "best": 84.922,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "ASH CHIVERS",
+    "kart": "26",
+    "best": 84.947,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "ZOLTAN TAMBA",
+    "kart": "1",
+    "best": 84.952,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "MARTIN SANSIERRA SANCHEZ-GOMEZ",
+    "kart": "7",
+    "best": 84.965,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "FERNANDO DORADO RUEDA",
+    "kart": "14",
+    "best": 84.995,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "KEVIN GONZÁLEZ",
+    "kart": "23",
+    "best": 85.042,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "JORGE IBARS",
+    "kart": "30",
+    "best": 85.071,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "LUIS BOIX GIL",
+    "kart": "29",
+    "best": 85.077,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "CARLOS RUIZ COTILLA",
+    "kart": "5",
+    "best": 85.104,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "RUBEN CASADO",
+    "kart": "36",
+    "best": 85.172,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "JULEN BARCENILLA",
+    "kart": "41",
+    "best": 85.224,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "GÁBOR SULLER",
+    "kart": "4",
+    "best": 85.303,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "ATTILA PATAKI",
+    "kart": "8",
+    "best": 85.375,
+    "laps": 5
+   },
+   {
+    "pos": 28,
+    "name": "CARLOS SALVAT",
+    "kart": "39",
+    "best": 85.382,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "NICOLAS FERRER",
+    "kart": "38",
+    "best": 85.388,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "ERIK REDONDO RODRÍGUEZ",
+    "kart": "34",
+    "best": 85.404,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "MARIO BRICEÑO GONZALEZ",
+    "kart": "3",
+    "best": 85.524,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "JOSE IGNACIO RAMOS AZNAR",
+    "kart": "22",
+    "best": 85.536,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "MARCO ORAZE",
+    "kart": "17",
+    "best": 85.711,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "ANWAR BEROUAL-SMITH",
+    "kart": "13",
+    "best": 85.84100000000001,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "BRUNO SEDES BLANCO",
+    "kart": "12",
+    "best": 85.89699999999999,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "RENÉ SPANNRING",
+    "kart": "16",
+    "best": 85.923,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "ALINA LOIBNEGGER",
+    "kart": "15",
+    "best": 86.504,
+    "laps": 6
+   },
+   {
+    "pos": 38,
+    "name": "ADRIÁN MORENO ANAYA",
+    "kart": "10",
+    "best": 86.627,
+    "laps": 6
+   },
+   {
+    "pos": 39,
+    "name": "IKER GALLEGO MOLERO",
+    "kart": "27",
+    "best": 86.634,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP30",
+  "t0": 1794583304289,
+  "n": 40,
+  "files": [
+   "campillos_FP30-FP30_2026-11-13T15-21-44.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "HUGO MORALES ZACARÉS",
+    "kart": "27",
+    "best": 85.70400000000001,
+    "laps": 5
+   },
+   {
+    "pos": 2,
+    "name": "ALEJANDRO SANCHEZ PICÓN",
+    "kart": "39",
+    "best": 85.791,
+    "laps": 6
+   },
+   {
+    "pos": 3,
+    "name": "RUBEN CASADO",
+    "kart": "14",
+    "best": 85.89099999999999,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "JOSE FRANCISCO GONZÁLEZ JIMÉNEZ",
+    "kart": "7",
+    "best": 85.971,
+    "laps": 5
+   },
+   {
+    "pos": 5,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "37",
+    "best": 85.986,
+    "laps": 8
+   },
+   {
+    "pos": 6,
+    "name": "NICO SCHWEINZER",
+    "kart": "32",
+    "best": 86.155,
+    "laps": 5
+   },
+   {
+    "pos": 7,
+    "name": "LUCAS CLARENNE",
+    "kart": "20",
+    "best": 86.22800000000001,
+    "laps": 5
+   },
+   {
+    "pos": 8,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "2",
+    "best": 86.241,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "RUBEN ORTEGA",
+    "kart": "35",
+    "best": 86.304,
+    "laps": 5
+   },
+   {
+    "pos": 10,
+    "name": "RICARDO LÓPEZ",
+    "kart": "17",
+    "best": 86.333,
+    "laps": 5
+   },
+   {
+    "pos": 11,
+    "name": "ALEJANDRO RUIZ-CABELLO PÉREZ",
+    "kart": "8",
+    "best": 86.357,
+    "laps": 7
+   },
+   {
+    "pos": 12,
+    "name": "SAMUEL BLANCO",
+    "kart": "9",
+    "best": 86.452,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "EJSING LUND",
+    "kart": "3",
+    "best": 86.486,
+    "laps": 8
+   },
+   {
+    "pos": 14,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "10",
+    "best": 86.486,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "GUILLERMO CHAPATTE",
+    "kart": "6",
+    "best": 86.491,
+    "laps": 7
+   },
+   {
+    "pos": 16,
+    "name": "JAVIER VELASCO",
+    "kart": "22",
+    "best": 86.529,
+    "laps": 5
+   },
+   {
+    "pos": 17,
+    "name": "ALVARO CARCELES IGLESIAS",
+    "kart": "25",
+    "best": 86.55199999999999,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "JOSE IGNACIO RAMOS AZNAR",
+    "kart": "26",
+    "best": 86.71600000000001,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "CHRISTIAN COMSA",
+    "kart": "28",
+    "best": 86.746,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "MARKO SÁNCHEZ DEL VALLE",
+    "kart": "5",
+    "best": 86.813,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "JASPER FITZGERALD-WOOLFE",
+    "kart": "23",
+    "best": 86.879,
+    "laps": 5
+   },
+   {
+    "pos": 22,
+    "name": "JAIME GÓMEZ GÓMEZ",
+    "kart": "41",
+    "best": 86.94800000000001,
+    "laps": 5
+   },
+   {
+    "pos": 23,
+    "name": "FRANCISCO RAMÍREZ MUÑOZ",
+    "kart": "33",
+    "best": 86.961,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "IWO GURDAK",
+    "kart": "13",
+    "best": 86.983,
+    "laps": 5
+   },
+   {
+    "pos": 25,
+    "name": "ALVARO SEGURA TOLEDO",
+    "kart": "30",
+    "best": 86.991,
+    "laps": 5
+   },
+   {
+    "pos": 26,
+    "name": "MARCO CORONADO LUQUE",
+    "kart": "31",
+    "best": 87.026,
+    "laps": 7
+   },
+   {
+    "pos": 27,
+    "name": "JULEN BARCENILLA",
+    "kart": "18",
+    "best": 87.098,
+    "laps": 5
+   },
+   {
+    "pos": 28,
+    "name": "ALEX MARQUEZ",
+    "kart": "21",
+    "best": 87.122,
+    "laps": 5
+   },
+   {
+    "pos": 29,
+    "name": "MARIO TULLIDO",
+    "kart": "24",
+    "best": 87.191,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "MARIO LUCAS",
+    "kart": "19",
+    "best": 87.363,
+    "laps": 5
+   },
+   {
+    "pos": 31,
+    "name": "NACHO BENAVENT MUÑOZ",
+    "kart": "15",
+    "best": 87.38,
+    "laps": 5
+   },
+   {
+    "pos": 32,
+    "name": "NICOLAS FERRER",
+    "kart": "4",
+    "best": 87.45,
+    "laps": 5
+   },
+   {
+    "pos": 33,
+    "name": "OMAR PINTO",
+    "kart": "34",
+    "best": 87.481,
+    "laps": 5
+   },
+   {
+    "pos": 34,
+    "name": "ALEX SANDOR HEGEDÜS",
+    "kart": "11",
+    "best": 87.515,
+    "laps": 5
+   },
+   {
+    "pos": 35,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "16",
+    "best": 87.524,
+    "laps": 7
+   },
+   {
+    "pos": 36,
+    "name": "ANDRÀS BOA",
+    "kart": "12",
+    "best": 87.666,
+    "laps": 7
+   },
+   {
+    "pos": 37,
+    "name": "MORRISON MEUNIER",
+    "kart": "29",
+    "best": 87.72200000000001,
+    "laps": 7
+   },
+   {
+    "pos": 38,
+    "name": "CARLOS SALVAT",
+    "kart": "36",
+    "best": 87.758,
+    "laps": 5
+   },
+   {
+    "pos": 39,
+    "name": "MARIO BRICEÑO GONZALEZ",
+    "kart": "1",
+    "best": 87.932,
+    "laps": 6
+   },
+   {
+    "pos": 40,
+    "name": "RODRIGO MARTÍNEZ ESPINOSA",
+    "kart": "38",
+    "best": 88.08,
+    "laps": 5
+   }
+  ]
+ },
+ {
+  "fp": "FP31",
+  "t0": 1794584290069,
+  "n": 38,
+  "files": [
+   "campillos_FP31-FP31_2026-11-13T15-38-10.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "MARIO LUCAS",
+    "kart": "1",
+    "best": 84.684,
+    "laps": 7
+   },
+   {
+    "pos": 2,
+    "name": "RUBEN CASADO",
+    "kart": "37",
+    "best": 84.737,
+    "laps": 8
+   },
+   {
+    "pos": 3,
+    "name": "GABRIEL SANTANA MENDEZ",
+    "kart": "7",
+    "best": 84.78399999999999,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "FRANCISCO RAMÍREZ MUÑOZ",
+    "kart": "26",
+    "best": 84.812,
+    "laps": 8
+   },
+   {
+    "pos": 5,
+    "name": "RICARDO LÓPEZ",
+    "kart": "31",
+    "best": 84.883,
+    "laps": 8
+   },
+   {
+    "pos": 6,
+    "name": "BORIS MARTÍN GÓMEZ",
+    "kart": "19",
+    "best": 84.944,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "JUAN ESTEBAN BERMUDEZ",
+    "kart": "2",
+    "best": 85.009,
+    "laps": 7
+   },
+   {
+    "pos": 8,
+    "name": "MARIO BELLIDO",
+    "kart": "10",
+    "best": 85.08,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "ALVARO SEGURA TOLEDO",
+    "kart": "34",
+    "best": 85.099,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "FERNANDO DORADO RUEDA",
+    "kart": "30",
+    "best": 85.225,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "BORJA MARTINEZ CORBELLAS",
+    "kart": "28",
+    "best": 85.23,
+    "laps": 7
+   },
+   {
+    "pos": 12,
+    "name": "IVAN SZANA",
+    "kart": "8",
+    "best": 85.231,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "ERIK REDONDO RODRÍGUEZ",
+    "kart": "18",
+    "best": 85.36,
+    "laps": 7
+   },
+   {
+    "pos": 14,
+    "name": "VIKTOR NEMETH",
+    "kart": "20",
+    "best": 85.40299999999999,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "SAMUEL BLANCO",
+    "kart": "35",
+    "best": 85.416,
+    "laps": 7
+   },
+   {
+    "pos": 16,
+    "name": "MIGUEL MONTES",
+    "kart": "5",
+    "best": 85.444,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "KRISTÓF KÓKAI",
+    "kart": "21",
+    "best": 85.449,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "23",
+    "best": 85.464,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "MARIO BRICEÑO GONZALEZ",
+    "kart": "39",
+    "best": 85.503,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "HENRIK BACH HANSEN",
+    "kart": "22",
+    "best": 85.512,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "MILAN WENINGER",
+    "kart": "17",
+    "best": 85.593,
+    "laps": 5
+   },
+   {
+    "pos": 22,
+    "name": "GRUNFELD ADAM",
+    "kart": "32",
+    "best": 85.619,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "RUBEN ORTEGA",
+    "kart": "41",
+    "best": 85.622,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "ANDRÀS BOA",
+    "kart": "25",
+    "best": 85.763,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "GÁBOR SULLER",
+    "kart": "27",
+    "best": 85.8,
+    "laps": 7
+   },
+   {
+    "pos": 26,
+    "name": "ANTONIO HERNÁNDEZ PALAU",
+    "kart": "38",
+    "best": 85.82300000000001,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "ASH CHIVERS",
+    "kart": "11",
+    "best": 85.868,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "MARTIN SANSIERRA SANCHEZ-GOMEZ",
+    "kart": "14",
+    "best": 85.872,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "MICHAEL HAVE",
+    "kart": "36",
+    "best": 85.95400000000001,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "ALEX SANDOR HEGEDÜS",
+    "kart": "6",
+    "best": 85.997,
+    "laps": 7
+   },
+   {
+    "pos": 31,
+    "name": "IKER GALLEGO MOLERO",
+    "kart": "16",
+    "best": 86.038,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "ALVARO GIL IGLESIAS",
+    "kart": "15",
+    "best": 86.074,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "ANWAR BEROUAL-SMITH",
+    "kart": "4",
+    "best": 86.074,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "24",
+    "best": 86.174,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "ZOLTAN TAMBA",
+    "kart": "33",
+    "best": 86.217,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "IWO GURDAK",
+    "kart": "12",
+    "best": 86.393,
+    "laps": 5
+   },
+   {
+    "pos": 37,
+    "name": "HUGO GARCÍA",
+    "kart": "13",
+    "best": 86.865,
+    "laps": 6
+   },
+   {
+    "pos": 38,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "9",
+    "best": 87.452,
+    "laps": 5
+   }
+  ]
+ },
+ {
+  "fp": "FP32",
+  "t0": 1794585236461,
+  "n": 40,
+  "files": [
+   "campillos_FP32-FP32_2026-11-13T15-53-56.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "FRANCISCO RAMÍREZ MUÑOZ",
+    "kart": "9",
+    "best": 84.373,
+    "laps": 9
+   },
+   {
+    "pos": 2,
+    "name": "TOMAS SEMPERE",
+    "kart": "7",
+    "best": 84.408,
+    "laps": 8
+   },
+   {
+    "pos": 3,
+    "name": "JORGE IBARS",
+    "kart": "24",
+    "best": 84.40899999999999,
+    "laps": 7
+   },
+   {
+    "pos": 4,
+    "name": "TIBOR GÁBOR SAJGÓ-SOÓS",
+    "kart": "37",
+    "best": 84.506,
+    "laps": 8
+   },
+   {
+    "pos": 5,
+    "name": "RUBEN CASADO",
+    "kart": "2",
+    "best": 84.559,
+    "laps": 6
+   },
+   {
+    "pos": 6,
+    "name": "JASPER FITZGERALD-WOOLFE",
+    "kart": "5",
+    "best": 84.634,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "EJSING LUND",
+    "kart": "11",
+    "best": 84.669,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "23",
+    "best": 84.75,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "MARIO LUCAS",
+    "kart": "35",
+    "best": 84.75,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "JOSE FRANCISCO GONZÁLEZ JIMÉNEZ",
+    "kart": "6",
+    "best": 84.751,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "LUIS BOIX GIL",
+    "kart": "1",
+    "best": 84.767,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "ALBA BEDOYA BELLVER",
+    "kart": "16",
+    "best": 84.787,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "ALEJANDRO FLORIDO",
+    "kart": "36",
+    "best": 84.85,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "MANUEL RODRIGO",
+    "kart": "33",
+    "best": 84.851,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "MIGUEL ARAUJO",
+    "kart": "25",
+    "best": 84.90899999999999,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "PIPE NAVARRO",
+    "kart": "26",
+    "best": 84.963,
+    "laps": 7
+   },
+   {
+    "pos": 17,
+    "name": "HUGO MORALES ZACARÉS",
+    "kart": "34",
+    "best": 84.971,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "JACOB SKALLERGÅRD",
+    "kart": "8",
+    "best": 84.997,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "FERNANDO DORADO RUEDA",
+    "kart": "32",
+    "best": 85.062,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "JAUME MORATÓ MONTILLA",
+    "kart": "31",
+    "best": 85.138,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "ALICIA BERROCAL DIAZ",
+    "kart": "3",
+    "best": 85.186,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "CARLOS RUIZ COTILLA",
+    "kart": "21",
+    "best": 85.214,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "JUAN ESTEBAN BERMUDEZ",
+    "kart": "38",
+    "best": 85.274,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "MORRISON MEUNIER",
+    "kart": "18",
+    "best": 85.281,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "MARCO CORONADO LUQUE",
+    "kart": "19",
+    "best": 85.326,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "ATTILA PATAKI",
+    "kart": "20",
+    "best": 85.328,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "JONI BILLEN",
+    "kart": "22",
+    "best": 85.389,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "MIGUEL ALMEIDA",
+    "kart": "12",
+    "best": 85.556,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "CHRISTIAN COMSA",
+    "kart": "27",
+    "best": 85.576,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "JAVIER VELASCO",
+    "kart": "30",
+    "best": 85.616,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "HUGO SANCHIS RODRIGUEZ",
+    "kart": "28",
+    "best": 85.786,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "SAMUEL BLANCO",
+    "kart": "4",
+    "best": 86.077,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "ANTON SAMOKHIN",
+    "kart": "41",
+    "best": 86.26,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "OMAR PINTO",
+    "kart": "10",
+    "best": 86.311,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "RODRIGO MARTÍNEZ ESPINOSA",
+    "kart": "14",
+    "best": 86.98400000000001,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "JOSE CORBALAN SOCARRADES",
+    "kart": "15",
+    "best": 87.169,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "NACHO BENAVENT MUÑOZ",
+    "kart": "13",
+    "best": 87.417,
+    "laps": 6
+   },
+   {
+    "pos": 38,
+    "name": "JOSÉ LUIS VERA JIMÉNEZ",
+    "kart": "17",
+    "best": 87.686,
+    "laps": 6
+   },
+   {
+    "pos": 39,
+    "name": "MARTIN MARTIN",
+    "kart": "39",
+    "best": 87.786,
+    "laps": 5
+   },
+   {
+    "pos": 40,
+    "name": "MIRIAM DURÁ",
+    "kart": "29",
+    "best": 87.865,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP33",
+  "t0": 1794586588754,
+  "n": 40,
+  "files": [
+   "campillos_FP33-FP33_2026-11-13T16-16-28.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "GUILLERMO CHAPATTE",
+    "kart": "17",
+    "best": 84.286,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "ALVARO CARCELES IGLESIAS",
+    "kart": "8",
+    "best": 84.30799999999999,
+    "laps": 6
+   },
+   {
+    "pos": 3,
+    "name": "MIGUEL ARAUJO",
+    "kart": "20",
+    "best": 84.377,
+    "laps": 7
+   },
+   {
+    "pos": 4,
+    "name": "JUAN ESTEBAN BERMUDEZ",
+    "kart": "2",
+    "best": 84.4,
+    "laps": 7
+   },
+   {
+    "pos": 5,
+    "name": "RUBEN ORTEGA",
+    "kart": "7",
+    "best": 84.401,
+    "laps": 7
+   },
+   {
+    "pos": 6,
+    "name": "DANI JURADO CAÑERO",
+    "kart": "3",
+    "best": 84.408,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "IWO GURDAK",
+    "kart": "27",
+    "best": 84.443,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "ALEJANDRO FLORIDO JIMENEZ",
+    "kart": "12",
+    "best": 84.52199999999999,
+    "laps": 7
+   },
+   {
+    "pos": 9,
+    "name": "KEVIN GONZÁLEZ",
+    "kart": "26",
+    "best": 84.526,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "1",
+    "best": 84.556,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "MARKO SÁNCHEZ DEL VALLE",
+    "kart": "41",
+    "best": 84.602,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "KIKE CAÑAS",
+    "kart": "35",
+    "best": 84.618,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "RICARDO LÓPEZ",
+    "kart": "21",
+    "best": 84.693,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "GABRIEL SANTANA MENDEZ",
+    "kart": "31",
+    "best": 84.71000000000001,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "LUIS BOIX GIL",
+    "kart": "37",
+    "best": 84.725,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "JAUME MORATÓ MONTILLA",
+    "kart": "39",
+    "best": 84.745,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "MIGUEL MONTES",
+    "kart": "16",
+    "best": 84.803,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "6",
+    "best": 84.843,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "MARIO LUCAS",
+    "kart": "10",
+    "best": 84.845,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "ANWAR BEROUAL-SMITH",
+    "kart": "30",
+    "best": 84.904,
+    "laps": 5
+   },
+   {
+    "pos": 21,
+    "name": "SCOTT PROFFITT",
+    "kart": "24",
+    "best": 85.012,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "DÍDAC LÓPEZ",
+    "kart": "33",
+    "best": 85.14,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "MARCO CORONADO LUQUE",
+    "kart": "28",
+    "best": 85.213,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "JONI BILLEN",
+    "kart": "4",
+    "best": 85.224,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "ALVARO BALERIOLA GOMEZ DE PABLOS",
+    "kart": "34",
+    "best": 85.262,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "MARTIN SANSIERRA SANCHEZ-GOMEZ",
+    "kart": "9",
+    "best": 85.293,
+    "laps": 7
+   },
+   {
+    "pos": 27,
+    "name": "CARLOS RUIZ COTILLA",
+    "kart": "29",
+    "best": 85.355,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "LUIS RIEDL",
+    "kart": "18",
+    "best": 85.389,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "HENRIK BACH HANSEN",
+    "kart": "36",
+    "best": 85.491,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "MICHAEL HAVE",
+    "kart": "22",
+    "best": 85.496,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "ALEX MARQUEZ",
+    "kart": "38",
+    "best": 85.545,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "JOSE IGNACIO RAMOS AZNAR",
+    "kart": "32",
+    "best": 85.59100000000001,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "CARLOS SALVAT",
+    "kart": "19",
+    "best": 85.594,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "UROS VESELINOVIC",
+    "kart": "5",
+    "best": 85.882,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "ASH CHIVERS",
+    "kart": "25",
+    "best": 85.884,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "ERIK REDONDO RODRÍGUEZ",
+    "kart": "15",
+    "best": 86.11,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "ALVARO SEGURA TOLEDO",
+    "kart": "13",
+    "best": 86.27799999999999,
+    "laps": 4
+   },
+   {
+    "pos": 38,
+    "name": "ERIK FERNÁNDEZ ALONSO",
+    "kart": "23",
+    "best": 86.459,
+    "laps": 6
+   },
+   {
+    "pos": 39,
+    "name": "IKER GALLEGO MOLERO",
+    "kart": "14",
+    "best": 86.52,
+    "laps": 6
+   },
+   {
+    "pos": 40,
+    "name": "AITOR GALÁN MARTÍN",
+    "kart": "11",
+    "best": 86.56700000000001,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP34",
+  "t0": 1794587567300,
+  "n": 40,
+  "files": [
+   "campillos_FP34-FP34_2026-11-13T16-32-47.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "BORIS MARTÍN GÓMEZ",
+    "kart": "12",
+    "best": 84.11,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "MANUEL RODRIGO VARGAS",
+    "kart": "9",
+    "best": 84.14099999999999,
+    "laps": 8
+   },
+   {
+    "pos": 3,
+    "name": "ALEJANDRO FLORIDO JIMENEZ",
+    "kart": "3",
+    "best": 84.15899999999999,
+    "laps": 7
+   },
+   {
+    "pos": 4,
+    "name": "FRANCISCO RAMÍREZ MUÑOZ",
+    "kart": "18",
+    "best": 84.16499999999999,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "RICARDO LÓPEZ",
+    "kart": "23",
+    "best": 84.445,
+    "laps": 6
+   },
+   {
+    "pos": 6,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "20",
+    "best": 84.504,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "HUGO GARCÍA",
+    "kart": "26",
+    "best": 84.519,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "RUBEN CASADO",
+    "kart": "31",
+    "best": 84.537,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "ANTONIO HERNÁNDEZ PALAU",
+    "kart": "22",
+    "best": 84.538,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "KIKE CAÑAS",
+    "kart": "8",
+    "best": 84.553,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "ALEJANDRO RUIZ-CABELLO PÉREZ",
+    "kart": "6",
+    "best": 84.59100000000001,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "ANTON SAMOKHIN",
+    "kart": "5",
+    "best": 84.635,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "RUBEN ORTEGA",
+    "kart": "33",
+    "best": 84.636,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "JULIEN PEREIRA",
+    "kart": "2",
+    "best": 84.637,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "ALEX MARQUEZ",
+    "kart": "37",
+    "best": 84.751,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "MILAN WENINGER",
+    "kart": "7",
+    "best": 84.799,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "DÍDAC LÓPEZ",
+    "kart": "25",
+    "best": 84.809,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "OMAR PINTO",
+    "kart": "24",
+    "best": 84.828,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "MARKO SÁNCHEZ DEL VALLE",
+    "kart": "32",
+    "best": 84.872,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "ILAN STEFAN SZEKELY",
+    "kart": "19",
+    "best": 84.931,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "DANI JURADO CAÑERO",
+    "kart": "14",
+    "best": 84.989,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "LÁZARO VALERA GARCÍA",
+    "kart": "35",
+    "best": 84.997,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "CARLOS SALVAT",
+    "kart": "38",
+    "best": 84.999,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "KEVIN GONZÁLEZ",
+    "kart": "34",
+    "best": 85,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "MIGUEL GORJÓN PEDROLA",
+    "kart": "10",
+    "best": 85.013,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "ERIK FERNÁNDEZ ALONSO",
+    "kart": "16",
+    "best": 85.071,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "MARIO BELLIDO",
+    "kart": "27",
+    "best": 85.094,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "FERNANDO DORADO RUEDA",
+    "kart": "41",
+    "best": 85.193,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "MARIO LUCAS",
+    "kart": "4",
+    "best": 85.237,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "KRISTÓF KÓKAI",
+    "kart": "11",
+    "best": 85.318,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "GRUNFELD ADAM",
+    "kart": "39",
+    "best": 85.498,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "IVAN SZANA",
+    "kart": "36",
+    "best": 85.554,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "JOSE IGNACIO RAMOS AZNAR",
+    "kart": "29",
+    "best": 85.736,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "ALVARO BALERIOLA GOMEZ DE PABLOS",
+    "kart": "1",
+    "best": 85.98400000000001,
+    "laps": 5
+   },
+   {
+    "pos": 35,
+    "name": "IU GIMBERT COLLADO",
+    "kart": "21",
+    "best": 86.389,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "JOSE ANTONIO PAÍNO GARCÍA",
+    "kart": "30",
+    "best": 86.525,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "RODRIGO MARTÍNEZ ESPINOSA",
+    "kart": "28",
+    "best": 86.594,
+    "laps": 6
+   },
+   {
+    "pos": 38,
+    "name": "CARLOS RUIZ COTILLA",
+    "kart": "13",
+    "best": 86.958,
+    "laps": 6
+   },
+   {
+    "pos": 39,
+    "name": "JOSÉ LUIS VERA JIMÉNEZ",
+    "kart": "17",
+    "best": 87.081,
+    "laps": 6
+   },
+   {
+    "pos": 40,
+    "name": "ADRIÁN ARIAS PEREZ",
+    "kart": "15",
+    "best": 87.94,
+    "laps": 5
+   }
+  ]
+ },
+ {
+  "fp": "FP35",
+  "t0": 1794588632176,
+  "n": 39,
+  "files": [
+   "campillos_FP35-FP35_2026-11-13T16-50-32.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "ALEJANDRO FLORIDO JIMENEZ",
+    "kart": "3",
+    "best": 83.596,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "MANUEL RODRIGO VARGAS",
+    "kart": "26",
+    "best": 83.596,
+    "laps": 6
+   },
+   {
+    "pos": 3,
+    "name": "IWO GURDAK",
+    "kart": "22",
+    "best": 84.029,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "1",
+    "best": 84.033,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "MARIO LUCAS",
+    "kart": "31",
+    "best": 84.189,
+    "laps": 7
+   },
+   {
+    "pos": 6,
+    "name": "JAVIER VELASCO",
+    "kart": "17",
+    "best": 84.193,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "RUBEN CASADO",
+    "kart": "20",
+    "best": 84.211,
+    "laps": 7
+   },
+   {
+    "pos": 8,
+    "name": "ALEJANDRO RUIZ-CABELLO PÉREZ",
+    "kart": "28",
+    "best": 84.346,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "ILAN STEFAN SZEKELY",
+    "kart": "16",
+    "best": 84.368,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "MICHAEL HAVE",
+    "kart": "8",
+    "best": 84.429,
+    "laps": 7
+   },
+   {
+    "pos": 11,
+    "name": "ALEJANDRO MARCHENA BOLORINO",
+    "kart": "39",
+    "best": 84.471,
+    "laps": 6
+   },
+   {
+    "pos": 12,
+    "name": "ANWAR BEROUAL-SMITH",
+    "kart": "35",
+    "best": 84.47200000000001,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "JULIEN PEREIRA",
+    "kart": "19",
+    "best": 84.521,
+    "laps": 7
+   },
+   {
+    "pos": 14,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "25",
+    "best": 84.54599999999999,
+    "laps": 7
+   },
+   {
+    "pos": 15,
+    "name": "JAIME GÓMEZ GÓMEZ",
+    "kart": "34",
+    "best": 84.557,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "KIKE CAÑAS",
+    "kart": "12",
+    "best": 84.557,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "JUAN SANCHEZ FLOR",
+    "kart": "7",
+    "best": 84.577,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "HENRIK BACH HANSEN",
+    "kart": "2",
+    "best": 84.58,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "DANI JURADO CAÑERO",
+    "kart": "37",
+    "best": 84.606,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "CARLOS RUIZ COTILLA",
+    "kart": "24",
+    "best": 84.612,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "KEVIN GONZÁLEZ",
+    "kart": "5",
+    "best": 84.789,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "NICO SCHWEINZER",
+    "kart": "29",
+    "best": 84.892,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "4",
+    "best": 84.902,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "DÍDAC LÓPEZ",
+    "kart": "14",
+    "best": 84.935,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "ALVARO BALERIOLA GOMEZ DE PABLOS",
+    "kart": "32",
+    "best": 84.96000000000001,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "MARTIN SANSIERRA SANCHEZ-GOMEZ",
+    "kart": "11",
+    "best": 85.092,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "MIGUEL GORJÓN PEDROLA",
+    "kart": "23",
+    "best": 85.226,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "ENRIQUE SALAS NAVARRO",
+    "kart": "9",
+    "best": 85.291,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "FERNANDO DORADO RUEDA",
+    "kart": "15",
+    "best": 85.345,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "JAVIER SANCHEZ FLOR",
+    "kart": "21",
+    "best": 85.364,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "JONI BILLEN",
+    "kart": "30",
+    "best": 85.48,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "IKER GALLEGO MOLERO",
+    "kart": "6",
+    "best": 85.508,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "MIGUEL CUENCA",
+    "kart": "13",
+    "best": 85.557,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "ASH CHIVERS",
+    "kart": "27",
+    "best": 85.559,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "LUIS RIEDL",
+    "kart": "33",
+    "best": 85.771,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "PABLO HERNANDEZ",
+    "kart": "36",
+    "best": 86.127,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "ERIK FERNÁNDEZ ALONSO",
+    "kart": "38",
+    "best": 86.14099999999999,
+    "laps": 6
+   },
+   {
+    "pos": 38,
+    "name": "MARTIN MARTIN",
+    "kart": "18",
+    "best": 86.281,
+    "laps": 6
+   },
+   {
+    "pos": 39,
+    "name": "IU GIMBERT COLLADO",
+    "kart": "41",
+    "best": 86.6,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP36",
+  "t0": 1794589732434,
+  "n": 40,
+  "files": [
+   "campillos_FP36-FP36_2026-11-13T17-08-52.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "JULIEN PEREIRA",
+    "kart": "35",
+    "best": 84.038,
+    "laps": 8
+   },
+   {
+    "pos": 2,
+    "name": "MANUEL RODRIGO VARGAS",
+    "kart": "29",
+    "best": 84.069,
+    "laps": 6
+   },
+   {
+    "pos": 3,
+    "name": "ALEJANDRO FLORIDO JIMENEZ",
+    "kart": "15",
+    "best": 84.072,
+    "laps": 6
+   },
+   {
+    "pos": 4,
+    "name": "IWO GURDAK",
+    "kart": "22",
+    "best": 84.082,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "RICARDO LÓPEZ",
+    "kart": "23",
+    "best": 84.115,
+    "laps": 7
+   },
+   {
+    "pos": 6,
+    "name": "JOSE ANTONIO PAÍNO GARCÍA",
+    "kart": "7",
+    "best": 84.12,
+    "laps": 7
+   },
+   {
+    "pos": 7,
+    "name": "GABRIEL SANTANA MENDEZ",
+    "kart": "9",
+    "best": 84.128,
+    "laps": 6
+   },
+   {
+    "pos": 8,
+    "name": "HUGO GARCÍA",
+    "kart": "16",
+    "best": 84.156,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "DANI JURADO CAÑERO",
+    "kart": "18",
+    "best": 84.22200000000001,
+    "laps": 6
+   },
+   {
+    "pos": 10,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "36",
+    "best": 84.24,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "JUAN ESTEBAN BERMUDEZ",
+    "kart": "2",
+    "best": 84.243,
+    "laps": 8
+   },
+   {
+    "pos": 12,
+    "name": "JAIME GÓMEZ GÓMEZ",
+    "kart": "21",
+    "best": 84.247,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "NICO SCHWEINZER",
+    "kart": "32",
+    "best": 84.314,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "BORJA MARTINEZ CORBELLAS",
+    "kart": "8",
+    "best": 84.325,
+    "laps": 7
+   },
+   {
+    "pos": 15,
+    "name": "ALVARO SEGURA TOLEDO",
+    "kart": "34",
+    "best": 84.34100000000001,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "MARTIN SANSIERRA SANCHEZ-GOMEZ",
+    "kart": "26",
+    "best": 84.35900000000001,
+    "laps": 7
+   },
+   {
+    "pos": 17,
+    "name": "KIKE CAÑAS",
+    "kart": "25",
+    "best": 84.366,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "ALEJANDRO MARCHENA BOLORINO",
+    "kart": "33",
+    "best": 84.371,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "KEVIN GONZÁLEZ",
+    "kart": "12",
+    "best": 84.38,
+    "laps": 6
+   },
+   {
+    "pos": 20,
+    "name": "RUBEN ORTEGA",
+    "kart": "5",
+    "best": 84.508,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "MARTÍN PRADO",
+    "kart": "30",
+    "best": 84.525,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "MARKO SÁNCHEZ DEL VALLE",
+    "kart": "41",
+    "best": 84.531,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "JOSE IGNACIO RAMOS AZNAR",
+    "kart": "10",
+    "best": 84.646,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "RUBEN CASADO",
+    "kart": "3",
+    "best": 84.672,
+    "laps": 7
+   },
+   {
+    "pos": 25,
+    "name": "ERIK FERNÁNDEZ ALONSO",
+    "kart": "28",
+    "best": 84.672,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "CARLOS RUIZ COTILLA",
+    "kart": "39",
+    "best": 84.674,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "13",
+    "best": 84.678,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "19",
+    "best": 84.715,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "MIGUEL MONTES",
+    "kart": "24",
+    "best": 84.78399999999999,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "DÍDAC LÓPEZ",
+    "kart": "27",
+    "best": 84.815,
+    "laps": 7
+   },
+   {
+    "pos": 31,
+    "name": "JAKUB NOWICKI",
+    "kart": "1",
+    "best": 85.087,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "ERIK REDONDO RODRÍGUEZ",
+    "kart": "31",
+    "best": 85.133,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "MARIO BELLIDO",
+    "kart": "20",
+    "best": 85.22,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "ALICIA BERROCAL DIAZ",
+    "kart": "6",
+    "best": 85.22200000000001,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "ALINA LOIBNEGGER",
+    "kart": "37",
+    "best": 85.35300000000001,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "MARCO ORAZE",
+    "kart": "11",
+    "best": 85.456,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "RODRIGO MARTÍNEZ ESPINOSA",
+    "kart": "17",
+    "best": 85.461,
+    "laps": 6
+   },
+   {
+    "pos": 38,
+    "name": "RENÉ SPANNRING",
+    "kart": "14",
+    "best": 85.52799999999999,
+    "laps": 6
+   },
+   {
+    "pos": 39,
+    "name": "ALVARO BALERIOLA GOMEZ DE PABLOS",
+    "kart": "38",
+    "best": 85.648,
+    "laps": 6
+   },
+   {
+    "pos": 40,
+    "name": "AITOR GALÁN MARTÍN",
+    "kart": "4",
+    "best": 86.476,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP37",
+  "t0": 1794590665507,
+  "n": 40,
+  "files": [
+   "campillos_FP37-FP37_2026-11-13T17-24-25.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "NICO SCHWEINZER",
+    "kart": "18",
+    "best": 84.3,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "GRUNFELD ADAM",
+    "kart": "32",
+    "best": 84.31,
+    "laps": 6
+   },
+   {
+    "pos": 3,
+    "name": "ALEJANDRO FLORIDO JIMENEZ",
+    "kart": "27",
+    "best": 84.338,
+    "laps": 7
+   },
+   {
+    "pos": 4,
+    "name": "DÍDAC LÓPEZ",
+    "kart": "9",
+    "best": 84.368,
+    "laps": 6
+   },
+   {
+    "pos": 5,
+    "name": "MANUEL RODRIGO VARGAS",
+    "kart": "33",
+    "best": 84.382,
+    "laps": 6
+   },
+   {
+    "pos": 6,
+    "name": "ALEJANDRO RUIZ-CABELLO PÉREZ",
+    "kart": "39",
+    "best": 84.462,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "MARKO SÁNCHEZ DEL VALLE",
+    "kart": "10",
+    "best": 84.513,
+    "laps": 7
+   },
+   {
+    "pos": 8,
+    "name": "FERNANDO DORADO RUEDA",
+    "kart": "7",
+    "best": 84.517,
+    "laps": 6
+   },
+   {
+    "pos": 9,
+    "name": "JULIEN PEREIRA",
+    "kart": "3",
+    "best": 84.606,
+    "laps": 7
+   },
+   {
+    "pos": 10,
+    "name": "ALVARO BALERIOLA GOMEZ DE PABLOS",
+    "kart": "20",
+    "best": 84.661,
+    "laps": 7
+   },
+   {
+    "pos": 11,
+    "name": "MIGUEL CUENCA",
+    "kart": "35",
+    "best": 84.714,
+    "laps": 7
+   },
+   {
+    "pos": 12,
+    "name": "LÁZARO VALERA GARCÍA",
+    "kart": "1",
+    "best": 84.757,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "KIKE CAÑAS",
+    "kart": "6",
+    "best": 84.789,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "ILAN STEFAN SZEKELY",
+    "kart": "23",
+    "best": 84.793,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "BORIS MARTÍN GÓMEZ",
+    "kart": "14",
+    "best": 84.79599999999999,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "DANI JURADO CAÑERO",
+    "kart": "17",
+    "best": 84.83,
+    "laps": 6
+   },
+   {
+    "pos": 17,
+    "name": "CARLOS SALVAT",
+    "kart": "13",
+    "best": 84.844,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "RICARDO LÓPEZ",
+    "kart": "38",
+    "best": 84.84700000000001,
+    "laps": 7
+   },
+   {
+    "pos": 19,
+    "name": "IVAN SZANA",
+    "kart": "21",
+    "best": 84.848,
+    "laps": 5
+   },
+   {
+    "pos": 20,
+    "name": "ANWAR BEROUAL-SMITH",
+    "kart": "16",
+    "best": 84.939,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "NICOLAS FERRER",
+    "kart": "25",
+    "best": 84.941,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "MIGUEL GORJÓN PEDROLA",
+    "kart": "34",
+    "best": 84.985,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "KEVIN GONZÁLEZ",
+    "kart": "37",
+    "best": 85.072,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "ALEX MARQUEZ",
+    "kart": "12",
+    "best": 85.104,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "RUBEN ORTEGA",
+    "kart": "29",
+    "best": 85.138,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "ANTONIO HERNÁNDEZ PALAU",
+    "kart": "28",
+    "best": 85.182,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "ENRIQUE SALAS NAVARRO",
+    "kart": "5",
+    "best": 85.281,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "LUIS RIEDL",
+    "kart": "24",
+    "best": 85.293,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "JOSE IGNACIO RAMOS AZNAR",
+    "kart": "30",
+    "best": 85.321,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "MARTIN SANSIERRA SANCHEZ-GOMEZ",
+    "kart": "11",
+    "best": 85.339,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "ERIK FERNÁNDEZ ALONSO",
+    "kart": "2",
+    "best": 85.492,
+    "laps": 6
+   },
+   {
+    "pos": 32,
+    "name": "ASH CHIVERS",
+    "kart": "22",
+    "best": 85.537,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "HENRIK BACH HANSEN",
+    "kart": "26",
+    "best": 85.673,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "MICHAEL HAVE",
+    "kart": "15",
+    "best": 85.774,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "PABLO HERNANDEZ",
+    "kart": "19",
+    "best": 85.935,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "KRISTÓF KÓKAI",
+    "kart": "36",
+    "best": 85.945,
+    "laps": 5
+   },
+   {
+    "pos": 37,
+    "name": "CARLOS RUIZ COTILLA",
+    "kart": "41",
+    "best": 86.026,
+    "laps": 6
+   },
+   {
+    "pos": 38,
+    "name": "MILAN WENINGER",
+    "kart": "4",
+    "best": 86.142,
+    "laps": 5
+   },
+   {
+    "pos": 39,
+    "name": "IKER GALLEGO MOLERO",
+    "kart": "8",
+    "best": 86.146,
+    "laps": 6
+   },
+   {
+    "pos": 40,
+    "name": "IU GIMBERT COLLADO",
+    "kart": "31",
+    "best": 86.251,
+    "laps": 6
+   }
+  ]
+ },
+ {
+  "fp": "FP38",
+  "t0": 1794591581967,
+  "n": 40,
+  "files": [
+   "campillos_FP38-FP38_2026-11-13T17-39-41.ndjson"
+  ],
+  "res": [
+   {
+    "pos": 1,
+    "name": "IWO GURDAK",
+    "kart": "28",
+    "best": 83.95400000000001,
+    "laps": 6
+   },
+   {
+    "pos": 2,
+    "name": "TOMEK BERNADOWSKI",
+    "kart": "5",
+    "best": 84.114,
+    "laps": 7
+   },
+   {
+    "pos": 3,
+    "name": "JUAN SANCHEZ FLOR",
+    "kart": "37",
+    "best": 84.126,
+    "laps": 7
+   },
+   {
+    "pos": 4,
+    "name": "CARLOS SALVAT",
+    "kart": "10",
+    "best": 84.22800000000001,
+    "laps": 7
+   },
+   {
+    "pos": 5,
+    "name": "ALEJANDRO FLORIDO JIMENEZ",
+    "kart": "31",
+    "best": 84.261,
+    "laps": 9
+   },
+   {
+    "pos": 6,
+    "name": "ALEJANDRO RUIZ-CABELLO PÉREZ",
+    "kart": "18",
+    "best": 84.287,
+    "laps": 6
+   },
+   {
+    "pos": 7,
+    "name": "ILAN STEFAN SZEKELY",
+    "kart": "11",
+    "best": 84.287,
+    "laps": 7
+   },
+   {
+    "pos": 8,
+    "name": "FERNANDO DORADO RUEDA",
+    "kart": "32",
+    "best": 84.334,
+    "laps": 7
+   },
+   {
+    "pos": 9,
+    "name": "RUBEN CASADO",
+    "kart": "17",
+    "best": 84.33500000000001,
+    "laps": 7
+   },
+   {
+    "pos": 10,
+    "name": "DÍDAC LÓPEZ",
+    "kart": "26",
+    "best": 84.351,
+    "laps": 6
+   },
+   {
+    "pos": 11,
+    "name": "ALVARO BALERIOLA GOMEZ DE PABLOS",
+    "kart": "23",
+    "best": 84.39099999999999,
+    "laps": 7
+   },
+   {
+    "pos": 12,
+    "name": "UROS VESELINOVIC",
+    "kart": "7",
+    "best": 84.441,
+    "laps": 6
+   },
+   {
+    "pos": 13,
+    "name": "NICOLAS FERRER",
+    "kart": "21",
+    "best": 84.463,
+    "laps": 6
+   },
+   {
+    "pos": 14,
+    "name": "EJSING LUND",
+    "kart": "27",
+    "best": 84.493,
+    "laps": 6
+   },
+   {
+    "pos": 15,
+    "name": "JAVIER MARTÍNEZ",
+    "kart": "9",
+    "best": 84.53,
+    "laps": 6
+   },
+   {
+    "pos": 16,
+    "name": "MIGUEL GORJÓN PEDROLA",
+    "kart": "12",
+    "best": 84.577,
+    "laps": 7
+   },
+   {
+    "pos": 17,
+    "name": "ERIK FERNÁNDEZ ALONSO",
+    "kart": "6",
+    "best": 84.60900000000001,
+    "laps": 6
+   },
+   {
+    "pos": 18,
+    "name": "DANI JURADO CAÑERO",
+    "kart": "3",
+    "best": 84.635,
+    "laps": 6
+   },
+   {
+    "pos": 19,
+    "name": "SCOTT PROFFITT",
+    "kart": "24",
+    "best": 84.637,
+    "laps": 7
+   },
+   {
+    "pos": 20,
+    "name": "KIKE CAÑAS",
+    "kart": "41",
+    "best": 84.905,
+    "laps": 6
+   },
+   {
+    "pos": 21,
+    "name": "MARCO CORONADO LUQUE",
+    "kart": "8",
+    "best": 84.93299999999999,
+    "laps": 6
+   },
+   {
+    "pos": 22,
+    "name": "JAVIER SANCHEZ FLOR",
+    "kart": "16",
+    "best": 84.934,
+    "laps": 6
+   },
+   {
+    "pos": 23,
+    "name": "JONI BILLEN",
+    "kart": "4",
+    "best": 84.939,
+    "laps": 6
+   },
+   {
+    "pos": 24,
+    "name": "JORGE IBARS",
+    "kart": "25",
+    "best": 85.009,
+    "laps": 6
+   },
+   {
+    "pos": 25,
+    "name": "ALICIA BERROCAL DIAZ",
+    "kart": "35",
+    "best": 85.098,
+    "laps": 6
+   },
+   {
+    "pos": 26,
+    "name": "KEVIN GONZÁLEZ",
+    "kart": "2",
+    "best": 85.151,
+    "laps": 6
+   },
+   {
+    "pos": 27,
+    "name": "CARLOS RUIZ COTILLA",
+    "kart": "30",
+    "best": 85.169,
+    "laps": 6
+   },
+   {
+    "pos": 28,
+    "name": "OLIVER DANKIEWITSCH",
+    "kart": "36",
+    "best": 85.169,
+    "laps": 6
+   },
+   {
+    "pos": 29,
+    "name": "SAMUEL BLANCO",
+    "kart": "14",
+    "best": 85.175,
+    "laps": 6
+   },
+   {
+    "pos": 30,
+    "name": "JASPER FITZGERALD-WOOLFE",
+    "kart": "33",
+    "best": 85.212,
+    "laps": 6
+   },
+   {
+    "pos": 31,
+    "name": "JACOB SKALLERGÅRD",
+    "kart": "39",
+    "best": 85.23400000000001,
+    "laps": 7
+   },
+   {
+    "pos": 32,
+    "name": "ALEX MARQUEZ",
+    "kart": "38",
+    "best": 85.27799999999999,
+    "laps": 6
+   },
+   {
+    "pos": 33,
+    "name": "JOSE ANTONIO PAÍNO GARCÍA",
+    "kart": "34",
+    "best": 85.326,
+    "laps": 6
+   },
+   {
+    "pos": 34,
+    "name": "IU GIMBERT COLLADO",
+    "kart": "20",
+    "best": 85.413,
+    "laps": 6
+   },
+   {
+    "pos": 35,
+    "name": "LUIS BOIX GIL",
+    "kart": "15",
+    "best": 85.42099999999999,
+    "laps": 6
+   },
+   {
+    "pos": 36,
+    "name": "RODRIGO MARTÍNEZ ESPINOSA",
+    "kart": "22",
+    "best": 85.727,
+    "laps": 6
+   },
+   {
+    "pos": 37,
+    "name": "ADRIÁN ARIAS PEREZ",
+    "kart": "1",
+    "best": 85.736,
+    "laps": 6
+   },
+   {
+    "pos": 38,
+    "name": "JAKUB NOWICKI",
+    "kart": "29",
+    "best": 86.432,
+    "laps": 6
+   },
+   {
+    "pos": 39,
+    "name": "MARTIN MARTIN",
+    "kart": "19",
+    "best": 87.199,
+    "laps": 6
+   },
+   {
+    "pos": 40,
+    "name": "IKER GALLEGO MOLERO",
+    "kart": "13",
+    "best": 87.30199999999999,
+    "laps": 6
+   }
+  ]
+ }
+]
