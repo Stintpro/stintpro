@@ -4,6 +4,26 @@
 const LOGGER_DOWN_NOTICE_MS = 10000;  // un reinicio del VPS tarda ~6 s: no avisa
 const LOGGER_DOWN_SWITCH_MS = 20000;
 
+// ── Logger vivo pero sin datos de Apex ──────────────────────────────────────
+// El VPS responde y aun así el panel se queda sin datos: el logger perdió su
+// conexión con Apex (lo dice con un mensaje `status`) o se le congeló sin
+// enterarse (silencio). Cambiar a Apex directo pierde el historial y no tiene
+// vuelta, así que solo se hace con una prueba: una sonda abre Apex directo y,
+// si allí hay karts pasando por meta mientras el logger calla, se cambia. Si
+// Apex también calla (tanda acabada sin bandera, pista parada) no se toca nada.
+const FEED_QUIET_NOTICE_MS = 30000;   // en carrera, silencio que ya se avisa
+const FEED_QUIET_PROBE_MS  = 120000;  // el logger se resincroniza solo a los ~100 s: se le deja
+const APEX_DOWN_NOTICE_MS  = 10000;   // el logger reintenta Apex cada 5 s
+const APEX_DOWN_PROBE_MS   = 30000;
+const PROBE_LISTEN_MS      = 30000;
+const PROBE_RETRY_MS       = 60000;
+const RACING_LAP_AGE_MS    = 180000;  // último pase más viejo que esto → nadie rueda
+const RACING_MIN_KARTS     = 4;
+// Prueba de karts rodando en el feed directo: un pase por meta (`r5|*|51234|`) o
+// una celda de tiempo recién marcada (`r5c4|ti|51.234`; hay circuitos sin `|*|`).
+const APEX_PASS_RE         = /(^|\n)r\d+(\|\*\|\d+|c\d+\|t[ibn]\|\d)/;
+const APEX_BURST_RE        = /(^|\n)(init|grid)\|/;   // ráfaga de apertura: estado, no actividad
+
 const Logger = {
   ws: null,
   slug: null,
@@ -18,6 +38,14 @@ const Logger = {
   _downNoticeTimer: null,
   _downSwitchTimer: null,
   _connectArgs: null,
+  _racing: false,     // ¿el último dato del logger traía karts rodando?
+  _apexDown: false,   // el logger ha dicho que perdió Apex
+  _quietNoticeTimer: null,
+  _quietProbeTimer: null,
+  _apexDownNoticeTimer: null,
+  _apexDownProbeTimer: null,
+  _probe: null,       // WebSocket de la sonda a Apex directo
+  _probeTimer: null,
 
   connect(slug, onData, onStatus, onComment, port, onTitle, onMessage, onNewSession) {
     this.slug = slug;
@@ -30,6 +58,9 @@ const Logger = {
     this._raceStart = null;
     this._flag = null;
     this._raceStopped = false;
+    this._stopWatch();
+    this._racing = false;
+    this._apexDown = false;
     window.EnTraffic?.reset();
     if (this._reconnectTimer) { clearTimeout(this._reconnectTimer); this._reconnectTimer = null; }
     // Desarmar el socket anterior ANTES de cerrarlo: su onclose (async) vería
@@ -56,9 +87,13 @@ const Logger = {
       if (this.onStatus) this.onStatus('connecting', '● Conectando al logger...');
       this.ws = new WebSocket(wsUrl);
 
+      const ws = this.ws;
       this.ws.onopen = async () => {
         // Auth como primer mensaje: ID token de Firebase preferente; API key de reserva.
         const token = await this._getToken();
+        // Pedir el token cede el turno: si entretanto se desconectó o se cambió
+        // de fuente, este socket ya no es el vigente.
+        if (this.ws !== ws) return;
         if (token) {
           this.ws.send(JSON.stringify({ type: 'auth', token }));
         } else if (this._apiKey) {
@@ -72,9 +107,12 @@ const Logger = {
       };
 
       this.ws.onmessage = (evt) => {
-        this._clearDown();
         try {
           const msg = JSON.parse(evt.data);
+          // Solo un mensaje normal demuestra que el logger sirve. Un error no:
+          // con auth_timeout repetido el logger responde cada vez y, si eso
+          // cancelara la cuenta atrás, nunca se pasaría a Apex.
+          if (msg.type !== 'error') this._clearDown();
           window.Blackbox?.event('in', msg.type || 'msg', { bytes: evt.data.length, karts: msg?.data?.equipos?.length ?? msg?.snapshot?.equipos?.length });
 
           // Ancla de salida oficial (com|) reenviada por el logger. Se cachea y
@@ -105,6 +143,12 @@ const Logger = {
             this._raceStopped = !!msg.raceStopped;
             if (this.onData) this.onData({ _flagOnly: true, flag: this._flag, raceStopped: this._raceStopped });
           }
+
+          // El logger avisa de que perdió (o recuperó) su conexión con Apex.
+          if (msg.type === 'status') this._onApexStatus(msg.status);
+
+          if (msg.type === 'live' && msg.data) this._noteFeed(msg.data);
+          if (msg.type === 'history' && msg.snapshot) this._noteFeed(msg.snapshot);
 
           if (msg.type === 'live' && msg.data && this.onData) {
             if (this._raceStart && !msg.data.raceStart) msg.data.raceStart = this._raceStart;
@@ -142,7 +186,20 @@ const Logger = {
           if (msg.type === 'error') {
             const reason = msg.msg || msg.message || 'Error del servidor';
             if (this.onStatus) this.onStatus('error', `● Logger: ${reason}`);
-            if (msg.fatal) { this.slug = null; this.ws && this.ws.close(); }
+            if (msg.fatal) {
+              if (msg.msg === 'auth_timeout') {
+                // El token tardó más de 10 s en renovarse (mala cobertura): no es
+                // un rechazo. Se cierra y el reintento normal vuelve con token
+                // fresco; si se repite, la cuenta atrás de logger caído pasa a Apex.
+                this.ws && this.ws.close();
+              } else if (window.ApexConnector === this) {
+                // Rechazo de verdad: reintentar no lo arregla y Apex directo no
+                // pide credenciales. Mejor datos sin historial que un panel muerto.
+                this._failover('Logger rechazó la sesión · datos directos de Apex');
+              } else {
+                this.slug = null; this.ws && this.ws.close();
+              }
+            }
           }
         } catch(e) {
           window.Blackbox?.event('in', 'error', { fuente: 'logger', raw: String(evt.data).slice(0, 500) });
@@ -196,18 +253,114 @@ const Logger = {
 
   // Sin vuelta automática: un segundo cambio de fuente en carrera arriesga más
   // que seguir en Apex, y la radio tiene su propia conexión al VPS.
-  _failover() {
+  _failover(aviso) {
     if (window.ApexConnector !== this) return;
     const args = this._connectArgs;
     this.disconnect();
     window.ApexConnector = _origApex;
     _origApex.connect(...args);
-    window.ConnBadge?.set('logger-down-badge', 'Logger caído · datos directos de Apex', 44);
+    window.ConnBadge?.set('logger-down-badge', aviso || 'Logger caído · datos directos de Apex', 44);
+  },
+
+  // ── Vigilante: logger vivo pero sin datos de Apex (ver cabecera) ──────────
+
+  // Cada dato del logger: ¿hay karts rodando? Se mide con las horas del VPS
+  // (timestamp del estado y último pase), sin depender del reloj del navegador.
+  _noteFeed(data) {
+    const eq = Array.isArray(data.equipos) ? data.equipos : [];
+    // Con 1-3 karts dando vueltas hay huecos de medio minuto entre mensajes sin
+    // que falle nada: el vigilante solo se arma con pista de verdad.
+    let rodando = 0;
+    if (data.timestamp) for (const e of eq) if (e && e.lastLapAt && data.timestamp - e.lastLapAt < RACING_LAP_AGE_MS) rodando++;
+    const stopped = data.raceStopped !== undefined ? !!data.raceStopped : this._raceStopped;
+    this._racing = rodando >= RACING_MIN_KARTS && !data.sessionFinished && !stopped;
+    this._clearQuiet();
+    this._stopProbe();
+    if (!this._racing) return;
+    this._quietNoticeTimer = setTimeout(() => {
+      this._quietNoticeTimer = null;
+      window.ConnBadge?.set('logger-down-badge', 'Logger sin datos · esperando', 44);
+    }, FEED_QUIET_NOTICE_MS);
+    this._quietProbeTimer = setTimeout(() => {
+      this._quietProbeTimer = null;
+      this._startProbe();
+    }, FEED_QUIET_PROBE_MS);
+  },
+
+  _onApexStatus(status) {
+    if (status === 'disconnected') {
+      if (this._apexDown) return;
+      this._apexDown = true;
+      this._apexDownNoticeTimer = setTimeout(() => {
+        this._apexDownNoticeTimer = null;
+        window.ConnBadge?.set('logger-down-badge', 'Logger sin conexión con Apex · reintentando', 44);
+      }, APEX_DOWN_NOTICE_MS);
+      this._apexDownProbeTimer = setTimeout(() => {
+        this._apexDownProbeTimer = null;
+        if (this._racing) this._startProbe();
+      }, APEX_DOWN_PROBE_MS);
+    } else if (status === 'connected') {
+      this._apexDown = false;
+      this._clearApexDown();
+      this._stopProbe();
+    }
+  },
+
+  // Sonda: escucha Apex directo PROBE_LISTEN_MS. Un pase por meta o un tiempo
+  // recién marcado prueba que Apex tiene carrera y el logger no la está dando
+  // → cambio. La ráfaga de apertura (init/grid) no prueba nada. Sin pases, se repite cada PROBE_RETRY_MS
+  // mientras el logger siga callado (cualquier dato suyo la cancela).
+  _startProbe() {
+    if (this._probe || this._probeTimer || !this.slug || window.ApexConnector !== this) return;
+    const slug = this.slug;
+    const port = (this._connectArgs && this._connectArgs[4]) || 7913;
+    let ws;
+    try { ws = new WebSocket(`wss://live-data.apex-timing.com:${port}/`); } catch(e) { ws = null; }
+    if (ws) {
+      this._probe = ws;
+      ws.onopen = () => { try { ws.send(slug); } catch(e) {} };
+      ws.onmessage = (e) => {
+        const raw = String(e.data);
+        if (this._probe !== ws || APEX_BURST_RE.test(raw) || !APEX_PASS_RE.test(raw)) return;
+        window.Blackbox?.event('in', 'status', { conn: 'sonda-apex-con-pases' });
+        this._failover('Logger sin datos · datos directos de Apex');
+      };
+      ws.onerror = ws.onclose = () => {};
+    }
+    this._probeTimer = setTimeout(() => {
+      this._disarm(this._probe); this._probe = null;
+      this._probeTimer = setTimeout(() => {
+        this._probeTimer = null;
+        if (this._racing) this._startProbe();
+      }, PROBE_RETRY_MS);
+    }, PROBE_LISTEN_MS);
+  },
+
+  _stopProbe() {
+    if (this._probeTimer) { clearTimeout(this._probeTimer); this._probeTimer = null; }
+    this._disarm(this._probe); this._probe = null;
+  },
+
+  _clearQuiet() {
+    if (this._quietNoticeTimer) { clearTimeout(this._quietNoticeTimer); this._quietNoticeTimer = null; }
+    if (this._quietProbeTimer)  { clearTimeout(this._quietProbeTimer);  this._quietProbeTimer = null; }
+  },
+
+  _clearApexDown() {
+    if (this._apexDownNoticeTimer) { clearTimeout(this._apexDownNoticeTimer); this._apexDownNoticeTimer = null; }
+    if (this._apexDownProbeTimer)  { clearTimeout(this._apexDownProbeTimer);  this._apexDownProbeTimer = null; }
+  },
+
+  _stopWatch() {
+    this._clearQuiet();
+    this._clearApexDown();
+    this._stopProbe();
   },
 
   disconnect() {
     this.slug = null;
     this._clearDown();
+    this._stopWatch();
     if (this._reconnectTimer) { clearTimeout(this._reconnectTimer); this._reconnectTimer = null; }
     this._disarm(this.ws); this.ws = null;
     this.connected = false;
