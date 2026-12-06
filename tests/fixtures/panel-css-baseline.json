@@ -233,6 +233,10 @@
       "body": "position:absolute;top:-3px;right:-3px;font-size:8.5px;line-height:1;"
     },
     {
+      "selector": ".en-kart-q-lean",
+      "body": "width:8px;height:8px;border-radius:2px;background:#86efac;box-shadow:0 0 0 1px #14532d;"
+    },
+    {
       "selector": ".en-info-btn",
       "body": "flex-shrink:0;font-size:11px;font-weight:700;color:#F5A623;background:#1a1500;border:1px solid #3a2800;border-radius:50%;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:1;font-style:normal;"
     },

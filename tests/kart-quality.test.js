@@ -9,7 +9,7 @@ const { _enCleanLaps, _enFmt } = require('../src/analysis');
 global._enCleanLaps = _enCleanLaps;
 global._enFmt       = _enFmt;
 
-const { _enAutoKartQuality, _enEffectiveQuality, _enQualityTooltip, EnSession, EnUi, _enPilotRatings, _enCanonName, _enRatingsMap, _enRatingOf } = require('../src/en-state');
+const { _enAutoKartQuality, _enEffectiveQuality, _enQualityTooltip, _enQualityLean, EnSession, EnUi, _enPilotRatings, _enCanonName, _enRatingsMap, _enRatingOf } = require('../src/en-state');
 
 let passed = 0, failed = 0;
 function test(name, fn) {
@@ -656,6 +656,54 @@ group('Norma por piloto (el mismo piloto en sus stints anteriores)', () => {
 });
 
 // ── Resumen ───────────────────────────────────────────────────────────────────
+
+group('Probable bueno (verde claro, solo visual)', () => {
+  // Norma del equipo +0,6 s sobre la pista (2 stints); el stint actual a +0,45 → 0,15 s mejor
+  function setup(dorsal, delta) {
+    reset();
+    const k = { dorsal, name: 'X', pitState: null, lapHistory: [] };
+    runStint(k, stintLaps(12, 65, 0.6), 65);
+    runStint(k, stintLaps(12, 65, 0.6), 65);
+    for (const v of stintLaps(6, 65, delta)) { k.lapHistory = [...k.lapHistory, v]; k.pitState = null; _enAutoKartQuality(k, 65); }
+    return k;
+  }
+  test('0,15 s mejor que su norma → sigue NORMAL para la lógica pero «probable bueno»', () => {
+    const k = setup('60', 0.45);
+    assert.equal(_enEffectiveQuality('60', k, 65), 'neutral');
+    assert.equal(_enQualityLean('60', k), true);
+    const tip = _enQualityTooltip('60', k, 65);
+    assert.ok(/^PROBABLE BUENO\nEl equipo va 0,15 s más rápido de lo que suele ir: puede ser buen kart/.test(tip), tip);
+    assert.ok(/Para el box sigue contando como normal/.test(tip), tip);
+  });
+  test('0,05 s mejor → NORMAL sin verde claro', () => {
+    const k = setup('61', 0.55);
+    assert.equal(_enQualityLean('61', k), false);
+    assert.ok(/^NORMAL\n/.test(_enQualityTooltip('61', k, 65)));
+  });
+  test('0,30 s mejor → BUENO de verdad, no «probable»', () => {
+    const k = setup('62', 0.3);
+    assert.equal(_enEffectiveQuality('62', k, 65), 'good');
+    assert.equal(_enQualityLean('62', k), false);
+  });
+  test('sin norma (regla de pista) nunca es «probable bueno»', () => {
+    reset();
+    const k = kart('63', [63.5, 63.5, 63.5, 63.5, 63.5]);
+    _enAutoKartQuality(k, 65);
+    assert.equal(_enQualityLean('63', k), false);
+  });
+  test('override manual a neutro → sin verde claro', () => {
+    const k = setup('64', 0.45);
+    EnUi.kartQuality['64'] = 'neutral';
+    assert.equal(_enQualityLean('64', k), false);
+  });
+  test('al salir de boxes con kart nuevo se borra', () => {
+    const k = setup('65', 0.45);
+    k.pitState = 'in'; _enAutoKartQuality(k, 65);
+    assert.equal(_enQualityLean('65', k), false);
+    k.pitState = 'out'; _enAutoKartQuality(k, 65);
+    assert.equal(_enQualityLean('65', k), false);
+  });
+});
 
 console.log(`\n${passed + failed} tests — ${passed} passed, ${failed} failed\n`);
 if (failed > 0) process.exit(1);

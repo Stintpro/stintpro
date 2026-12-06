@@ -285,7 +285,7 @@ function _enRenderSkeleton(el, clk, isSimMode, leader, trackAvg, bestSess, inPit
     <div class="sp-fl"><div class="sp-fldot" style="background:#22c55e"></div>En pista</div>
     <div class="sp-fl"><div class="sp-fldot" style="background:#ef4444"></div>En boxes</div>
     <div class="sp-fl"><div class="sp-fldot" style="background:#f97316"></div>Saliendo pit</div>
-    <div class="sp-fl" style="margin-left:8px">Click kart = 🟢 → 🟡 → 🔴 → auto · Click fila = fijar</div>
+    <div class="sp-fl" style="margin-left:8px">Verde claro = probable bueno · Click kart = 🟢 → 🟡 → 🔴 → auto · Click fila = fijar</div>
   </div>`;
 
   // Cabecera y cuerpo scrollean juntos en horizontal
@@ -501,7 +501,7 @@ function _enDeriveRow(e, trackAvg, bestSess, leader, myDorsal){
   // Borde del dorsal según calidad
   let kartBorder=kc.border;
   if(quality==='good')kartBorder='#22c55e';
-  else if(quality==='neutral')kartBorder='#fbbf24';
+  else if(quality==='neutral')kartBorder=_enQualityLean(e.dorsal, e)?'#86efac':'#fbbf24'; // verde claro = probable bueno
   else if(quality==='bad')kartBorder='#ef4444';
 
   // Barra de progreso de vuelta

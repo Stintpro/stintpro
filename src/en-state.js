@@ -221,6 +221,7 @@ function _enInjectStyles(){
     }
     .en-kart{display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;border-radius:5px;font-size:13.5px;font-weight:700;margin:auto;cursor:pointer;position:relative;}
     .en-kart-q{position:absolute;top:-3px;right:-3px;font-size:8.5px;line-height:1;}
+    .en-kart-q-lean{width:8px;height:8px;border-radius:2px;background:#86efac;box-shadow:0 0 0 1px #14532d;}
     .en-info-btn{flex-shrink:0;font-size:11px;font-weight:700;color:#F5A623;background:#1a1500;border:1px solid #3a2800;border-radius:50%;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:1;font-style:normal;}
     .en-info-btn:hover{background:#1a2d4a;}
     .sp-vtas{font-size:13.5px;color:var(--text-2);text-align:right;font-family:monospace;}
@@ -485,6 +486,7 @@ function _enTrackKartStint(e){
       state.lastEvalKey=null;                  // fuerza reevaluar el kart nuevo (gate B1)
       state.curD=null; state.curN=0;           // Δ del stint nuevo, aún sin vueltas
       state.rejected=null;                     // la marca de rechazo era del kart viejo
+      state.lastCalc=null;                     // números del kart viejo
       state._stintRecorded=false;              // stintNorms se conserva: es del equipo
     }
     state._lastPitState='out';
@@ -676,11 +678,31 @@ function _enEffectiveQuality(dorsal, e, trackAvg){
   return 'neutral';
 }
 
+// «Probable bueno» (2026-12-06, a petición del usuario): kart NORMAL que va
+// entre 0,10 y 0,20 s más rápido de lo que suele ir su piloto (o equipo). Solo
+// es visual (verde claro + tooltip): la calidad sigue siendo 'neutral' para la
+// cola del box, la probabilidad de kart bueno y la estrategia. Medido en 3
+// carreras (Gran Canaria, 24H KIP, 7H Los Santos): bajar el «bueno» a −0,10
+// añadía karts que acertaban solo el 34-44 % (azar 33 %; el verde fuerte, 63-65 %).
+const _EN_LEAN_THR=0.1;
+function _enQualityLeanOf(c){
+  return !!c&&(c.mode==='driver'||c.mode==='norm')&&!c.degraded
+    &&c.own<-_EN_LEAN_THR&&c.own>=-c.threshold;
+}
+function _enQualityLean(dorsal, e){
+  const manual=EnUi.kartQuality[dorsal];
+  if(manual==='good'||manual==='neutral'||manual==='bad')return false;
+  const st=EnSession.kartAutoState?.[dorsal];
+  if(!st||st.quality!=='neutral'||e?.pitState==='in')return false;
+  return _enQualityLeanOf(st.lastCalc);
+}
+
 function _enQualityBadge(dorsal, e, trackAvg){
   const manual=EnUi.kartQuality[dorsal];
   const effective=_enEffectiveQuality(dorsal, e, trackAvg);
   const isManual=manual==='good'||manual==='neutral'||manual==='bad';
   if(effective==='good')return`<span class="en-kart-q">${isManual?'🟢':'🟩'}</span>`;
+  if(effective==='neutral'&&_enQualityLean(dorsal, e))return`<span class="en-kart-q en-kart-q-lean"></span>`;
   if(effective==='neutral')return`<span class="en-kart-q">${isManual?'🟡':'🟨'}</span>`;
   if(effective==='bad')return`<span class="en-kart-q">${isManual?'🔴':'🟥'}</span>`;
   return'';
@@ -746,6 +768,12 @@ function _enQualityTooltip(dorsal, e, trackAvg){
       txt=`${who} va ${_enQs(c.own)} s más ${fast?'rápido':'lento'} de lo que suele ir.`
         +(isDrv?`\nCon otros karts va ${_enQVsAvg(c.norm)}; con este, ${_enQVsAvg(cur)}.`
                :`\nEn sus stints anteriores iba ${_enQVsAvg(c.norm)}; con este kart, ${_enQVsAvg(cur)}.`);
+    } else if(effective==='neutral'&&_enQualityLean(dorsal, e)&&_enQualityLeanOf(c)){
+      return `PROBABLE BUENO\n${who} va ${_enQs(c.own)} s más rápido de lo que suele ir: puede ser buen kart, aún no es seguro.`
+        +(isDrv?`\nCon otros karts va ${_enQVsAvg(c.norm)}; con este, ${_enQVsAvg(cur)}.`
+               :`\nEn sus stints anteriores iba ${_enQVsAvg(c.norm)}; con este kart, ${_enQVsAvg(cur)}.`)
+        +`\nPasa a verde fuerte si llega a 0,2 s. Para el box sigue contando como normal.`
+        +`\n${isDrv?`Comparado con ${c.nNorm>1?`sus ${c.nNorm} stints anteriores`:'su stint anterior'}.`:`Comparado con ${c.nNorm} stints del equipo.`}${notes}`;
     } else {
       txt=`${who} va a su ritmo de siempre (${_enQs(c.own)} s más ${c.own<0?'rápido':'lento'}).`
         +`\nPara cambiar de color tiene que separarse más de ${_enQs(c.threshold,1)} s.`;
@@ -768,6 +796,6 @@ function _enQualityTooltip(dorsal, e, trackAvg){
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { _enTrafficFilter, _enTrafficMark, _enTrafficGiftLine, _enAutoKartQuality, _enEffectiveQuality, _enQualityTooltip, _enTrackAvgLive, _enKartColor, EnSession, EnUi, _enPilotRatings, _enCanonName, _enRatingsMap, _enRatingOf };
+  module.exports = { _enTrafficFilter, _enTrafficMark, _enTrafficGiftLine, _enAutoKartQuality, _enEffectiveQuality, _enQualityTooltip, _enQualityLean, _enTrackAvgLive, _enKartColor, EnSession, EnUi, _enPilotRatings, _enCanonName, _enRatingsMap, _enRatingOf };
 }
 
