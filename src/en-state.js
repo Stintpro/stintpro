@@ -583,7 +583,10 @@ function _enQualityCalc(e, state, clean, trackAvg){
   const norms=state?.stintNorms||[];
   if(norms.length>=_EN_NORM_MIN_STINTS){
     const norm=_enMedianOf(norms);
-    return {mode:'norm', own:own(norm), norm, nNorm:norms.length, threshold:_EN_NORM_THR, thrGood:_EN_GOOD_THR, degraded, dNorm, n:clean.length};
+    // newDrv: el dorsal cambia de piloto pero ESTE aún no tiene stints: solo hay
+    // norma del equipo. Ahí un «bueno» acierta como el azar (GC 44 %, Campillos
+    // 32 %, Los Santos 29 %; KIP 62 %) → se queda en verde claro (2026-12-06).
+    return {mode:'norm', own:own(norm), norm, nNorm:norms.length, threshold:_EN_NORM_THR, thrGood:_EN_GOOD_THR, newDrv:!!multiDrv, drv:state?.curDrv, degraded, dNorm, n:clean.length};
   }
 
   // Sin norma (inicio de carrera, conectar tarde): Δ frente a la pista con un
@@ -639,7 +642,7 @@ function _enAutoKartQuality(e, trackAvg){
 
   let instant=null;
   if(c.mode==='norm'||c.mode==='driver'){
-    if(c.own<-(c.thrGood??c.threshold))instant='good';
+    if(c.own<-(c.thrGood??c.threshold))instant=c.newDrv?'neutral':'good';
     else if(c.own>c.threshold)instant='bad';
   } else {
     // Sin norma solo se marca MALO. Prueba neutral 2026-11-22 (30H Campillos,
@@ -689,8 +692,8 @@ function _enEffectiveQuality(dorsal, e, trackAvg){
 // añadía karts que acertaban solo el 34-44 % (azar 33 %; el verde fuerte, 63-65 %).
 const _EN_LEAN_THR=0.1;
 function _enQualityLeanOf(c){
-  return !!c&&(c.mode==='driver'||c.mode==='norm')&&!c.degraded
-    &&c.own<-_EN_LEAN_THR&&c.own>=-(c.thrGood??c.threshold);
+  return !!c&&(c.mode==='driver'||c.mode==='norm')&&!c.degraded&&c.own<-_EN_LEAN_THR
+    &&(c.own>=-(c.thrGood??c.threshold)||(c.mode==='norm'&&!!c.newDrv));
 }
 function _enQualityLean(dorsal, e){
   const manual=EnUi.kartQuality[dorsal];
@@ -765,7 +768,10 @@ function _enQualityTooltip(dorsal, e, trackAvg){
     const isDrv=c.mode==='driver';
     const who=isDrv?_enQDriverShort(c.drv):'El equipo';
     const cur=c.norm+c.own;                 // ritmo de este stint frente a la pista
-    const fast=c.own<-(c.thrGood??c.threshold), slow=c.own>c.threshold;
+    const teamOnlyFast=!!c.newDrv&&c.own<-(c.thrGood??c.threshold);   // bueno sin datos del piloto → verde claro
+    const fast=c.own<-(c.thrGood??c.threshold)&&!teamOnlyFast, slow=c.own>c.threshold;
+    const newName=c.drv?_enQDriverShort(c.drv):'este piloto';
+    const whyNotGreen=`\nNo pasa a verde fuerte: es el primer stint de ${newName} y solo se puede comparar con el equipo, y así un «bueno» acierta poco. Para el box cuenta como normal.`;
     let txt;
     if(fast||slow){
       txt=`${who} va ${_enQs(c.own)} s más ${fast?'rápido':'lento'} de lo que suele ir.`
@@ -775,8 +781,11 @@ function _enQualityTooltip(dorsal, e, trackAvg){
       return `PROBABLE BUENO\n${who} va ${_enQs(c.own)} s más rápido de lo que suele ir: puede ser buen kart, aún no es seguro.`
         +(isDrv?`\nCon otros karts va ${_enQVsAvg(c.norm)}; con este, ${_enQVsAvg(cur)}.`
                :`\nEn sus stints anteriores iba ${_enQVsAvg(c.norm)}; con este kart, ${_enQVsAvg(cur)}.`)
-        +`\nPasa a verde fuerte si llega a ${_enQs(c.thrGood??c.threshold)} s. Para el box sigue contando como normal.`
+        +(teamOnlyFast?whyNotGreen:`\nPasa a verde fuerte si llega a ${_enQs(c.thrGood??c.threshold)} s. Para el box sigue contando como normal.`)
         +`\n${isDrv?`Comparado con ${c.nNorm>1?`sus ${c.nNorm} stints anteriores`:'su stint anterior'}.`:`Comparado con ${c.nNorm} stints del equipo.`}${notes}`;
+    } else if(teamOnlyFast){
+      txt=`${who} va ${_enQs(c.own)} s más rápido de lo que suele ir.`
+        +`\nEn sus stints anteriores iba ${_enQVsAvg(c.norm)}; con este kart, ${_enQVsAvg(cur)}.`+whyNotGreen;
     } else {
       txt=`${who} va a su ritmo de siempre (${_enQs(c.own)} s más ${c.own<0?'rápido':'lento'}).`
         +((c.thrGood??c.threshold)===c.threshold?`\nPara cambiar de color tiene que separarse más de ${_enQs(c.threshold,1)} s.`

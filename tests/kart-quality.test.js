@@ -622,9 +622,30 @@ group('Norma por piloto (el mismo piloto en sus stints anteriores)', () => {
     assert.equal(_enAutoKartQuality(k, 65), 'good');
   });
 
-  test('piloto nuevo sin stints propios → norma del equipo', () => {
+  test('piloto nuevo sin stints propios → norma del equipo; su «bueno» queda en verde claro', () => {
     reset();
-    const k = race('42', { name: 'C', delta: -0.3 });   // equipo en 0 → −0,3 → good
+    const k = race('42', { name: 'C', delta: -0.3 });   // equipo en 0 → −0,3: antes good
+    assert.equal(_enAutoKartQuality(k, 65), 'neutral', 'solo norma del equipo: un bueno acierta como el azar');
+    assert.equal(_enQualityLean('42', k), true);
+    const tip = _enQualityTooltip('42', k, 65);
+    assert.ok(/^PROBABLE BUENO\nEl equipo va 0,30 s más rápido de lo que suele ir/.test(tip), tip);
+    assert.ok(/No pasa a verde fuerte: es el primer stint de C y solo se puede comparar con el equipo/.test(tip), tip);
+    assert.ok(/Para el box cuenta como normal/.test(tip), tip);
+  });
+
+  test('piloto nuevo con kart malo → sigue saliendo MALO (los malos sí aciertan)', () => {
+    reset();
+    const k = race('45', { name: 'C', delta: 0.3 });
+    assert.equal(_enAutoKartQuality(k, 65), 'bad');
+  });
+
+  test('ese mismo piloto en su 2º stint ya tiene norma propia y puede ser BUENO', () => {
+    reset();
+    const k = { dorsal: '46', name: 'A', pitState: null, lapHistory: [] };
+    k.name = 'A'; runStint(k, stintLaps(12, 65, 0), 65);
+    k.name = 'B'; runStint(k, stintLaps(12, 65, 0), 65);
+    k.name = 'C'; runStint(k, stintLaps(12, 65, 0), 65);
+    for (const v of stintLaps(5, 65, -0.3)) { k.lapHistory = [...k.lapHistory, v]; k.pitState = null; _enAutoKartQuality(k, 65); }
     assert.equal(_enAutoKartQuality(k, 65), 'good');
   });
 
