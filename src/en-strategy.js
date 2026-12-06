@@ -794,6 +794,7 @@ function _enOnNewSession(){
   EnSession.rivalPitOut={}; EnSession.pitCounts={}; EnSession.pitCosts={};
   EnSession.linePasses={}; EnSession.pitOutPending={}; EnSession.pitInLastPass={};
   EnSession.kartAutoState={};
+  EnSession._liveSince=Date.now(); EnSession._qualityHistSid=null;
   EnSession.raceStart=null; EnSession.flag=null; EnSession.raceStopped=false; EnSession.raceEvents=[];
   EnSession._toursCompleto=false; EnSession._toursSuelo=undefined;
   EnSession._finished=false;
@@ -934,6 +935,9 @@ window.showEnduranceDashboard=function(cfg){
           return;
         }
         const now=Date.now();
+        // Desde cuándo esta página ve la sesión en directo: los pit ins de antes
+        // solo se conocen por el historial (_enLoadQualityHistory).
+        if(!EnSession._liveSince)EnSession._liveSince=now;
         // Dorsal saneado antes de que llegue a ningún render (ver _safeDorsal).
         (data.equipos||[]).forEach(e=>{if(e.dorsal!=null)e.dorsal=_safeDorsal(e.dorsal);});
         if(Array.isArray(data.pitEvents))data.pitEvents.forEach(ev=>{if(ev&&ev.dorsal!=null)ev.dorsal=_safeDorsal(ev.dorsal);});
@@ -1119,6 +1123,9 @@ window.showEnduranceDashboard=function(cfg){
             st.quality=null; st.badCount=0; st.lastEvalKey=null; st.prePitQuality=null;
           });
         }
+        // Normas de calidad de kart desde el historial grabado: conectando tarde
+        // (o tras recargar) no se habían visto pit ins en vivo y todo salía neutro.
+        if(data._isHistory)_enLoadQualityHistory(EnSession._liveSince||now);
 
         // Conectar tarde con paradas ya hechas (otro dispositivo, estado borrado):
         // mi stint arranca en mi último pit-out conocido, no en la salida de carrera.
@@ -1367,6 +1374,7 @@ window._enGoBack=function(){
   EnSession.currentPilot=0;
   EnSession.stintHistory=[];
   EnSession.kartAutoState={};
+  EnSession._liveSince=null; EnSession._qualityHistSid=null;
   EnUi.kartQuality={};
   EnUi.pinned=null;
   EnSession.posIn=null;
@@ -1452,4 +1460,41 @@ function _enPilotFromApex(onlyIfChanged){
   EnSession.currentPilot=idx;
   if(JSON.stringify(cfg.pilotos)!==before&&typeof _enSaveRaceState==='function'){try{_enSaveRaceState();}catch(e){}}
   return true;
+}
+
+// ── Normas de calidad desde el historial del logger ─────────────────────────
+// Una vez por sesión del logger: descarga sus vueltas (con piloto) y paradas y
+// reconstruye las normas de equipo/piloto de los stints cerrados ANTES de
+// conectar (los posteriores ya los apunta _enTrackKartStint en vivo). Sin logger
+// (directo a Apex, replay, simulación) no hace nada. Fallo de red: se reintenta
+// en el próximo snapshot histórico.
+async function _enLoadQualityHistory(connectedAt){
+  try{
+    const cfg=window.AppState?.config;
+    if(!cfg||cfg.simMode||cfg.slug==='replay'||!window.EnQualityHistory)return;
+    if(typeof Logger==='undefined'||!Logger._serverUrl||window.ApexConnector!==Logger)return;
+    if(EnSession._qualityHistBusy)return;
+    EnSession._qualityHistBusy=true;
+    const headers=await Logger._authHeaders();
+    const get=async p=>{const r=await fetch(Logger._serverUrl+p,{headers});if(!r.ok)throw new Error('HTTP '+r.status);return r.json();};
+    const status=await get('/api/status');
+    const sid=(status.circuits||[]).find(c=>c.slug===cfg.slug)?.sessionId;
+    if(!sid||EnSession._qualityHistSid===sid)return;
+    const [laps,pits]=await Promise.all([get('/api/laps/'+sid),get('/api/pits/'+sid)]);
+    const seed=EnQualityHistory.rebuild(laps,pits,{cleanLaps:_enCleanLaps,canon:_enCanonName,minLaps:_EN_NORM_MIN_LAPS,before:connectedAt});
+    let n=0;
+    for(const d in seed){
+      if(!seed[d].stintNorms.length)continue;
+      if(!EnSession.kartAutoState[d])EnSession.kartAutoState[d]={quality:null,badCount:0,stintStartIdx:0};
+      EnQualityHistory.mergeInto(EnSession.kartAutoState[d],seed[d]);
+      n+=seed[d].stints;
+    }
+    EnSession._qualityHistSid=sid;
+    console.log(`[StintPro] Calidad: ${n} stints del historial como norma (sesión ${sid})`);
+    if(typeof _enRender==='function')_enRender();
+  }catch(e){
+    console.error('[StintPro] Normas de calidad desde el historial:',e);
+  }finally{
+    EnSession._qualityHistBusy=false;
+  }
 }

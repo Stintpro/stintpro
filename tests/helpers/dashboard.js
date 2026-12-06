@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 
 const SRC = path.join(__dirname, '..', '..', 'src');
-const FILES = ['clock.js', 'circuits.js', 'en-traffic.js', 'analysis.js', 'helpers.js', 'en-state.js',
+const FILES = ['clock.js', 'circuits.js', 'en-traffic.js', 'analysis.js', 'helpers.js', 'en-state.js', 'en-quality-history.js',
   'en-stint-machine.js', 'en-box-model.js', 'en-pit-windows.js', 'en-persist.js', 'en-columns.js',
   'en-strategy.js', 'en-wave.js'];
 
