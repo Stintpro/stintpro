@@ -630,6 +630,7 @@ function _enAutoKartQuality(e, trackAvg){
   state.curDrv=drv;
   const c=_enQualityCalc(e, state, clean, trackAvg);
   state.curD=c.dNorm; state.curN=c.n;
+  state.lastCalc=c;   // el tooltip explica ESTOS números, los que decidieron el color
 
   let instant=null;
   if(c.mode==='norm'||c.mode==='driver'){
@@ -685,54 +686,85 @@ function _enQualityBadge(dorsal, e, trackAvg){
   return'';
 }
 
+// Textos llanos (2026-12-06, a petición del usuario): qué le pasa al kart en
+// palabras de muro, sin «Δ», «norma» ni «umbral». Los números son los mismos
+// que deciden el color (_enQualityCalc, B3).
+const _EN_Q_LABEL={good:'BUENO',neutral:'NORMAL',bad:'MALO'};
+function _enQs(v, dec=2){ return Math.abs(v).toFixed(dec).replace('.',','); }
+// «0,60 s más rápido que la media» / «igual que la media»
+function _enQVsAvg(v, dec=2){
+  if(Math.abs(v)<0.05)return 'igual que la media';
+  return `${_enQs(v,dec)} s más ${v<0?'rápido':'lento'} que la media`;
+}
+// Apellido legible del piloto: «GALINDO CARLOS» → «Galindo», «ZHDAN-PUSHKIN» → «Zhdan-Pushkin»
+function _enQDriverShort(n){
+  const w=String(n||'').trim().split(/\s+/)[0]||'';
+  return w?w.toLowerCase().replace(/(^|[-'])(\p{L})/gu,(m,p,l)=>p+l.toUpperCase()):'El piloto';
+}
+
 function _enQualityTooltip(dorsal, e, trackAvg){
   const manual=EnUi.kartQuality[dorsal];
-  if(manual==='good'||manual==='neutral'||manual==='bad'){
-    const labels={good:'BUENO',neutral:'NEUTRO',bad:'MALO'};
-    return `${labels[manual]} (manual)`;
-  }
+  if(manual==='good'||manual==='neutral'||manual==='bad')
+    return `${_EN_Q_LABEL[manual]}\nPuesto a mano. Pulsa el dorsal para cambiarlo.`;
 
   // Kart que acaba de soltar en boxes por rechazo (ver _enRejectionAtPitIn)
   const _rj=EnSession.kartAutoState?.[dorsal]?.rejected;
   if(_rj&&e.pitState==='in'){
-    return `MALO (rechazado)\nLo soltó a los ${_rj.stintMin.toFixed(1)} min con un stint disponible de ${_rj.availMin.toFixed(0)} min`
-      +`\nSin deuda de paradas que lo obligara: un stint así de corto deja un kart de media +0,4 s peor`;
+    return `MALO\nLo han devuelto: paró a los ${_rj.stintMin.toFixed(0)} min pudiendo aguantar ${_rj.availMin.toFixed(0)}.`
+      +`\nCuando un equipo suelta un kart tan pronto, suele ser 0,4 s peor.`;
   }
 
   // B3: usar EXACTAMENTE los mismos datos que la decisión (_enAutoKartQuality):
-  // solo vueltas del stint actual y el mismo criterio de fiabilidad. Antes el
-  // tooltip calculaba avg5 sobre el historial completo y fijaba isReliable=false
-  // sin score, mostrando un delta que no era el que produjo el color.
+  // solo vueltas del stint actual y el mismo criterio de fiabilidad.
   const state=EnSession.kartAutoState?.[dorsal];
   const stintStartIdx=state?.stintStartIdx||0;
   const stintLaps=_enTrafficFilter(e.dorsal, (e.lapHistory||[]).slice(stintStartIdx));
   const cleanStint=_enCleanLaps(stintLaps);
-  const fewDataNote=cleanStint.length<5?`\n⚠ Datos provisionales (${cleanStint.length}/5 vueltas del kart actual)`:'';
+  const n=cleanStint.length;
 
-  if(cleanStint.length<3||!trackAvg)
-    return `SIN DATOS\nVueltas del kart actual: ${cleanStint.length} (necesita 3)`;
+  if(n<3)return `SIN DATOS\nLleva ${n} vuelta${n===1?'':'s'} con este kart; necesita 3 para opinar.`;
+  if(!trackAvg)return 'SIN DATOS\nAún no hay media de pista con la que comparar.';
 
-  const c=_enQualityCalc(e, state, cleanStint, trackAvg);
   const effective=_enEffectiveQuality(dorsal, e, trackAvg);
-  const label={good:'BUENO',neutral:'NEUTRO',bad:'MALO'}[effective]||'SIN DATOS';
-  const sg=v=>`${v>=0?'+':'-'}${Math.abs(v).toFixed(2)}`;
-  const warmNote='\nVueltas corregidas por calentamiento tras la parada';
-  const degrNote=c.degraded?'\n⚠ Degradación: M5v >2 s sobre su mejor vuelta':'';
+  // Los números de la última evaluación (la que dio el color). Recalcular con la
+  // media de pista de ahora podía contradecir al color: «MALO» y «a su ritmo».
+  const len=(e.lapHistory||[]).length;
+  const evalKey=Math.min(stintStartIdx, len)+':'+len;
+  const c=(state?.lastCalc&&state.lastEvalKey===evalKey)?state.lastCalc:_enQualityCalc(e, state, cleanStint, trackAvg);
+  const label=_EN_Q_LABEL[effective]||'SIN DATOS';
+  const fewNote=n<5?`\nOjo: solo lleva ${n} vueltas con este kart, todavía puede cambiar.`:'';
+  const degrNote=c.degraded?'\nOjo: sus últimas vueltas van más de 2 s por encima de su mejor vuelta. Puede tener un problema.':'';
+  const notes=degrNote+fewNote;
 
   if(c.mode==='driver'||c.mode==='norm'){
-    const who=c.mode==='driver'?`la norma de ${c.drv}`:'la norma del equipo';
-    const src=c.mode==='driver'?`${c.nNorm} stint${c.nNorm>1?'s':''} suyo${c.nNorm>1?'s':''} anterior${c.nNorm>1?'es':''}`:`${c.nNorm} stints anteriores del equipo`;
-    return `${label} (auto)\nΔ frente a ${who}: ${sg(c.own)}s · umbral ±${c.threshold}s`
-      +`\nNorma: ${sg(c.norm)}s sobre la pista (${src})`
-      +`\nMedia pista: ${_enFmt(trackAvg)}${warmNote}${degrNote}${fewDataNote}`;
+    const isDrv=c.mode==='driver';
+    const who=isDrv?_enQDriverShort(c.drv):'El equipo';
+    const cur=c.norm+c.own;                 // ritmo de este stint frente a la pista
+    const fast=c.own<-c.threshold, slow=c.own>c.threshold;
+    let txt;
+    if(fast||slow){
+      txt=`${who} va ${_enQs(c.own)} s más ${fast?'rápido':'lento'} de lo que suele ir.`
+        +(isDrv?`\nCon otros karts va ${_enQVsAvg(c.norm)}; con este, ${_enQVsAvg(cur)}.`
+               :`\nEn sus stints anteriores iba ${_enQVsAvg(c.norm)}; con este kart, ${_enQVsAvg(cur)}.`);
+    } else {
+      txt=`${who} va a su ritmo de siempre (${_enQs(c.own)} s más ${c.own<0?'rápido':'lento'}).`
+        +`\nPara cambiar de color tiene que separarse más de ${_enQs(c.threshold,1)} s.`;
+      if(effective==='good')txt+='\nSigue en verde: fue bueno y tiene que ir 5 vueltas seguidas a ritmo normal para bajar.';
+    }
+    const src=isDrv
+      ?`Comparado con ${c.nNorm>1?`sus ${c.nNorm} stints anteriores`:'su stint anterior'}, sin contar las vueltas en frío tras la parada.`
+      :`Comparado con ${c.nNorm} stints del equipo (${Object.keys(state?.drvSeen||{}).length>=2?'aún no hay stints anteriores de este piloto':'no se sabe qué piloto lleva'}).`;
+    return `${label}\n${txt}\n${src}${notes}`;
   }
 
-  const refLine=c.isReliable
-    ?`Referencia: M5v del stint ${_enFmt(c.avg5)} (rodada regular)`
-    :`Referencia: mejor vuelta del stint ${_enFmt(c.stintBest)} (rodada irregular)`;
-  const deltaStr=`${c.delta>=0?'+':''}${c.delta.toFixed(3)}s`;
-  return `${label} (auto · provisional)\nAún sin norma del piloto ni del equipo: se compara con la pista (umbral +${c.threshold}s, solo se marca MALO)`
-    +`\n${refLine}\nDelta: ${deltaStr} · Media pista: ${_enFmt(trackAvg)}${warmNote}${degrNote}${fewDataNote}`;
+  // Sin stints anteriores: frente a la pista, solo se marca malo.
+  if(c.delta>c.threshold){
+    return `${label} (provisional)\nVa ${_enQs(c.delta,1)} s más lento que la media de pista. Aún no hay stints anteriores`
+      +` para comparar, pero tanta diferencia apunta al kart.${notes}`;
+  }
+  return `${label} (provisional)\nAún no hay stints anteriores con los que comparar.`
+    +`\nVa ${_enQVsAvg(c.delta,1).replace('que la media','que la media de pista')}. Solo lo marcaría malo a partir de ${_enQs(c.threshold,0)} s,`
+    +` porque contra la pista se mide más al piloto que al kart.${notes}`;
 }
 
 if (typeof module !== 'undefined') {

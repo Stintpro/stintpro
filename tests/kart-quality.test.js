@@ -342,8 +342,9 @@ group('Modo pista provisional — solo marca MALO', () => {
     const k = kart('1', [63.5, 63.5, 63.5, 63.5, 63.5]);
     _enAutoKartQuality(k, 65);
     const tip = _enQualityTooltip('1', k, 65);
-    assert.ok(/NEUTRO \(auto · provisional\)/.test(tip), tip);
-    assert.ok(/solo se marca MALO/i.test(tip), tip);
+    assert.ok(/^NORMAL \(provisional\)/.test(tip), tip);
+    assert.ok(/Solo lo marcaría malo a partir de 1 s/.test(tip), tip);
+    assert.ok(!/Δ|umbral|\bnorma\b/i.test(tip), tip);
   });
 
   test('kart muy lento sin norma → bad igual que antes', () => {
@@ -556,9 +557,9 @@ group('Norma del propio equipo (±0,2 s)', () => {
     runStint(k, stintLaps(12, 65, 0.6), 65);
     for (const v of stintLaps(5, 65, 0.3)) { k.lapHistory = [...k.lapHistory, v]; k.pitState = null; _enAutoKartQuality(k, 65); }
     const tip = _enQualityTooltip('12', k, 65);
-    assert.ok(/BUENO \(auto\)/.test(tip), tip);
-    assert.ok(/norma del equipo/i.test(tip), tip);
-    assert.ok(/−0,30|-0\.30/.test(tip), tip);
+    assert.ok(/^BUENO\n/.test(tip), tip);
+    assert.ok(/El equipo va 0,30 s más rápido de lo que suele ir/.test(tip), tip);
+    assert.ok(/Comparado con 2 stints del equipo/.test(tip), tip);
   });
 });
 
@@ -571,7 +572,7 @@ group('Kart rechazado (stint corto sin deuda)', () => {
     st.prePitQuality = 'bad'; st.rejected = { stintMin: 3, availMin: 40 };   // lo pone el pit in
     k.pitState = 'in';
     for (let i = 0; i < 3; i++) assert.equal(_enAutoKartQuality(k, 65), 'bad');
-    assert.ok(/rechazado/i.test(_enQualityTooltip('20', k, 65)));
+    assert.ok(/^MALO\nLo han devuelto: paró a los 3 min pudiendo aguantar 40\./.test(_enQualityTooltip("20", k, 65)));
   });
 
   test('al salir con kart nuevo se borra la marca de rechazo', () => {
@@ -646,7 +647,10 @@ group('Norma por piloto (el mismo piloto en sus stints anteriores)', () => {
       EnSession.currentPilot = 0;
       for (const v of stintLaps(5, 65, -0.2)) { k.lapHistory = [...k.lapHistory, v]; k.pitState = null; _enAutoKartQuality(k, 65); }
       assert.equal(_enAutoKartQuality(k, 65), 'bad');
-      assert.ok(/norma de ANA/i.test(_enQualityTooltip('44', k, 65)), _enQualityTooltip('44', k, 65));
+      const tip = _enQualityTooltip('44', k, 65);
+      assert.ok(/^MALO\nAna va 0,30 s más lento de lo que suele ir\./.test(tip), tip);
+      assert.ok(/Con otros karts va 0,50 s más rápido que la media; con este, 0,20 s más rápido que la media/.test(tip), tip);
+      assert.ok(/Comparado con su stint anterior/.test(tip), tip);
     } finally { delete global.window; EnSession.currentPilot = 0; }
   });
 });

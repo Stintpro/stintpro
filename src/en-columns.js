@@ -61,7 +61,7 @@
       width: '42px', widthMid: '38px', widthNarrow: '34px',
       source: 'apex', fixed: true,
       requires: cm => !!cm.no,
-      cell: (e, d) => `<div><div class="en-kart" style="background:${d.kc.bg};color:${d.kc.text};border:1.5px solid ${d.kartBorder}" onclick="_enToggleQuality(${_esc(JSON.stringify(String(e.dorsal)))},event)" title="${d.tooltip}">${_esc(e.dorsal)}${d.qualityBadge}</div></div>`,
+      cell: (e, d) => `<div><div class="en-kart" style="background:${d.kc.bg};color:${d.kc.text};border:1.5px solid ${d.kartBorder}" onclick="_enToggleQuality(${_esc(JSON.stringify(String(e.dorsal)))},event)" title="${_esc(d.tooltip)}">${_esc(e.dorsal)}${d.qualityBadge}</div></div>`,
     },
     {
       id: 'driver', label: 'Piloto', align: 'left',
