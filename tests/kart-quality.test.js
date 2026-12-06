@@ -404,11 +404,11 @@ group('Tráfico — vueltas en tren/bloqueadas fuera de la calidad', () => {
   });
 
   test('un kart normal que va en tren NO pasa a bueno', () => {
-    // norma del equipo +0,2: con el tren el stint sale −0,26 (bueno); sin él, −0,16 (neutro)
-    reset(); withNorm('1', 0.2);
+    // norma del equipo +0,15: con el tren el stint sale −0,21 (bueno); sin él, −0,11 (neutro)
+    reset(); withNorm('1', 0.15);
     const laps = [65.2, 65.1, 65.3, 65.2, 65.1, 63.5, 63.6, 63.4];
     assert.equal(_enAutoKartQuality(kart('1', laps), 65), 'good', 'sin motor: el tren lo infla');
-    reset(); withNorm('1', 0.2);
+    reset(); withNorm('1', 0.15);
     global.EnTraffic = fake;
     assert.equal(_enAutoKartQuality(kart('1', laps), 65), 'neutral');
     delete global.EnTraffic;

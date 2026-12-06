@@ -533,6 +533,9 @@ const _EN_WARMUP=[0.36,0.19,0.13,0.08,0.06];
 const _EN_NORM_MIN_LAPS=8;    // vueltas limpias para que un stint cuente como norma
 const _EN_NORM_MIN_STINTS=2;  // stints previos para usar la norma (si no, pista)
 const _EN_NORM_THR=0.2;
+// Bueno con algo más de margen (2026-12-06, a petición del usuario: «que pille
+// alguno más»); el malo sigue en 0,2 s.
+const _EN_GOOD_THR=0.15;
 const _EN_TRACK_THR=1.0;      // sin norma: Δ frente a la pista, solo casos claros
 
 // Prueba neutral (2026-11-10, 10 carreras con nombre de piloto: mismo piloto con
@@ -575,12 +578,12 @@ function _enQualityCalc(e, state, clean, trackAvg){
   const multiDrv=state?.drvSeen&&Object.keys(state.drvSeen).length>=2;
   if(multiDrv&&dn.length>=1){
     const norm=_enMedianOf(dn);
-    return {mode:'driver', own:own(norm), norm, nNorm:dn.length, drv:state.curDrv, threshold:_EN_NORM_THR, degraded, dNorm, n:clean.length};
+    return {mode:'driver', own:own(norm), norm, nNorm:dn.length, drv:state.curDrv, threshold:_EN_NORM_THR, thrGood:_EN_GOOD_THR, degraded, dNorm, n:clean.length};
   }
   const norms=state?.stintNorms||[];
   if(norms.length>=_EN_NORM_MIN_STINTS){
     const norm=_enMedianOf(norms);
-    return {mode:'norm', own:own(norm), norm, nNorm:norms.length, threshold:_EN_NORM_THR, degraded, dNorm, n:clean.length};
+    return {mode:'norm', own:own(norm), norm, nNorm:norms.length, threshold:_EN_NORM_THR, thrGood:_EN_GOOD_THR, degraded, dNorm, n:clean.length};
   }
 
   // Sin norma (inicio de carrera, conectar tarde): Δ frente a la pista con un
@@ -636,7 +639,7 @@ function _enAutoKartQuality(e, trackAvg){
 
   let instant=null;
   if(c.mode==='norm'||c.mode==='driver'){
-    if(c.own<-c.threshold)instant='good';
+    if(c.own<-(c.thrGood??c.threshold))instant='good';
     else if(c.own>c.threshold)instant='bad';
   } else {
     // Sin norma solo se marca MALO. Prueba neutral 2026-11-22 (30H Campillos,
@@ -679,7 +682,7 @@ function _enEffectiveQuality(dorsal, e, trackAvg){
 }
 
 // «Probable bueno» (2026-12-06, a petición del usuario): kart NORMAL que va
-// entre 0,10 y 0,20 s más rápido de lo que suele ir su piloto (o equipo). Solo
+// entre 0,10 y 0,15 s más rápido de lo que suele ir su piloto (o equipo). Solo
 // es visual (verde claro + tooltip): la calidad sigue siendo 'neutral' para la
 // cola del box, la probabilidad de kart bueno y la estrategia. Medido en 3
 // carreras (Gran Canaria, 24H KIP, 7H Los Santos): bajar el «bueno» a −0,10
@@ -687,7 +690,7 @@ function _enEffectiveQuality(dorsal, e, trackAvg){
 const _EN_LEAN_THR=0.1;
 function _enQualityLeanOf(c){
   return !!c&&(c.mode==='driver'||c.mode==='norm')&&!c.degraded
-    &&c.own<-_EN_LEAN_THR&&c.own>=-c.threshold;
+    &&c.own<-_EN_LEAN_THR&&c.own>=-(c.thrGood??c.threshold);
 }
 function _enQualityLean(dorsal, e){
   const manual=EnUi.kartQuality[dorsal];
@@ -762,7 +765,7 @@ function _enQualityTooltip(dorsal, e, trackAvg){
     const isDrv=c.mode==='driver';
     const who=isDrv?_enQDriverShort(c.drv):'El equipo';
     const cur=c.norm+c.own;                 // ritmo de este stint frente a la pista
-    const fast=c.own<-c.threshold, slow=c.own>c.threshold;
+    const fast=c.own<-(c.thrGood??c.threshold), slow=c.own>c.threshold;
     let txt;
     if(fast||slow){
       txt=`${who} va ${_enQs(c.own)} s más ${fast?'rápido':'lento'} de lo que suele ir.`
@@ -772,11 +775,12 @@ function _enQualityTooltip(dorsal, e, trackAvg){
       return `PROBABLE BUENO\n${who} va ${_enQs(c.own)} s más rápido de lo que suele ir: puede ser buen kart, aún no es seguro.`
         +(isDrv?`\nCon otros karts va ${_enQVsAvg(c.norm)}; con este, ${_enQVsAvg(cur)}.`
                :`\nEn sus stints anteriores iba ${_enQVsAvg(c.norm)}; con este kart, ${_enQVsAvg(cur)}.`)
-        +`\nPasa a verde fuerte si llega a 0,2 s. Para el box sigue contando como normal.`
+        +`\nPasa a verde fuerte si llega a ${_enQs(c.thrGood??c.threshold)} s. Para el box sigue contando como normal.`
         +`\n${isDrv?`Comparado con ${c.nNorm>1?`sus ${c.nNorm} stints anteriores`:'su stint anterior'}.`:`Comparado con ${c.nNorm} stints del equipo.`}${notes}`;
     } else {
       txt=`${who} va a su ritmo de siempre (${_enQs(c.own)} s más ${c.own<0?'rápido':'lento'}).`
-        +`\nPara cambiar de color tiene que separarse más de ${_enQs(c.threshold,1)} s.`;
+        +((c.thrGood??c.threshold)===c.threshold?`\nPara cambiar de color tiene que separarse más de ${_enQs(c.threshold,1)} s.`
+          :`\nPara cambiar de color tiene que ir ${_enQs(c.thrGood)} s más rápido o ${_enQs(c.threshold,1)} s más lento.`);
       if(effective==='good')txt+='\nSigue en verde: fue bueno y tiene que ir 5 vueltas seguidas a ritmo normal para bajar.';
     }
     const src=isDrv
