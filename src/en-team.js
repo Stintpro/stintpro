@@ -714,3 +714,190 @@ function _enRenderTeam(myKart, trackAvg){
   return html;
 }
 
+
+// ── Ficha de cualquier equipo (solo lectura) ─────────────────────────────
+// Se abre pulsando el nombre del piloto o del equipo en la Clasificación (el
+// resto de la fila sigue fijando). Datos del logger: vueltas con su piloto y
+// paradas de toda la sesión (EnTeamSheet.build). Sin logger no hay historial.
+const _EN_SHEET_TH='padding:6px 8px;font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;font-weight:500';
+const _EN_SHEET_TD='padding:6px 8px;font-size:12px;border-top:0.5px solid #1a1b22';
+
+async function _enTeamSheet(dorsal, ev){
+  if(ev)ev.stopPropagation();
+  window.Blackbox?.event('user','team-sheet',{dorsal});
+  EnUi.teamSheet={dorsal:String(dorsal), tab:'stints', pilot:null, data:null, error:null, loading:true};
+  _enTeamSheetRender();
+  try{
+    const sd=await _enLoggerSessionData(20000);
+    if(!EnUi.teamSheet||EnUi.teamSheet.dorsal!==String(dorsal))return;
+    if(!sd){ EnUi.teamSheet.error='nologger'; }
+    else EnUi.teamSheet.data=EnTeamSheet.build(sd.laps, sd.pits, {dorsal, now:Date.now(),
+      raceStart:EnSession.raceStart?.at||(typeof Logger!=='undefined'?Logger._raceStart?.at:null)||undefined,
+      cleanLaps:_enCleanLaps});
+  }catch(e){
+    console.error('[StintPro] Ficha de equipo:',e);
+    if(EnUi.teamSheet)EnUi.teamSheet.error='red';
+  }
+  if(EnUi.teamSheet){ EnUi.teamSheet.loading=false; _enTeamSheetRender(); }
+}
+function _enTeamSheetTab(tab){ if(EnUi.teamSheet){ EnUi.teamSheet.tab=tab; _enTeamSheetRender(); } }
+function _enTeamSheetPilot(name){
+  if(!EnUi.teamSheet)return;
+  EnUi.teamSheet.pilot=name||null; EnUi.teamSheet.tab='laps'; _enTeamSheetRender();
+}
+function _enTeamSheetClose(){
+  EnUi.teamSheet=null;
+  document.getElementById('en-team-sheet-overlay')?.remove();
+}
+
+// h:mm de carrera («5:42») a partir de un desfase en ms
+function _enSheetHm(ms){
+  if(ms==null||!Number.isFinite(ms))return'—';
+  const m=Math.max(0,Math.round(ms/60000));
+  return Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+}
+
+function _enTeamSheetRender(){
+  const S=EnUi.teamSheet;
+  let ov=document.getElementById('en-team-sheet-overlay');
+  if(!S){ ov?.remove(); return; }
+  if(!ov){
+    ov=document.createElement('div');
+    ov.id='en-team-sheet-overlay';
+    ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;z-index:999;';
+    ov.onclick=e=>{ if(e.target===ov)_enTeamSheetClose(); };
+    document.body.appendChild(ov);
+  }
+  const e=(EnSession.data.equipos||[]).find(k=>String(k.dorsal)===S.dorsal)||{dorsal:S.dorsal};
+  const kc=_enKartColor(S.dorsal, e.catColor);
+  const team=e.teamName&&e.teamName!==e.name?e.teamName:(e.name||'');
+  const D=S.data;
+  const tabBtn=(id,lbl)=>`<button onclick="_enTeamSheetTab('${id}')" style="padding:6px 12px;border-radius:6px;border:0.5px solid ${S.tab===id?'#F5A623':'#2a2b2e'};background:${S.tab===id?'#F5A62318':'transparent'};color:${S.tab===id?'#F5A623':'var(--text-3)'};font-size:12px;cursor:pointer;font-family:sans-serif">${lbl}</button>`;
+
+  let body;
+  if(S.loading)body='<div style="padding:30px;text-align:center;color:var(--text-3);font-size:12px">Cargando la carrera del equipo…</div>';
+  else if(S.error==='nologger')body=`<div style="padding:24px;text-align:center;color:var(--text-3);font-size:12px;line-height:1.6">La ficha completa necesita la conexión vía logger (es quien guarda las vueltas y paradas desde la salida).<br><button onclick="_enTeamSheetClose();_enShowLapHistory(${_esc(JSON.stringify(S.dorsal))},{stopPropagation(){}})" style="margin-top:10px;padding:6px 12px;border-radius:6px;border:0.5px solid #2a2b2e;background:transparent;color:var(--text-2);cursor:pointer">Ver las vueltas que tiene el panel</button></div>`;
+  else if(S.error||!D)body='<div style="padding:24px;text-align:center;color:#ef4444;font-size:12px">No se pudo cargar la carrera del equipo. Vuelve a intentarlo en unos segundos.</div>';
+  else if(!D.laps.length)body='<div style="padding:24px;text-align:center;color:var(--text-3);font-size:12px">Este equipo aún no tiene vueltas grabadas.</div>';
+  else if(S.tab==='pilots')body=_enTeamSheetPilotsHtml(D);
+  else if(S.tab==='laps')body=_enTeamSheetLapsHtml(D, S.pilot);
+  else body=_enTeamSheetStintsHtml(D);
+
+  const tot=D&&D.laps.length?`${D.totals.laps} vueltas · ${D.totals.stops} parada${D.totals.stops===1?'':'s'}${D.totals.avgStopMs?` (media ${_enFmtStint(D.totals.avgStopMs)})`:''} · mejor ${_enFmt(D.totals.best)} · ritmo ${_enFmt(D.totals.pace)}${D.inPit?' · <span style="color:#ef4444">en boxes</span>':''}`:'';
+  ov.innerHTML=`
+    <div class="sp-modal" style="border-radius:12px;padding:20px;width:min(680px,95vw);max-height:88vh;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div style="width:34px;height:26px;border-radius:6px;background:${kc.bg};color:${kc.text};border:1.5px solid ${kc.border};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">${_esc(S.dorsal)}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:15px;font-weight:600;color:var(--text-1);font-family:sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${_esc(team||'Equipo '+S.dorsal)}</div>
+          <div style="font-size:11.5px;color:var(--text-3);font-family:sans-serif">${e.pos&&e.pos!==99?`P${e.pos} · `:''}${e.driver||e.name?`Ahora: ${_esc(e.driver||e.name)}`:''}</div>
+        </div>
+        <button onclick="_enTeamSheet(${_esc(JSON.stringify(S.dorsal))})" title="Actualizar" style="background:none;border:0.5px solid #2a2b2e;border-radius:6px;color:var(--text-3);font-size:13px;cursor:pointer;padding:3px 8px">↻</button>
+        <button onclick="_enTeamSheetClose()" style="background:none;border:none;color:var(--text-3);font-size:18px;cursor:pointer;padding:4px">✕</button>
+      </div>
+      ${tot?`<div style="font-size:11.5px;color:var(--text-2);font-family:sans-serif;margin-bottom:10px">${tot}</div>`:''}
+      <div style="display:flex;gap:6px;margin-bottom:10px">${tabBtn('stints','Stints y paradas')}${tabBtn('pilots','Pilotos')}${tabBtn('laps','Vueltas')}</div>
+      <div style="overflow-y:auto;flex:1;min-height:0">${body}</div>
+    </div>`;
+}
+
+function _enTeamSheetStintsHtml(D){
+  const rows=[...D.stints].reverse().map(s=>`
+    <tr style="${s.current?'background:#F5A62310':''}">
+      <td style="${_EN_SHEET_TD};color:var(--text-3)">${s.n}</td>
+      <td style="${_EN_SHEET_TD};color:var(--text-1)">${_esc(s.pilot||'—')}${s.current?' <span style="color:#F5A623;font-size:10.5px">en curso</span>':''}</td>
+      <td style="${_EN_SHEET_TD};color:var(--text-3);font-family:monospace;text-align:right">${_enSheetHm(s.startOffsetMs)}</td>
+      <td style="${_EN_SHEET_TD};color:var(--text-1);font-family:monospace;text-align:right">${_enFmtStint(s.durationMs)}</td>
+      <td style="${_EN_SHEET_TD};color:var(--text-2);text-align:right">${s.laps}</td>
+      <td style="${_EN_SHEET_TD};color:#22c55e;font-family:monospace;text-align:right">${s.best?_enFmt(s.best):'—'}</td>
+      <td style="${_EN_SHEET_TD};color:var(--text-1);font-family:monospace;text-align:right">${s.pace?_enFmt(s.pace):'—'}</td>
+      <td style="${_EN_SHEET_TD};color:var(--text-3);font-family:monospace;text-align:right">${s.pitStopMs!=null?_enFmtStint(s.pitStopMs):s.current?'':'—'}</td>
+    </tr>`).join('');
+  return `<table style="width:100%;border-collapse:collapse;font-family:sans-serif">
+    <thead><tr>
+      <th style="${_EN_SHEET_TH};text-align:left">#</th><th style="${_EN_SHEET_TH};text-align:left">Piloto</th>
+      <th style="${_EN_SHEET_TH};text-align:right" title="Hora de carrera a la que salió">Salida</th>
+      <th style="${_EN_SHEET_TH};text-align:right">Duración</th><th style="${_EN_SHEET_TH};text-align:right">Vtas</th>
+      <th style="${_EN_SHEET_TH};text-align:right">Mejor</th>
+      <th style="${_EN_SHEET_TH};text-align:right" title="Mediana de sus vueltas limpias">Ritmo</th>
+      <th style="${_EN_SHEET_TH};text-align:right" title="Duración de la parada al final del stint">Parada</th>
+    </tr></thead><tbody>${rows}</tbody></table>
+    <div style="font-size:10.5px;color:var(--text-3);margin-top:8px;font-family:sans-serif">Más reciente arriba. Salida = hora de carrera. Ritmo = mediana de las vueltas limpias.</div>`;
+}
+
+function _enTeamSheetPilotsHtml(D){
+  const rows=D.pilots.map(p=>`
+    <tr onclick="_enTeamSheetPilot(${_esc(JSON.stringify(p.name))})" style="cursor:pointer" title="Ver sus vueltas">
+      <td style="${_EN_SHEET_TD};color:var(--text-1)">${_esc(p.name)}</td>
+      <td style="${_EN_SHEET_TD};color:var(--text-2);text-align:right">${p.stints}</td>
+      <td style="${_EN_SHEET_TD};color:var(--text-1);font-family:monospace;text-align:right">${_enSheetHm(p.driveMs)}</td>
+      <td style="${_EN_SHEET_TD};color:var(--text-2);text-align:right">${p.laps}</td>
+      <td style="${_EN_SHEET_TD};color:#22c55e;font-family:monospace;text-align:right">${p.best?_enFmt(p.best):'—'}</td>
+      <td style="${_EN_SHEET_TD};color:var(--text-1);font-family:monospace;text-align:right">${p.pace?_enFmt(p.pace):'—'}</td>
+    </tr>`).join('');
+  return `<table style="width:100%;border-collapse:collapse;font-family:sans-serif">
+    <thead><tr>
+      <th style="${_EN_SHEET_TH};text-align:left">Piloto</th><th style="${_EN_SHEET_TH};text-align:right">Stints</th>
+      <th style="${_EN_SHEET_TH};text-align:right">Al volante</th><th style="${_EN_SHEET_TH};text-align:right">Vtas</th>
+      <th style="${_EN_SHEET_TH};text-align:right">Mejor</th><th style="${_EN_SHEET_TH};text-align:right">Ritmo</th>
+    </tr></thead><tbody>${rows}</tbody></table>
+    <div style="font-size:10.5px;color:var(--text-3);margin-top:8px;font-family:sans-serif">Al volante = suma de sus stints (h:mm). Pulsa un piloto para ver sus vueltas.</div>`;
+}
+
+// Gráfico de ritmo: cada vuelta limpia es un punto (gris; las del piloto elegido
+// en naranja) y la mediana de cada stint una raya azul. Hover = <title> nativo.
+function _enTeamSheetChart(D, pilot){
+  const L=D.laps.filter(l=>l.clean&&l.ts);
+  if(L.length<3)return'';
+  const W=620,H=190,pl=52,pr=8,pt=8,pb=22;
+  const xs=L.map(l=>l.ts), ys=L.map(l=>l.sec).sort((a,b)=>a-b);
+  const x0=Math.min(...xs), x1=Math.max(...xs)||x0+1;
+  const lo=ys[Math.floor(ys.length*0.02)], hi=ys[Math.ceil(ys.length*0.98)-1];
+  const pad=Math.max(0.2,(hi-lo)*0.08), y0=lo-pad, y1=hi+pad;
+  const X=t=>pl+(t-x0)/(x1-x0||1)*(W-pl-pr), Y=s=>pt+(Math.min(Math.max(s,y0),y1)-y0)/(y1-y0)*(H-pt-pb);
+  const t0=EnSession.raceStart?.at||null;
+  let grid='';
+  for(let i=0;i<=3;i++){
+    const v=y0+(y1-y0)*i/3, y=Y(v);
+    grid+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#1e2130" stroke-width="1"/><text x="${pl-6}" y="${y+3.5}" fill="#6b7280" font-size="10" text-anchor="end" font-family="monospace">${_enFmt(v).replace(/(\.\d)\d\d$/,'$1')}</text>`;
+  }
+  const hrs=(x1-x0)/3.6e6, step=hrs>12?4:hrs>6?2:1;
+  if(t0)for(let h=Math.ceil((x0-t0)/3.6e6/step)*step;t0+h*3.6e6<=x1;h+=step){
+    const x=X(t0+h*3.6e6); grid+=`<text x="${x}" y="${H-6}" fill="#6b7280" font-size="10" text-anchor="middle" font-family="sans-serif">${h}h</text>`;
+  }
+  const dots=L.map(l=>{
+    const sel=pilot&&l.pilot===pilot, dim=pilot&&!sel;
+    return `<circle cx="${X(l.ts).toFixed(1)}" cy="${Y(l.sec).toFixed(1)}" r="${sel?2.6:2}" fill="${sel?'#e76624':'#8b93a7'}" fill-opacity="${dim?0.18:sel?0.95:0.55}" stroke="transparent" stroke-width="5"><title>Vuelta ${l.n} · ${_enFmt(l.sec)}\n${_esc(l.pilot||'—')} · stint ${l.stint}</title></circle>`;
+  }).join('');
+  const segs=D.stints.filter(s=>s.pace&&s.laps>=3).map(s=>{
+    const a=X(Math.max(s.startTs,x0)), b=X(Math.min(s.endTs,x1));
+    return `<line x1="${a.toFixed(1)}" x2="${b.toFixed(1)}" y1="${Y(s.pace).toFixed(1)}" y2="${Y(s.pace).toFixed(1)}" stroke="#338ced" stroke-width="2" stroke-linecap="round"><title>Stint ${s.n} · ${_esc(s.pilot||'—')} · ritmo ${_enFmt(s.pace)}</title></line>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Ritmo de vuelta a lo largo de la carrera">${grid}${dots}${segs}</svg>
+    <div style="display:flex;gap:14px;font-size:10.5px;color:var(--text-3);font-family:sans-serif;margin:2px 0 10px ${pl}px">
+      <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#8b93a7;margin-right:4px"></span>vuelta</span>
+      ${pilot?`<span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#e76624;margin-right:4px"></span>${_esc(pilot)}</span>`:''}
+      <span><span style="display:inline-block;width:12px;height:2px;background:#338ced;vertical-align:middle;margin-right:4px"></span>ritmo del stint</span>
+    </div>`;
+}
+
+function _enTeamSheetLapsHtml(D, pilot){
+  const names=D.pilots.map(p=>p.name);
+  const sel=`<select onchange="_enTeamSheetPilot(this.value)" style="background:#0e0f11;color:var(--text-1);border:0.5px solid #2a2b2e;border-radius:6px;padding:4px 6px;font-size:12px">
+    <option value="">Todos los pilotos</option>${names.map(n=>`<option value="${_esc(n)}"${n===pilot?' selected':''}>${_esc(n)}</option>`).join('')}</select>`;
+  const list=[...D.laps].reverse().filter(l=>!pilot||l.pilot===pilot);
+  const best=D.totals.best;
+  const rows=list.map(l=>`
+    <tr>
+      <td style="${_EN_SHEET_TD};color:var(--text-3)">${l.n}</td>
+      <td style="${_EN_SHEET_TD};font-family:monospace;text-align:right;color:${!l.clean?'var(--text-3)':l.sec===best?'#22c55e':'var(--text-1)'}">${_enFmt(l.sec)}${!l.clean&&l.sec>=120?' <span style="font-size:10px">(parada)</span>':''}</td>
+      <td style="${_EN_SHEET_TD};color:var(--text-2)">${_esc(l.pilot||'—')}</td>
+      <td style="${_EN_SHEET_TD};color:var(--text-3);text-align:right">${l.stint} · v${l.inStint}</td>
+    </tr>`).join('');
+  return `${_enTeamSheetChart(D, pilot)}
+    <div style="margin-bottom:6px">${sel}</div>
+    <table style="width:100%;border-collapse:collapse;font-family:sans-serif">
+      <thead><tr><th style="${_EN_SHEET_TH};text-align:left">Vta</th><th style="${_EN_SHEET_TH};text-align:right">Tiempo</th>
+      <th style="${_EN_SHEET_TH};text-align:left">Piloto</th><th style="${_EN_SHEET_TH};text-align:right">Stint · vuelta</th></tr></thead>
+      <tbody>${rows}</tbody></table>`;
+}

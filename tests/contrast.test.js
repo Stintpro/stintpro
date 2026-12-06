@@ -461,7 +461,7 @@ const COLORES_ESPERADOS = [
   '#22c55e', '#60a5fa', '#e4e6ed',
   '#ef4444', '#f2f2f6', '#f5a623', '#fbbf24', '#fff',
 ];
-const CAJAS_ESPERADAS = 13; // mismo número que vigila tests/glass.test.js (se fue el aviso de «configura el stint» de en-grid.js y entró «Configuración de carrera», en-race-config.js)
+const CAJAS_ESPERADAS = 14; // mismo número que vigila tests/glass.test.js (+1 el 2026-12-06: ficha de equipo, en-team.js)
 
 const coloresEncontrados = new Set();
 const noMediblesEncontrados = [];

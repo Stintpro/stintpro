@@ -68,14 +68,14 @@
       width: '1fr', widthMid: '1fr', widthNarrow: '1fr',
       source: 'apex', fixed: true,
       requires: cm => !!cm.dr,
-      cell: (e, d) => `<div class="sp-name">${d.chkBadge}${_esc(e.name)}${d.pitBadge}${d.fixBadge}${_enPilotHistory?.[e.name] ? `<span class="en-info-btn" onclick="_enShowPilotHistory(${_esc(JSON.stringify(e.name || ''))},event)" title="Ver historial">ℹ</span>` : ''}</div>`,
+      cell: (e, d) => `<div class="sp-name">${d.chkBadge}<span style="cursor:pointer" onclick="_enTeamSheet(${_esc(JSON.stringify(String(e.dorsal)))},event)" title="Ver ficha del equipo">${_esc(e.name)}</span>${d.pitBadge}${d.fixBadge}${_enPilotHistory?.[e.name] ? `<span class="en-info-btn" onclick="_enShowPilotHistory(${_esc(JSON.stringify(e.name || ''))},event)" title="Ver historial">ℹ</span>` : ''}</div>`,
     },
     {
       id: 'team', label: 'Equipo', align: 'left',
       width: 'minmax(0,120px)', widthMid: 'minmax(0,90px)', widthNarrow: 'minmax(0,60px)',
       source: 'stintpro',
       requires: null,
-      cell: (e, d) => `<div class="sp-name" style="font-size:12px;color:var(--text-3)">${(() => { const tn = (e.teamName && e.teamName !== e.name) ? e.teamName : null; return tn ? _esc(tn) : '—'; })()}</div>`,
+      cell: (e, d) => `<div class="sp-name" style="font-size:12px;color:var(--text-3);cursor:pointer" onclick="_enTeamSheet(${_esc(JSON.stringify(String(e.dorsal)))},event)" title="Ver ficha del equipo">${(() => { const tn = (e.teamName && e.teamName !== e.name) ? e.teamName : null; return tn ? _esc(tn) : '—'; })()}</div>`,
     },
     {
       id: 'class', label: 'Clase', align: 'center',

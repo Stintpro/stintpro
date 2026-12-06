@@ -794,7 +794,7 @@ function _enOnNewSession(){
   EnSession.rivalPitOut={}; EnSession.pitCounts={}; EnSession.pitCosts={};
   EnSession.linePasses={}; EnSession.pitOutPending={}; EnSession.pitInLastPass={};
   EnSession.kartAutoState={};
-  EnSession._liveSince=Date.now(); EnSession._qualityHistSid=null;
+  EnSession._liveSince=Date.now(); EnSession._qualityHistSid=null; EnSession._sessData=null;
   EnSession.raceStart=null; EnSession.flag=null; EnSession.raceStopped=false; EnSession.raceEvents=[];
   EnSession._toursCompleto=false; EnSession._toursSuelo=undefined;
   EnSession._finished=false;
@@ -1374,7 +1374,7 @@ window._enGoBack=function(){
   EnSession.currentPilot=0;
   EnSession.stintHistory=[];
   EnSession.kartAutoState={};
-  EnSession._liveSince=null; EnSession._qualityHistSid=null;
+  EnSession._liveSince=null; EnSession._qualityHistSid=null; EnSession._sessData=null;
   EnUi.kartQuality={};
   EnUi.pinned=null;
   EnSession.posIn=null;
@@ -1462,25 +1462,44 @@ function _enPilotFromApex(onlyIfChanged){
   return true;
 }
 
-// ── Normas de calidad desde el historial del logger ─────────────────────────
-// Una vez por sesión del logger: descarga sus vueltas (con piloto) y paradas y
-// reconstruye las normas de equipo/piloto de los stints cerrados ANTES de
-// conectar (los posteriores ya los apunta _enTrackKartStint en vivo). Sin logger
-// (directo a Apex, replay, simulación) no hace nada. Fallo de red: se reintenta
-// en el próximo snapshot histórico.
-async function _enLoadQualityHistory(connectedAt){
-  try{
-    const cfg=window.AppState?.config;
-    if(!cfg||cfg.simMode||cfg.slug==='replay'||!window.EnQualityHistory)return;
-    if(typeof Logger==='undefined'||!Logger._serverUrl||window.ApexConnector!==Logger)return;
-    if(EnSession._qualityHistBusy)return;
-    EnSession._qualityHistBusy=true;
+// ── Datos de la sesión del logger (vueltas con piloto + paradas) ─────────────
+// Compartido por las normas de calidad y la ficha de equipo. Caché por edad:
+// /api/laps de una 25H pesa ~2 MB, no se pide en cada clic. Sin logger
+// (directo a Apex, replay, simulación) devuelve null.
+async function _enLoggerSessionData(maxAgeMs){
+  const cfg=window.AppState?.config;
+  if(!cfg||cfg.simMode||cfg.slug==='replay')return null;
+  if(typeof Logger==='undefined'||!Logger._serverUrl||window.ApexConnector!==Logger)return null;
+  const c=EnSession._sessData;
+  if(c&&Date.now()-c.at<(maxAgeMs||0))return c;
+  if(EnSession._sessDataPending)return EnSession._sessDataPending;
+  EnSession._sessDataPending=(async()=>{
     const headers=await Logger._authHeaders();
     const get=async p=>{const r=await fetch(Logger._serverUrl+p,{headers});if(!r.ok)throw new Error('HTTP '+r.status);return r.json();};
     const status=await get('/api/status');
-    const sid=(status.circuits||[]).find(c=>c.slug===cfg.slug)?.sessionId;
-    if(!sid||EnSession._qualityHistSid===sid)return;
+    const sid=(status.circuits||[]).find(x=>x.slug===cfg.slug)?.sessionId;
+    if(!sid)return null;
     const [laps,pits]=await Promise.all([get('/api/laps/'+sid),get('/api/pits/'+sid)]);
+    return (EnSession._sessData={sid, at:Date.now(), laps, pits});
+  })();
+  try{ return await EnSession._sessDataPending; }
+  finally{ EnSession._sessDataPending=null; }
+}
+
+// ── Normas de calidad desde el historial del logger ─────────────────────────
+// Una vez por sesión del logger: con sus vueltas (con piloto) y paradas se
+// reconstruyen las normas de equipo/piloto de los stints cerrados ANTES de
+// conectar (los posteriores ya los apunta _enTrackKartStint en vivo). Fallo de
+// red: se reintenta en el próximo snapshot histórico.
+async function _enLoadQualityHistory(connectedAt){
+  try{
+    // Ya sembradas en esta sesión (una sesión nueva lo pone a null): no volver a
+    // bajar 2 MB en cada reconexión.
+    if(!window.EnQualityHistory||EnSession._qualityHistBusy||EnSession._qualityHistSid)return;
+    EnSession._qualityHistBusy=true;
+    const sd=await _enLoggerSessionData(0);
+    if(!sd||EnSession._qualityHistSid===sd.sid)return;
+    const {sid,laps,pits}=sd;
     const seed=EnQualityHistory.rebuild(laps,pits,{cleanLaps:_enCleanLaps,canon:_enCanonName,minLaps:_EN_NORM_MIN_LAPS,before:connectedAt});
     let n=0;
     for(const d in seed){

@@ -196,10 +196,10 @@ group('la zona de datos sigue mate', () => {
 group('lo que flota sobre datos lleva el material denso', () => {
   const FICHEROS_MODAL = ['app.js', 'en-advanced.js', 'en-grid.js', 'en-team.js', 'en-strategy.js', 'en-race-config.js'];
 
-  test('las 13 cajas de modal llevan class="sp-modal"', () => {
+  test('las 14 cajas de modal llevan class="sp-modal"', () => {
     let cajas = 0;
     for (const f of FICHEROS_MODAL) cajas += (leer('src/' + f).match(/class="sp-modal"/g) || []).length;
-    strictEqual(cajas, 13, `esperaba 13 cajas con sp-modal, encontré ${cajas}`);
+    strictEqual(cajas, 14, `esperaba 14 cajas con sp-modal, encontré ${cajas}`); // +1 ficha de equipo (2026-12-06)
   });
 
   test('ninguna caja de modal conserva un fondo, borde o sombra sólidos inline', () => {

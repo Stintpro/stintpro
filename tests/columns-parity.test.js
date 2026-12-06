@@ -45,8 +45,9 @@ const ESPERADO =
   `<div class="sp-dot" style="background:${d.dotColor}"></div>` +
   `<div class="sp-pos">${e.pos === 99 ? '—' : e.pos}${d.arrow}</div>` +
   `<div><div class="en-kart" style="background:${d.kc.bg};color:${d.kc.text};border:1.5px solid ${d.kartBorder}" onclick="_enToggleQuality(${global._esc(JSON.stringify(e.dorsal))},event)" title="${d.tooltip}">${global._esc(e.dorsal)}${d.qualityBadge}</div></div>` +
-  `<div class="sp-name">${d.chkBadge}${global._esc(e.name)}${d.pitBadge}${d.fixBadge}</div>` +
-  `<div class="sp-name" style="font-size:12px;color:var(--text-3)">${global._esc(e.teamName)}</div>` +
+  // Nombre de piloto y de equipo abren la ficha del equipo (2026-12-06)
+  `<div class="sp-name">${d.chkBadge}<span style="cursor:pointer" onclick="_enTeamSheet(${global._esc(JSON.stringify(e.dorsal))},event)" title="Ver ficha del equipo">${global._esc(e.name)}</span>${d.pitBadge}${d.fixBadge}</div>` +
+  `<div class="sp-name" style="font-size:12px;color:var(--text-3);cursor:pointer" onclick="_enTeamSheet(${global._esc(JSON.stringify(e.dorsal))},event)" title="Ver ficha del equipo">${global._esc(e.teamName)}</div>` +
   `<div class="sp-vtas">${e.tours}</div>` +
   `<div class="sp-t" style="color:${d.lastCol}">${global._enFmt(e.lastLap)}</div>` +
   `<div class="sp-t" style="color:${d.bestCol}">${global._enFmt(e.bestLap)}</div>` +
