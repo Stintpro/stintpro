@@ -436,69 +436,12 @@ function _enToggleQuality(dorsal, ev){
 // stintStartIdx siga al kart físico. Sin esto, al volver de un override a
 // 'auto' se evaluarían vueltas del kart anterior como si fueran del actual (B4).
 // Devuelve el objeto de estado del dorsal (nunca null si e.lapHistory existe).
+const _KQ=typeof KartQuality!=='undefined'?KartQuality:require('./kart-quality.js');
 const _EN_LAP_CAP=1500; // tope de lapHistory (apex-protocol.js / _enMergeLapHistory)
 function _enTrackKartStint(e){
   if(!e||!e.lapHistory)return null;
-  if(!EnSession.kartAutoState[e.dorsal])EnSession.kartAutoState[e.dorsal]={quality:null,badCount:0,stintStartIdx:0};
-  const state=EnSession.kartAutoState[e.dorsal];
-
-  // Historial lleno (tope de 1500): cada vuelta nueva entra por el final y la
-  // más antigua sale por delante, así que la longitud no cambia y el índice
-  // absoluto de inicio de stint hay que correrlo una posición por vuelta.
-  // Una vuelta nueva = cambio de lastLapAt (pase por meta).
-  const len=e.lapHistory.length;
-  if(len>=_EN_LAP_CAP&&state._seenLen>=_EN_LAP_CAP&&e.lastLapAt&&state._seenLapAt&&e.lastLapAt!==state._seenLapAt){
-    state.stintStartIdx=Math.max(0,(state.stintStartIdx||0)-1);
-  }
-  state._seenLen=len;
-  if(e.lastLapAt)state._seenLapAt=e.lastLapAt;
-
-  // Pit IN: guardar calidad previa (para tracking de box)
-  if(e.pitState==='in'){
-    // Kart rechazado (stint corto sin deuda, marcado en el pit in por
-    // _enRejectionAtPitIn): manda sobre la calidad por vueltas del kart que deja.
-    if(state.quality&&!state.rejected)state.prePitQuality=state.quality;
-    // Norma del equipo: al ENTRAR (una sola vez aunque 'in' dure varios ticks)
-    // se guarda el Δ del stint que acaba, si fue un stint de verdad. Los
-    // rechazos (pocas vueltas) no son la norma del equipo.
-    if(!state._stintRecorded){
-      if(state.curN>=_EN_NORM_MIN_LAPS&&Number.isFinite(state.curD)){
-        (state.stintNorms||(state.stintNorms=[])).push(state.curD);
-        if(state.stintNorms.length>30)state.stintNorms.shift();
-        if(state.curDrv){
-          const dn=(state.drvNorms||(state.drvNorms={}));
-          (dn[state.curDrv]||(dn[state.curDrv]=[])).push(state.curD);
-          if(dn[state.curDrv].length>15)dn[state.curDrv].shift();
-        }
-      }
-      state._stintRecorded=true;
-    }
-    return state;
-  }
-
-  // Pit OUT: kart NUEVO → reset total SOLO en la transición
-  if(e.pitState==='out'){
-    if(state._lastPitState!=='out'){
-      state.quality=null;
-      state.badCount=0;
-      state.prePitQuality=null;
-      state.stintStartIdx=e.lapHistory.length; // las vueltas anteriores son del kart viejo
-      state.lastEvalKey=null;                  // fuerza reevaluar el kart nuevo (gate B1)
-      state.curD=null; state.curN=0;           // Δ del stint nuevo, aún sin vueltas
-      state.rejected=null;                     // la marca de rechazo era del kart viejo
-      state.lastCalc=null;                     // números del kart viejo
-      state._stintRecorded=false;              // stintNorms se conserva: es del equipo
-    }
-    state._lastPitState='out';
-    // 'out' puede persistir muchos ticks sin sr/su. No reseteamos de nuevo:
-    // si ya hay vueltas del kart nuevo se evalúa normal, si no, retorna null abajo.
-  } else {
-    state._lastPitState=e.pitState||null;
-    // De vuelta en pista (aunque Apex se saltara el 'out'): la marca de rechazo
-    // era del kart que dejó en el box, no del que lleva ahora.
-    if(!e.pitState&&!e.pit)state.rejected=null;
-  }
-  return state;
+  const state=EnSession.kartAutoState[e.dorsal]||(EnSession.kartAutoState[e.dorsal]=_KQ.newState());
+  return _KQ.trackStint(state, e, _EN_LAP_CAP);
 }
 
 // ── Calidad automática del kart ──────────────────────────────────────────
@@ -522,27 +465,11 @@ function _enQualityOfLaps(e, laps, trackAvg){
   finally{ delete EnSession.kartAutoState[key]; }
 }
 
-// Regla medida en la 26H Alcanede (2026-11, tools/_replays/alcanede-calidad):
-//  · Calentamiento: tras cada parada las vueltas lanzadas van más lentas sin que
-//    el kart tenga culpa (v1 +0,36 · v2 +0,19 · v3 +0,13 · v4 +0,08 · v5 +0,06).
-//  · Norma del equipo: frente a la media de pista se mide sobre todo al equipo
-//    (y a su categoría); frente a sus propios stints anteriores se mide el kart.
-//    Con ±0,2 s acierta el 67 % de los "malo" y el 81 % de los "bueno" a 5
-//    vueltas (la regla de pista: 59 % y casi nunca marcaba buenos).
-const _EN_WARMUP=[0.36,0.19,0.13,0.08,0.06];
-const _EN_NORM_MIN_LAPS=8;    // vueltas limpias para que un stint cuente como norma
-const _EN_NORM_MIN_STINTS=2;  // stints previos para usar la norma (si no, pista)
-const _EN_NORM_THR=0.2;
-// Bueno con algo más de margen (2026-12-06, a petición del usuario: «que pille
-// alguno más»); el malo sigue en 0,2 s.
-const _EN_GOOD_THR=0.15;
-const _EN_TRACK_THR=1.0;      // sin norma: Δ frente a la pista, solo casos claros
-// Vueltas limpias del stint antes de opinar (2026-12-07; antes 3). Banco
-// tools/_replays/detector-banco.js, 6 carreras: con 3 vueltas el detector daba
-// 2,7 malos por cada bueno y los malos acertaban el 48 % (azar 33 %); a 5
-// vueltas, y midiendo el stint igual que la norma, aciertan el 55 % con un 27 %
-// menos de falsas alarmas; los buenos siguen en el 67 %.
-const _EN_MIN_CLEAN=5;
+// La regla (calentamiento, normas, umbrales, histéresis) vive en kart-quality.js,
+// compartida con el logger. Aquí solo el estado por dorsal, el filtro de
+// tráfico, el piloto del stint y los overrides manuales.
+const _EN_NORM_MIN_LAPS=_KQ.NORM_MIN_LAPS;  // lo usa la siembra desde el historial
+const _EN_MIN_CLEAN=_KQ.MIN_CLEAN;
 
 // Prueba neutral (2026-11-10, 10 carreras con nombre de piloto: mismo piloto con
 // karts distintos): comparar a cada piloto con SUS stints anteriores acierta el
@@ -564,51 +491,8 @@ function _enStintDriverKey(e){
   return n?_enCanonName(n):null;
 }
 
-function _enMedianOf(a){
-  if(!a.length)return NaN;
-  const b=[...a].sort((x,y)=>x-y), m=b.length>>1;
-  return b.length%2?b[m]:(b[m-1]+b[m])/2;
-}
-
-// Datos de la decisión de calidad: los usan _enAutoKartQuality y el tooltip,
-// así el color y su explicación salen siempre de los mismos números (B3).
-function _enQualityCalc(e, state, clean, trackAvg){
-  const corr=clean.map((t,i)=>t-(_EN_WARMUP[i]||0));
-  const avg5raw=clean.slice(-5).reduce((a,b)=>a+b,0)/Math.min(5,clean.length);
-  const degraded=avg5raw>Math.min(...clean)+2.0;  // degradación mecánica
-  // Δ del stint para la norma: sin las 2 primeras vueltas, si hay de sobra
-  const dNorm=_enMedianOf(corr.length>4?corr.slice(2):corr)-trackAvg;
-
-  // El stint actual se mide IGUAL que la norma (sin las 2 primeras vueltas): con
-  // todas, el calentamiento que la tabla no corrige del todo hacía ver el kart
-  // ~0,26 s más lento que su norma de media y sobraban «malos» (banco 2026-12-07).
-  const own=med=>dNorm-med;
-  const dn=state?.drvNorms?.[state?.curDrv]||[];
-  const multiDrv=state?.drvSeen&&Object.keys(state.drvSeen).length>=2;
-  if(multiDrv&&dn.length>=1){
-    const norm=_enMedianOf(dn);
-    return {mode:'driver', own:own(norm), norm, nNorm:dn.length, drv:state.curDrv, threshold:_EN_NORM_THR, thrGood:_EN_GOOD_THR, degraded, dNorm, n:clean.length};
-  }
-  const norms=state?.stintNorms||[];
-  if(norms.length>=_EN_NORM_MIN_STINTS){
-    const norm=_enMedianOf(norms);
-    // newDrv: el dorsal cambia de piloto pero ESTE aún no tiene stints: solo hay
-    // norma del equipo. Ahí un «bueno» acierta como el azar (GC 44 %, Campillos
-    // 32 %, Los Santos 29 %; KIP 62 %) → se queda en verde claro (2026-12-06).
-    return {mode:'norm', own:own(norm), norm, nNorm:norms.length, threshold:_EN_NORM_THR, thrGood:_EN_GOOD_THR, newDrv:!!multiDrv, drv:state?.curDrv, degraded, dNorm, n:clean.length};
-  }
-
-  // Sin norma (inicio de carrera, conectar tarde): Δ frente a la pista con un
-  // umbral ancho, que solo marca los casos claros y SOLO como malo (frente a
-  // la pista un «bueno» es casi siempre un piloto rápido). Piloto regular → M5v;
-  // irregular → mejor vuelta del stint.
-  const last5=corr.slice(-5);
-  const avg5=last5.reduce((a,b)=>a+b,0)/last5.length;
-  const stintBest=Math.min(...corr), mx=Math.max(...corr);
-  const isReliable=(mx-stintBest)<0.5;
-  const ref=isReliable?avg5:stintBest;
-  return {mode:'track', ref, delta:ref-trackAvg, avg5, stintBest, isReliable, threshold:_EN_TRACK_THR, degraded, dNorm, n:clean.length};
-}
+// Números de la decisión de calidad (los usa el tooltip para explicar el color).
+function _enQualityCalc(e, state, clean, trackAvg){ return _KQ.calc(state, clean, trackAvg); }
 
 
 function _enAutoKartQuality(e, trackAvg){
@@ -620,64 +504,19 @@ function _enAutoKartQuality(e, trackAvg){
   // En boxes: mostrar la calidad previa (el kart entregado, para tracking de box)
   if(e.pitState==='in')return state.prePitQuality||state.quality||null;
 
-  // Solo vueltas del KART ACTUAL (desde el último pit out)
+  // Solo vueltas del KART ACTUAL (desde el último pit out), sin las de tráfico
   const startIdx=Math.min(state.stintStartIdx||0, e.lapHistory.length);
   const stintLaps=_enTrafficFilter(e.dorsal, e.lapHistory.slice(startIdx));
-  const clean=_enCleanLaps(stintLaps);
-  if(clean.length<_EN_MIN_CLEAN)return null;
 
-  // Gate B1: la histéresis (badCount) y el cálculo avanzan SOLO cuando entra
-  // una vuelta nueva. La función se llama 6-8 veces por render (grid +
-  // estrategia); sin este gate el badCount subía en cada llamada y las "5
-  // vueltas de gracia" del kart bueno se gastaban en 1-2 s con los mismos
-  // datos. Ahora la histéresis cuenta vueltas reales, no renders.
-  //
-  // La llave incluye stintStartIdx (no solo la longitud) para que CUALQUIER
-  // cambio de kart invalide el caché, incluidos los escritores externos del
-  // índice — p.ej. la reconstrucción desde stintLapCount al reconectar con el
-  // logger (en-strategy.js, snapshot _isHistory), que no conoce este caché.
-  // Con el historial lleno la longitud no crece, pero stintStartIdx se corre
-  // con cada vuelta nueva (_enTrackKartStint), así que la llave sigue cambiando.
+  // Gate B1: la histéresis avanza SOLO cuando entra una vuelta nueva (la
+  // función se llama 6-8 veces por render). La llave incluye stintStartIdx
+  // para que CUALQUIER cambio de kart invalide el caché, incluidos los
+  // escritores externos del índice (reconexión con el logger, en-strategy.js);
+  // con el historial lleno la longitud no crece pero stintStartIdx se corre.
   const evalKey=startIdx+':'+e.lapHistory.length;
-  if(state.lastEvalKey===evalKey)return state.quality;
-  state.lastEvalKey=evalKey;
-
-  const drv=_enStintDriverKey(e);
-  if(drv)(state.drvSeen||(state.drvSeen={}))[drv]=1;
-  state.curDrv=drv;
-  const c=_enQualityCalc(e, state, clean, trackAvg);
-  state.curD=c.dNorm; state.curN=c.n;
-  state.lastCalc=c;   // el tooltip explica ESTOS números, los que decidieron el color
-
-  let instant=null;
-  if(c.mode==='norm'||c.mode==='driver'){
-    if(c.own<-(c.thrGood??c.threshold))instant=c.newDrv?'neutral':'good';
-    else if(c.own>c.threshold)instant='bad';
-  } else {
-    // Sin norma solo se marca MALO. Prueba neutral 2026-11-22 (30H Campillos,
-    // 24H KIP, 7H Los Santos; tools/_replays/blr-modelo): frente a la pista un
-    // kart «bueno» acertaba el 14-15 % (azar 33 %) porque mide al piloto rápido;
-    // los «malo» sí aciertan. Bueno solo con norma del piloto o del equipo.
-    if(c.delta>c.threshold)instant='bad';
-  }
-  if(c.degraded)instant='bad';
-
-  // Si no es bueno ni malo → neutro
-  if(!instant)instant='neutral';
-
-  // Kart bueno: aguanta 5 vueltas nuevas consecutivas fuera del umbral antes de bajar
-  // (el gate B1 garantiza que cada incremento de badCount es una vuelta real)
-  if(state.quality==='good'){
-    if(instant==='good'){state.badCount=0;return'good';}
-    state.badCount=(state.badCount||0)+1;
-    if(state.badCount<5)return'good';
-  }
-
-  // Si no era bueno, actualizar directamente
-  state.quality=instant;
-  state.badCount=0;
-  return instant;
+  return _KQ.decide(state, stintLaps, trackAvg, _enStintDriverKey(e), evalKey);
 }
+
 
 // ── Calidad efectiva (manual > auto) ─────────────────────────────────────
 function _enEffectiveQuality(dorsal, e, trackAvg){
@@ -699,11 +538,7 @@ function _enEffectiveQuality(dorsal, e, trackAvg){
 // cola del box, la probabilidad de kart bueno y la estrategia. Medido en 3
 // carreras (Gran Canaria, 24H KIP, 7H Los Santos): bajar el «bueno» a −0,10
 // añadía karts que acertaban solo el 34-44 % (azar 33 %; el verde fuerte, 63-65 %).
-const _EN_LEAN_THR=0.1;
-function _enQualityLeanOf(c){
-  return !!c&&(c.mode==='driver'||c.mode==='norm')&&!c.degraded&&c.own<-_EN_LEAN_THR
-    &&(c.own>=-(c.thrGood??c.threshold)||(c.mode==='norm'&&!!c.newDrv));
-}
+function _enQualityLeanOf(c){ return _KQ.isLean(c); }
 function _enQualityLean(dorsal, e){
   const manual=EnUi.kartQuality[dorsal];
   if(manual==='good'||manual==='neutral'||manual==='bad')return false;

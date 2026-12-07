@@ -95,6 +95,8 @@ StintPro es una aplicación web (desplegada en Vercel) para estrategia en carrer
 | Malo 🟥 | M5v > media_pista + 0.5s | Mejor vuelta stint > media_pista + 0.5s |
 
 **Regla vigente (2026-11, medida en la 26H Alcanede — `tools/_replays/alcanede-calidad/`):**
+- **Dónde vive (2026-12-07):** la regla entera (calentamiento, normas, umbrales, histéresis, `cleanLaps`) está en **`src/kart-quality.js`** (`KartQuality`, sin DOM ni estado global), con **copia idéntica** en `stintpro-logger/kart-quality.js`; `tests/kart-quality-shared.test.js` falla si difieren. `en-state.js` solo aporta el estado por dorsal (`EnSession.kartAutoState`), el filtro de tráfico, el piloto del stint y los overrides manuales. Cambiar la regla = editar `src/kart-quality.js` y copiarlo al logger.
+- **Stint medido igual que la norma + 5 vueltas (2026-12-07):** el Δ del stint actual usa la misma mediana que la norma (sin las 2 primeras vueltas si hay >4) y no se opina hasta `MIN_CLEAN=5` vueltas limpias. Banco `tools/_replays/detector-banco.js` (6 carreras): malos 48 → 55 % con un 27 % menos de falsas alarmas; buenos 68 → 67 %. Queda un sesgo de +0,10 s hacia malo (calentamiento corto fuera de Alcanede).
 - **Calentamiento:** a cada vuelta limpia del stint se le resta la curva tras la parada (v1 0,36 · v2 0,19 · v3 0,13 · v4 0,08 · v5 0,06 s) antes de comparar.
 - **Norma, por orden de preferencia** (umbral **±0,2 s**; solo cuentan los stints de ≥8 vueltas limpias, así que los rechazos cortos no entran):
   1. **Norma del piloto:** si el dorsal ha mostrado ≥2 nombres de piloto y el piloto actual ya tiene un stint suyo. En mi equipo el piloto es el elegido en el panel (`EnSession.currentPilot`), porque Apex a veces solo manda el nombre del equipo.
