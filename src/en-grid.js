@@ -361,11 +361,9 @@ function _enKpisHtml(leader, trackAvg, bestSess, inPit, myKart, myDorsal, eq){
   const estLaps=_enEstLaps(trackAvg);
   const estStr=estLaps!==null?estLaps:'—';
 
-  // Estado de Box — probabilidad de ACCESO a kart bueno (misma métrica que la
-  // pestaña Estrategia: EnBoxModel.accessProb) + leyenda buenos/neutros/malos/
-  // sin-info en pit y cola. Solo el %, sin barra.
-  const _acc=_enBoxAccess();
-  const probAcceso=_acc.prob; // null = SIN DATOS DE BOX
+  // Estado de Box — lo que hay AHORA en boxes por calidad (buenos/neutros/
+  // malos/sin-info), según lo que rodaron. Sin % de acceso a kart bueno: la
+  // cola del box acierta como el azar en 6 carreras reales (retirado 2026-12-07).
   const _fmtN=(x)=>Math.abs(x-Math.round(x))<0.05?String(Math.round(x)):x.toFixed(1);
   const _qTotalW=EnBox.queue.reduce((a,k)=>a+EnBoxModel.weight(k),0);
   const _pitKarts=(eq||[]).filter(e=>e.pit);
@@ -375,16 +373,9 @@ function _enKpisHtml(leader, trackAvg, bestSess, inPit, myKart, myDorsal, eq){
     if(q==='good')_gInPit++; else if(q==='neutral')_nInPit++; else if(q==='bad')_bInPit++; else _uInPit++;
   }
   const _totalInPit=_pitKarts.length;
-  // Color por umbrales, idéntico a la tarjeta de Estrategia.
-  let boxColor='#9ca3af', boxVal;
-  if(probAcceso===null){boxColor='var(--text-3)'; boxVal='—';}
-  else{
-    boxVal=probAcceso+'%';
-    if(probAcceso>=70)boxColor='var(--state-ok)';
-    else if(probAcceso>=51)boxColor='#60a5fa';
-    else if(probAcceso>=30)boxColor='var(--state-warn)';
-    else if(_totalInPit>0)boxColor='var(--state-alert)';
-  }
+  // Número grande = karts buenos en boxes ahora; verde si hay alguno.
+  const boxColor=_totalInPit===0?'var(--text-3)':_gInPit>0?'var(--state-ok)':'#9ca3af';
+  const boxVal=_totalInPit===0?'—':`${_gInPit}<span style="font-size:13px;font-weight:500;color:var(--text-2)"> bueno${_gInPit===1?'':'s'}</span>`;
 
   return `
   <div class="sp-kpi">

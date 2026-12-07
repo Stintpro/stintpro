@@ -213,15 +213,9 @@ Todo ello está catalogado en `stintpro-logger/tools/novelty-baseline.json` para
 ### 🎯 Estrategia
 - Config: tipo box, posiciones, stint min/max, dorsal, duración parada
 - Popup recordatorio de configurar stint al entrar primera vez
-- Probabilidad de acceso a kart bueno (%) según tipo de box
-- Presencia de buenos en el pool (%)
-- "SIN DATOS DE BOX" cuando cola toda desconocida
 - Cola del box visual con colores de calidad
-- Diagrama del box (línea/batería/columnas) con zona accesible vs espera
-- Karts en pista por calidad con countdown limitado por deuda ⚠
-- Previsión de box (timeline de cuándo entran rivales con kart bueno)
 - Clasificación estimada normalizada por paradas (standsCount oficial)
-- Recomendación táctica integrada con semáforo de stint
+- Recomendación táctica integrada con semáforo de stint. **Desde 2026-12-07 decide solo con la calidad de mi kart, el stint mínimo y las paradas de sobra**: kart malo + paradas de sobra → «Recházalo» siempre; bueno → «Exprímelo»; neutro → «Sigue». El % de acceso a kart bueno, la «Previsión de box» y el «Espera X min» se retiraron: la cola del box acierta como el azar en 6 carreras reales (r ≤ 0,14). La cabecera «Estado de Box» muestra solo cuántos karts buenos/neutros/malos hay ahora en boxes.
 
 ### 🔬 Avanzado
 - Config duración de parada (separada del re-render)

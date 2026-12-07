@@ -58,23 +58,18 @@
     if (!e.pit && map[d] === null) map[d] = now;
   }
 
-  function poolLabel(prob) {
-    return prob == null ? 'sin datos' : prob + '%';
-  }
-
-  // Árbol de la recomendación táctica. probAcceso null = sin datos de box: las
-  // reglas que dependen del pool no se aplican (antes llegaba -1 y salía
-  // "pool bajo (-1%) → espera").
+  // Árbol de la recomendación táctica. Decide SOLO con la calidad de mi kart,
+  // el stint mínimo y las paradas de sobra. El % de acceso del box ya no entra:
+  // la cola del box, medida en 6 carreras reales, acierta como el azar
+  // (r ≤ 0,14), y con un kart malo el cambio sale a cuenta igual — en la 26H
+  // Alcanede el kart siguiente rodó de media 0,30 s mejor (77 de 98 rechazos).
+  // Con kart neutro no se recomienda cambiar: no hay ventaja medida.
   function tacticalAdvice(p) {
     const q = p.myQuality;
-    const pool = p.probAcceso;
-    const known = pool != null;
-    const P = poolLabel(pool);
     // strategic null = sin reloj de carrera: no se sabe si sobran paradas, así
-    // que ni caza ni parada anticipada (gastarías una que el stint máx exige).
+    // que no se propone cambiar (gastarías una que el stint máx exige).
     const unknownStops = p.strategic == null && p.totalStops > 0;
     const free = !unknownStops && (p.strategic > 0 || p.totalStops === 0);
-    const lateEnough = p.stintPct >= 30 || (p.raceRemMin != null && p.raceRemMin < p.stintMaxMin * 1.5);
     const r = (icon, color, html) => ({ icon, color, html });
 
     if (!p.canPit) {
@@ -82,43 +77,20 @@
       if (q === 'good') return r('🏎', 'var(--state-ok)', `Kart bueno · Stint mínimo en ${p.stintMinLeft} min → <b>Aprovecha el kart</b>`);
       return r('🔴', 'var(--state-warn)', `Stint mínimo no cumplido — <b>faltan ${p.stintMinLeft} min</b>`);
     }
-    if (known) {
-      if (q === 'good' && p.strategic > 0 && lateEnough && pool >= 70)
-        return r('💎', '#c084fc', `Kart bueno (${p.stintPct}% stint) + pool excelente (${P}) + parada extra → <b>Considerar parada anticipada para asegurar stint y medio con kart top</b>`);
-      if (q === 'good' && p.strategic > 0 && lateEnough && pool >= 40)
-        return r('🤔', '#60a5fa', `Kart bueno (${p.stintPct}% stint) + pool favorable (${P}) → <b>Valorar parada anticipada</b>`);
-      if (q === 'bad' && free && pool >= 25)
-        return r('🎯', 'var(--state-ok)', `Kart malo + pool ${P} → <b>Oportunidad de caza</b>`);
-      if (q === 'bad' && free && pool < 25 && p.bestFutureProb >= 25)
-        return r('⏳', 'var(--state-warn)', `Kart malo + pool bajo (${P}) pero sube a ${p.bestFutureProb}% en ${p.bestFutureMin} → <b>Espera ${p.bestFutureMin}</b>`);
-      if (q === 'bad' && free && pool < 25)
-        return r('⏳', 'var(--state-warn)', `Kart malo + pool bajo (${P}) → <b>Espera mejor momento</b>`);
+    if (q === 'bad') {
+      if (unknownStops)
+        return r('📊', 'var(--state-warn)', `Kart malo · <b>Sin reloj de carrera</b> — no se sabe si te sobra alguna parada para cambiar de kart`);
+      if (free) {
+        const n = p.strategic > 0 ? `te sobra${p.strategic > 1 ? 'n' : ''} ${p.strategic} parada${p.strategic > 1 ? 's' : ''}` : 'paradas libres';
+        return r('🎯', 'var(--state-ok)', `Kart malo + ${n} → <b>Recházalo: entra a cambiar</b> · el kart que te toque es un sorteo, pero de media va 0,3 s por vuelta más rápido`);
+      }
+      return r('😤', 'var(--state-alert)', `Kart malo + sin paradas de sobra → <b>Apura el stint, no puedes cambiarlo</b>`);
     }
-    if (q === 'bad' && unknownStops)
-      return r('📊', 'var(--state-warn)', `Kart malo · <b>Sin reloj de carrera</b> — no se sabe si te sobra alguna parada para cambiar de kart`);
-    if (q === 'bad' && p.strategic === 0 && p.totalStops > 0)
-      return r('😤', 'var(--state-alert)', `Kart malo + sin paradas extra → <b>Apura stint, no puedes cazar</b>`);
-    // Sin datos de box el cambio es un sorteo, pero con un kart malo el sorteo
-    // sale a cuenta: en la 26H Alcanede el kart siguiente rodó de media 0,30 s
-    // mejor (77 de 98 rechazos) y la parada de sobra se hace igual.
-    if (q === 'bad' && free && !known) {
-      const n = p.strategic > 0 ? `te sobra${p.strategic > 1 ? 'n' : ''} ${p.strategic} parada${p.strategic > 1 ? 's' : ''}` : 'paradas libres';
-      return r('🎯', 'var(--state-ok)', `Kart malo + ${n} → <b>Recházalo: entra a cambiar</b> · sin datos de box es un sorteo, pero de media sales ganando`);
-    }
-    if (q === 'bad' && !known)
-      return r('📊', 'var(--state-alert)', `Kart malo · <b>Sin datos de box</b> — no se puede valorar un cambio de kart`);
-    if (known && q === 'good' && p.worstFutureProb < pool - 10)
-      return r('🏎', 'var(--state-ok)', `Kart bueno → <b>Apura stint máximo</b> (pool empeora en ${p.worstFutureMin})`);
     if (q === 'good')
-      return r('🏎', 'var(--state-ok)', `Kart bueno → <b>Apura stint máximo, exprímelo</b>`);
-    if (known && q === 'neutral' && pool >= 40)
-      return r('🤔', '#60a5fa', `Kart neutro + pool favorable (${P}) → <b>Valorar parada táctica</b>`);
-    if (known && q === 'neutral' && pool < 25 && p.bestFutureProb >= 40)
-      return r('⏳', '#60a5fa', `Kart neutro + pool sube a ${p.bestFutureProb}% en ${p.bestFutureMin} → <b>Espera y valora</b>`);
-    const box = known ? `Pool ${P}` : 'Sin datos de box';
-    if (q === 'bad') return r('📊', 'var(--state-alert)', `Kart malo · ${box}`);
-    if (q === 'neutral') return r('📊', 'var(--state-warn)', `Kart neutro · ${box}`);
-    return r('📊', '#9ca3af', `${box} · Kart ${q || 'sin info'}`);
+      return r('🏎', 'var(--state-ok)', `Kart bueno → <b>Exprímelo, apura el stint máximo</b>`);
+    if (q === 'neutral')
+      return r('📊', 'var(--state-warn)', `Kart normal → <b>Sigue</b> · cambiarlo sería un sorteo sin ventaja`);
+    return r('📊', '#9ca3af', `Tu kart aún no tiene vueltas suficientes para valorarlo`);
   }
 
   // ── Cola del box con pesos ──────────────────────────────────────────────
@@ -820,6 +792,6 @@
   }
 
   return { raceRemainingMs, rejectedStint, stopPlan, pushCheck, committedCount, nextKartLine, boxCardVM, qualityEmoji, stintBest, boxLayout, moveInQueue,
-    gridDims, gridCreate, gridEvent, gridRetopo, gridOnPitEvent, gridResolve, gridReset, gridAccess, gridForecast, gridPresence, slotVM, resolvePending, makeReserve, queueDrift, resetQueue, boxOnPitEvent, isMine, raceAnchor, rivalStintStart, trackRivalPitOut, poolLabel, tacticalAdvice,
+    gridDims, gridCreate, gridEvent, gridRetopo, gridOnPitEvent, gridResolve, gridReset, gridAccess, gridForecast, gridPresence, slotVM, resolvePending, makeReserve, queueDrift, resetQueue, boxOnPitEvent, isMine, raceAnchor, rivalStintStart, trackRivalPitOut, tacticalAdvice,
     weight, accessibleZone, rowsByWeight, applyPitOut, accessProb, forecast, stopsNeeded };
 });

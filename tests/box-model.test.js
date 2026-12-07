@@ -13,43 +13,63 @@ function test(name, fn) {
 
 const MIN = 60 * 1000;
 
-// ── #1 Recomendación táctica sin datos de box ─────────────────────────────
+// ── #1 Recomendación táctica ──────────────────────────────────────────────
+// Decide solo con mi kart, el stint mínimo y las paradas de sobra. El % del box
+// ya no entra (la cola acierta como el azar en 6 carreras reales).
 console.log('\n▸ Recomendación táctica\n');
 
 const baseTactic = {
   canPit: true, stintMinLeft: 0, myQuality: 'bad', strategic: 1, totalStops: 5,
-  stintPct: 50, raceRemMin: 120, stintMaxMin: 40, probAcceso: 30,
-  bestFutureProb: 30, bestFutureMin: '', worstFutureProb: 30, worstFutureMin: '',
+  stintPct: 50, raceRemMin: 120, stintMaxMin: 40,
 };
 
-test('kart malo + pool 30% + paradas libres → oportunidad de caza', () => {
-  const a = M.tacticalAdvice(baseTactic);
-  ok(a.html.includes('Oportunidad de caza'), a.html);
-});
-
-test('sin datos de box (probAcceso null) nunca muestra un porcentaje negativo', () => {
-  const a = M.tacticalAdvice({ ...baseTactic, probAcceso: null, bestFutureProb: 0, worstFutureProb: 0 });
-  ok(!a.html.includes('-1'), a.html);
-  ok(!/\d+%/.test(a.html), 'no debe citar % de pool: ' + a.html);
-  ok(/sin datos de box/i.test(a.html), a.html);
-});
-
-test('sin datos de box: no recomienda caza ni espera basada en el pool', () => {
-  const a = M.tacticalAdvice({ ...baseTactic, probAcceso: null, bestFutureProb: 0, worstFutureProb: 0 });
-  ok(!a.html.includes('caza') && !a.html.includes('Espera'), a.html);
-});
-
-test('sin datos de box + kart malo + paradas de sobra → recházalo (sorteo, de media sales ganando)', () => {
+test('kart malo + paradas de sobra → recházalo, diga lo que diga el % del box', () => {
   // 26H Alcanede: con kart malo, el siguiente kart al azar rodó 0,30 s mejor (77/98)
-  const a = M.tacticalAdvice({ ...baseTactic, strategic: 3, probAcceso: null, bestFutureProb: 0, worstFutureProb: 0 });
-  ok(/Recházalo/.test(a.html), a.html);
-  ok(a.html.includes('3 paradas'), a.html);
-  strictEqual(a.color, 'var(--state-ok)');
+  for (const probAcceso of [null, 0, 10, 24, 30, 80]) {
+    const a = M.tacticalAdvice({ ...baseTactic, strategic: 3, probAcceso, bestFutureProb: 90, bestFutureMin: '~5 min' });
+    ok(/Recházalo/.test(a.html), a.html);
+    ok(a.html.includes('3 paradas'), a.html);
+    ok(!/Espera/.test(a.html), 'no debe mandar esperar: ' + a.html);
+    strictEqual(a.color, 'var(--state-ok)');
+  }
 });
 
-test('sin datos de box + kart malo SIN paradas de sobra → no propone rechazarlo', () => {
-  const a = M.tacticalAdvice({ ...baseTactic, strategic: 0, probAcceso: null, bestFutureProb: 0, worstFutureProb: 0 });
+test('la recomendación nunca cita un % de pool', () => {
+  for (const myQuality of ['good', 'neutral', 'bad', null])
+    for (const strategic of [null, 0, 2]) {
+      const a = M.tacticalAdvice({ ...baseTactic, myQuality, strategic, probAcceso: 45 });
+      ok(!/\d+%/.test(a.html) && !/pool/i.test(a.html), a.html);
+    }
+});
+
+test('kart malo SIN paradas de sobra → apura el stint, no propone rechazarlo', () => {
+  const a = M.tacticalAdvice({ ...baseTactic, strategic: 0 });
   ok(!/Recházalo/.test(a.html), a.html);
+  ok(/Apura el stint/.test(a.html), a.html);
+});
+
+test('kart malo sin paradas obligatorias configuradas → recházalo (paradas libres)', () => {
+  const a = M.tacticalAdvice({ ...baseTactic, totalStops: 0, strategic: 0 });
+  ok(/Recházalo/.test(a.html) && /paradas libres/.test(a.html), a.html);
+});
+
+test('kart bueno → exprímelo, nunca parada anticipada', () => {
+  for (const probAcceso of [null, 40, 80]) {
+    const a = M.tacticalAdvice({ ...baseTactic, myQuality: 'good', strategic: 3, stintPct: 60, probAcceso });
+    ok(/Exprímelo/.test(a.html), a.html);
+    ok(!/anticipada/.test(a.html), a.html);
+  }
+});
+
+test('kart neutro → sigue, sin proponer parada', () => {
+  const a = M.tacticalAdvice({ ...baseTactic, myQuality: 'neutral', strategic: 3, probAcceso: 80 });
+  ok(/Sigue/.test(a.html), a.html);
+  ok(!/parada táctica|Recházalo/.test(a.html), a.html);
+});
+
+test('kart sin valorar → lo dice en llano', () => {
+  const a = M.tacticalAdvice({ ...baseTactic, myQuality: null });
+  ok(/aún no tiene vueltas/.test(a.html), a.html);
 });
 
 // ── Rechazo de kart por stint corto, con la deuda de paradas ──────────────
@@ -92,11 +112,6 @@ test('rechazo: sin paradas configuradas, sin reloj o sin stint → sin veredicto
   strictEqual(M.rejectedStint({ ...alc, stintMs: 5 * MIN, stopsBefore: 34, remainingMs: 1 * H }), null);
 });
 
-test('sin datos de box con kart bueno → sigue diciendo apurar el stint', () => {
-  const a = M.tacticalAdvice({ ...baseTactic, myQuality: 'good', probAcceso: null, bestFutureProb: 0, worstFutureProb: 0 });
-  ok(a.html.includes('Apura stint'), a.html);
-});
-
 test('stint mínimo sin cumplir manda sobre todo lo demás', () => {
   const a = M.tacticalAdvice({ ...baseTactic, canPit: false, stintMinLeft: 7 });
   ok(a.html.includes('faltan 7 min'), a.html);
@@ -106,19 +121,13 @@ test('los colores de la recomendación son tokens de estado o los acentos no-est
   const PERMITIDOS = ['var(--state-ok)', 'var(--state-warn)', 'var(--state-alert)', '#c084fc', '#60a5fa', '#9ca3af'];
   const casos = [];
   for (const myQuality of ['good', 'neutral', 'bad', null])
-    for (const probAcceso of [null, 0, 20, 30, 45, 80])
-      for (const canPit of [true, false])
-        for (const strategic of [0, 1])
-          casos.push({ ...baseTactic, myQuality, probAcceso, canPit, strategic, bestFutureProb: 50, worstFutureProb: 0 });
+    for (const canPit of [true, false])
+      for (const strategic of [null, 0, 1])
+        casos.push({ ...baseTactic, myQuality, canPit, strategic });
   for (const c of casos) {
     const a = M.tacticalAdvice(c);
     ok(PERMITIDOS.includes(a.color), `color no permitido ${a.color} para ${JSON.stringify(c)}`);
   }
-});
-
-test('el pie de la tarjeta dice "sin datos" en vez de -1%', () => {
-  strictEqual(M.poolLabel(null), 'sin datos');
-  strictEqual(M.poolLabel(45), '45%');
 });
 
 // ── #2 Inicio del stint de los rivales ────────────────────────────────────
@@ -419,7 +428,7 @@ test('raceRemainingMs: cuenta atrás → lo que marca; ascendente con duración 
 
 test('táctica sin reloj (strategic null): con kart malo NO recomienda cazar', () => {
   const a = M.tacticalAdvice({ ...baseTactic, strategic: null, raceRemMin: null });
-  ok(!a.html.includes('caza'), a.html);
+  ok(!/Recházalo/.test(a.html), a.html);
   ok(/sin reloj/i.test(a.html), a.html);
 });
 

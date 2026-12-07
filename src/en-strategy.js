@@ -4,48 +4,22 @@
 // carrera»: en-race-config.js.)
 function _enRenderStrategy(eq, trackAvg){
   const cfg=window.AppState?.config;
-  const stintMaxMs=(cfg?.stintMax||999)*60*1000;
-  const stintMinMs=(cfg?.stintMin||0)*60*1000;
 
   // (El recuento de calidad de los karts en pit y la leyenda buenos/neutros/
   // malos/sin-info se calculan y pintan ahora en el KPI "Estado de Box",
-  // en-grid.js, junto al % de acceso.)
+  // en-grid.js.)
 
-  // Probabilidad según configuración del box (misma métrica que la Previsión:
-  // EnBoxModel.accessProb). Batería = sorteo entre TODOS; columnas = fila 1;
-  // línea = el primero. La cola lleva pesos (ver en-box-model.js).
   const boxPos=EnBox.config.positions||4;
   const boxType=EnBox.config.type||'line';
   const nColsCfg=EnBox.config.columns||2;
-  const acc=_enBoxAccess();
   const fmtN=(x)=>Math.abs(x-Math.round(x))<0.05?String(Math.round(x)):x.toFixed(1);
   const qTotalW=EnBox.queue.reduce((a,k)=>a+EnBoxModel.weight(k),0);
   const queueEstimated=EnBox.queue.some(k=>EnBoxModel.weight(k)<0.999);
 
-  // La Fila 1 ("Probabilidad de kart bueno") se movió al KPI de cabecera
-  // "Estado de Box" (ver en-grid.js). Aquí solo conservamos probAcceso, que la
-  // recomendación táctica sigue usando (poolLabel).
-  const probAcceso=acc.prob; // null = sin datos
-
-  // Ventana de parada de cada rival para la "Previsión de box": la calcula el
-  // motor compartido en-pit-windows.js (el mismo que la pestaña 🌊 Olas, con el
-  // techo por deuda de paradas). La lista de "Karts en pista" por calidad se
-  // trasladó a 🌊 Olas; aquí solo queda lo que consume la previsión (_minLeft/_quality).
-  const remainMsAll=window.ApexClock&&!window.ApexClock.isCountUp()?window.ApexClock.remainingMs():0;
-  const myDorsalCfg=cfg?.myDorsal;
-  const _pwCtx={stintMaxMs, stintMinMs, pitDurationMs:(EnBox.pitDuration||120)*1000, totalStops:EnBox.totalStops||0, remainingMs:remainMsAll, nowMs:Date.now()};
-  const rivalsOnTrack=eq.filter(e=>!e.pit&&!EnBoxModel.isMine(e, myDorsalCfg)).map(e=>{
-    const pitOutTime=_enRivalStintStart(e);
-    const elapsedMs=pitOutTime?(Date.now()-pitOutTime):null;
-    const quality=_enEffectiveQuality(e.dorsal, e, trackAvg);
-    const w=EnPitWindows.computeWindow({dorsal:e.dorsal, name:e.name, quality, standsCount:_enRivalStops(e), elapsedMs}, _pwCtx);
-    return {...e, _quality:quality, _minLeft:w.minLeft};
-  });
+  // (La «Previsión de box» y su % de kart bueno por minuto se retiraron el
+  // 2026-12-07: la cola del box acierta como el azar en 6 carreras reales.)
 
   let html='';
-
-  // NOTA: la antigua Fila 1 ("Probabilidad de kart bueno" a ancho completo) se
-  // trasladó al KPI de cabecera "Estado de Box" (en-grid.js). Aquí ya no se pinta.
 
   // ═══ ROW 2: Cola del box + Movimientos (la lista de karts en pista se movió a 🌊 Olas) ═══
   html+=`<div style="margin-bottom:10px">`;
@@ -183,69 +157,6 @@ function _enRenderStrategy(eq, trackAvg){
 
   html+=`</div>`; // cierra columna derecha
   html+=`</div>`; // cierra row 2
-  html+=`<div class="en-strat-card">
-    <div class="en-strat-title">Previsión de box</div>`;
-
-  // Previsión: rivales que van a parar en ≤10 min (como tarde: techo de stint
-  // limitado por su deuda de paradas, el mismo que "Karts en pista"), en orden.
-  const predictions=rivalsOnTrack
-    .filter(e=>e._minLeft!==null&&e._minLeft<=10)
-    .map(e=>({dorsal:e.dorsal, name:e.name, quality:e._quality||'unknown', minLeft:e._minLeft}));
-  const fc=EnBoxModel.gridForecast(_enBoxGrid(), predictions);
-  const probNow=fc.now;
-  const pStr=(p)=>p===null?'—':p+'%';
-  const qWord=(q)=>({good:'bueno',bad:'malo',neutral:'neutro'})[q]||'sin info';
-
-  if(predictions.length===0){
-    html+=`<div style="font-size:13.5px;color:var(--text-3);font-family:sans-serif;padding:8px 0">Sin previsión de paradas próximas</div>`;
-  } else {
-    const timeline=[{min:'Ahora', prob:probNow, event:boxType==='line'?'Primero de la cola ahora':'Estado actual', color:'#9ca3af'}];
-    fc.steps.forEach(p=>{
-      const delta=(p.prob!==null&&probNow!==null)?p.prob-probNow:undefined;
-      const evColor=p.quality==='good'?'var(--state-ok)':p.quality==='bad'?'var(--state-alert)':p.quality==='neutral'?'var(--state-warn)':'#555';
-      timeline.push({
-        min:`~${p.minLeft} min`, prob:p.prob,
-        event:`${_esc(p.name)} (${qWord(p.quality)})`,
-        dorsal:p.dorsal, delta, arrow:delta>0?'↑':delta<0?'↓':'→', evColor,
-      });
-    });
-
-    timeline.forEach((t,i)=>{
-      const isNow=i===0;
-      const probCol=t.prob===null?'#555':t.prob>=50?'var(--state-ok)':t.prob>=25?'var(--state-warn)':'var(--state-alert)';
-      html+=`<div style="display:flex;align-items:center;gap:10px;padding:5px 0;${!isNow?'border-top:0.5px solid #111':''}">
-        <span style="font-size:11.5px;color:var(--text-2);font-family:sans-serif;width:55px;flex-shrink:0">${t.min}</span>
-        <span style="font-size:18px;font-weight:600;color:${probCol};font-family:monospace;width:50px">${pStr(t.prob)}</span>
-        <div style="flex:1">
-          <span style="font-size:13.5px;color:${t.evColor||'#555'};font-family:sans-serif">${t.event}</span>
-        </div>
-        ${t.delta!==undefined&&!isNow&&t.delta!==0?`<span style="font-size:13.5px;color:${t.delta>0?'var(--state-ok)':'var(--state-alert)'};font-family:monospace;font-weight:600">${t.arrow}${Math.abs(t.delta)}%</span>`:''}
-      </div>`;
-    });
-    html+=`<div style="font-size:11px;color:var(--text-2);font-family:sans-serif;margin-top:4px">Minutos = como tarde (stint máximo limitado por su deuda de paradas). % = probabilidad de kart bueno si sales justo después.</div>`;
-  }
-
-  // Mejor / peor momento futuro (para la previsión y la recomendación)
-  let bestFutureProb=probNow===null?0:probNow, bestFutureMin='';
-  let worstFutureProb=probNow===null?0:probNow, worstFutureMin='';
-  fc.steps.forEach(p=>{
-    if(p.prob===null)return;
-    if(p.prob>bestFutureProb){bestFutureProb=p.prob; bestFutureMin=`~${p.minLeft} min`;}
-    if(p.prob<worstFutureProb){worstFutureProb=p.prob; worstFutureMin=`~${p.minLeft} min`;}
-  });
-  if(predictions.length&&probNow!==null){
-    if(bestFutureMin&&bestFutureProb>probNow+5){
-      html+=`<div style="margin-top:8px;padding:8px 12px;border-radius:6px;background:#22c55e11;border:0.5px solid #22c55e33">
-        <span style="font-size:13.5px;color:var(--state-ok);font-family:sans-serif">💡 Espera ${bestFutureMin} → probabilidad sube a <b>${bestFutureProb}%</b></span>
-      </div>`;
-    } else if(worstFutureMin&&worstFutureProb<probNow-5){
-      html+=`<div style="margin-top:8px;padding:8px 12px;border-radius:6px;background:#ef444411;border:0.5px solid #ef444433">
-        <span style="font-size:13.5px;color:var(--state-alert);font-family:sans-serif">⚠ Pool empeora en ${worstFutureMin} — considerar parar antes</span>
-      </div>`;
-    }
-  }
-  html+=`</div>`;
-
   // ── Recomendación táctica ─────────────────────────────────
   {
     const cfg2=window.AppState?.config;
@@ -282,8 +193,7 @@ function _enRenderStrategy(eq, trackAvg){
 
     const {icon:tacticIcon, color:tacticColor, html:tacticHtml}=EnBoxModel.tacticalAdvice({
       canPit, stintMinLeft, myQuality, strategic, totalStops:EnBox.totalStops,
-      stintPct, raceRemMin, stintMaxMin:stintMaxMin2, probAcceso,
-      bestFutureProb, bestFutureMin, worstFutureProb, worstFutureMin,
+      stintPct, raceRemMin, stintMaxMin:stintMaxMin2,
     });
 
     html+=`<div class="en-strat-card">
@@ -291,7 +201,7 @@ function _enRenderStrategy(eq, trackAvg){
       <div style="padding:8px 12px;border-radius:6px;background:color-mix(in srgb, ${tacticColor} 6.67%, transparent);border:0.5px solid color-mix(in srgb, ${tacticColor} 20%, transparent)">
         <span style="font-size:13.5px;color:${tacticColor};font-family:sans-serif">${tacticIcon} ${tacticHtml}</span>
       </div>
-      <div style="font-size:11.5px;color:var(--text-2);margin-top:6px;font-family:sans-serif">${EnBox.totalStops>0?'Paradas: '+stopsDone+'/'+EnBox.totalStops+' · Estratégicas: '+(strategic==null?'— (sin reloj)':strategic)+' · ':''} Pool: ${EnBoxModel.poolLabel(probAcceso)} · Mi kart: ${myQuality||'sin info'}</div>
+      <div style="font-size:11.5px;color:var(--text-2);margin-top:6px;font-family:sans-serif">${EnBox.totalStops>0?'Paradas: '+stopsDone+'/'+EnBox.totalStops+' · Estratégicas: '+(strategic==null?'— (sin reloj)':strategic)+' · ':''} Mi kart: ${myQuality||'sin info'}</div>
     </div>`;
   }
 
@@ -304,7 +214,7 @@ function _enRenderStrategy(eq, trackAvg){
   return html;
 }
 
-// Paradas de un rival para la deuda de paradas (Olas, Previsión de box). La columna
+// Paradas de un rival para la deuda de paradas (Olas). La columna
 // oficial de Apex manda; sin ella se usan las que contó la app, pero SOLO si la app
 // lo ha visto todo (historial completo del logger, o conectada antes de que nadie
 // rodara): conectando tarde el conteo se queda corto y el techo saldría falsamente

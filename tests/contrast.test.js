@@ -816,8 +816,8 @@ const VALORES_BALDOSA_ESPERADOS = [
   // ("—"/esperando salida). --text-3 ya cumple 4.5:1 sobre las superficies del
   // panel (grupo de tests de --text-3 más arriba).
   'var(--text-3)',
-  // "Estado de Box" (a83e4ca): gris de dato cuando el acceso es <30% pero no
-  // hay nadie en pit (no es una alarma). Pasa 4.5:1 en los dos modos.
+  // "Estado de Box": gris de dato cuando hay karts en pit pero ninguno bueno
+  // (no es una alarma). Pasa 4.5:1 en los dos modos.
   // (Su "sin datos" era #555 a 2,3:1 y ahora va por var(--text-3).)
   '#9ca3af',
 ];
@@ -963,8 +963,9 @@ test('la cabecera mate es más oscura que la baldosa que sostiene (no hay doble 
 const FICHEROS_TARJETA = { 'en-strategy.js': 'en-strat-card', 'en-team.js': 'en-team-card' };
 // en-strategy.js: 7 → 4. Salieron la Fila 1 (a83e4ca, pasó al KPI "Estado de
 // Box"), "Movimientos recientes"/diagrama del box (68f4746, fundidos en las
-// tarjetas del Tablero de Box) y "Karts en pista" (d491a94, pasó a 🌊 Olas).
-const TARJETAS_ESPERADAS = { 'en-strategy.js': 3, 'en-team.js': 4 }; // sin las filas de config: viven en «Configuración de carrera»
+// tarjetas del Tablero de Box), "Karts en pista" (d491a94, pasó a 🌊 Olas) y
+// la "Previsión de box" (2026-12-07, la cola del box acierta como el azar).
+const TARJETAS_ESPERADAS = { 'en-strategy.js': 2, 'en-team.js': 4 }; // sin las filas de config: viven en «Configuración de carrera»
 const INTERPOLACIONES_OPACAS_TARJETA = {
   // kc.text: el color del dorsal, que sale de _enKartColor (otro fichero).
   // tacticColor: sale de EnBoxModel.tacticalAdvice (src/en-box-model.js); sus
