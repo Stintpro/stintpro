@@ -2,6 +2,9 @@
 // ── Endurance Dashboard v1.0 ─────────────────────────────────────────────────
 // Basado en Sprint + funciones específicas de endurance
 
+// Regla de calidad de kart compartida con el logger (kart-quality.js)
+const _KQ=typeof KartQuality!=='undefined'?KartQuality:require('./kart-quality.js');
+
 // ── Estado de sesión (se resetea entre carreras) ──────────────────────────
 const EnSession = {
   data:             { equipos:[], leaderLap:0 }, // datos en vivo del conector
@@ -299,10 +302,7 @@ function _enStintLaps(myKart){
 // menos de 3, se usan todas — un kart que va todo el stint en tren no se queda
 // sin calidad. Sin motor cargado (tests, sprint) devuelve las vueltas intactas.
 function _enTrafficFilter(dorsal, laps){
-  const T=typeof EnTraffic!=='undefined'?EnTraffic:null;
-  if(!T||!laps||!laps.length)return laps;
-  const kept=laps.filter(t=>!T.isTraffic(dorsal,t));
-  return kept.length>=3?kept:laps;
+  return _KQ.trafficFilter(typeof EnTraffic!=='undefined'?EnTraffic:null, dorsal, laps);
 }
 
 // Segundos con coma decimal (0,4) y regalo con signo tipográfico (−0,21).
@@ -339,21 +339,14 @@ function _enTrafficGiftLine(){
 
 // ── Media de pista en vivo (usando últimas vueltas de todos) ──────────────
 function _enTrackAvgLive(eq){
-  const laps=[];
-  eq.forEach(e=>{
-    // Excluir: en pit, saliendo de pit, vueltas >180s, dorsales excluidos
-    // manualmente, y karts cuya categoría esté excluida en bloque. Un kart sin
-    // categoría nunca cae por esta última vía (solo por dorsal).
-    const m5=_enAvg5(_enTrafficFilter(e.dorsal, e.lapHistory));
-    const catExcluded=e.category&&EnUi.excludedCategories[e.category];
-    if(m5&&m5<180&&!e.pit&&e.pitState!=='out'&&!EnUi.excludedFromAvg[e.dorsal]&&!catExcluded)laps.push(m5);
+  // Media recortada al 10 % de la M5v sin tráfico (kart-quality.js). Excluir
+  // además: dorsales excluidos a mano y karts cuya categoría esté excluida en
+  // bloque (un kart sin categoría nunca cae por esta última vía).
+  const result=_KQ.trackAvg(eq,{
+    lapsOf:e=>_enTrafficFilter(e.dorsal, e.lapHistory),
+    skip:e=>!!EnUi.excludedFromAvg[e.dorsal]||!!(e.category&&EnUi.excludedCategories[e.category]),
   });
-  if(laps.length<2)return null;
-  laps.sort((a,b)=>a-b);
-  // Media recortada al 10%: descarta el 10% más rápido y el 10% más lento
-  const cut=Math.max(1,Math.round(laps.length*0.1));
-  const trimmed=laps.length>=3?laps.slice(cut, laps.length-cut):laps;
-  const result=trimmed.reduce((a,b)=>a+b,0)/trimmed.length;
+  if(result==null)return null;
   EnSession.lastTrackAvg=result;
   return result;
 }
@@ -436,7 +429,6 @@ function _enToggleQuality(dorsal, ev){
 // stintStartIdx siga al kart físico. Sin esto, al volver de un override a
 // 'auto' se evaluarían vueltas del kart anterior como si fueran del actual (B4).
 // Devuelve el objeto de estado del dorsal (nunca null si e.lapHistory existe).
-const _KQ=typeof KartQuality!=='undefined'?KartQuality:require('./kart-quality.js');
 const _EN_LAP_CAP=1500; // tope de lapHistory (apex-protocol.js / _enMergeLapHistory)
 function _enTrackKartStint(e){
   if(!e||!e.lapHistory)return null;

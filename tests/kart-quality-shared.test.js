@@ -17,9 +17,19 @@ function test(name, fn) {
   catch (e) { console.log(`  ✗ ${name} → ${e.message}`); failed++; }
 }
 
-test('las dos copias son el mismo fichero', () => {
-  strictEqual(fs.readFileSync(FILES.app, 'utf8'), fs.readFileSync(FILES.logger, 'utf8'),
-    'src/kart-quality.js y stintpro-logger/kart-quality.js difieren: copia una en la otra');
+// El logger calcula la calidad con estos tres módulos de la app, copiados tal cual
+for (const f of ['kart-quality.js', 'en-traffic.js', 'en-quality-history.js']) {
+  test(`${f}: la copia del logger es el mismo fichero`, () => {
+    strictEqual(fs.readFileSync(path.join(ROOT, 'src', f), 'utf8'), fs.readFileSync(path.join(ROOT, 'stintpro-logger', f), 'utf8'),
+      `src/${f} y stintpro-logger/${f} difieren: copia una en la otra`);
+  });
+}
+
+test('canonName da lo mismo que _enCanonName del panel', () => {
+  global.window = global.window || {};
+  const { _enCanonName } = require(path.join(ROOT, 'src', 'en-state.js'));
+  for (const n of ['José  Pérez', ' ana ', 'ÑANDÚ  r.', '', null, 'Müller-Lüdenscheidt'])
+    strictEqual(COPIES.app.canonName(n), _enCanonName(n));
 });
 
 // Una carrera inventada: 3 stints del mismo piloto (dos de norma a +0,3 s de la

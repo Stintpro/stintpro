@@ -413,6 +413,14 @@ app.get('/api/pits/:sessionId', readAuth, (req, res) => {
   res.json(db.getPitEventsBySession(id));
 });
 
+// Calidad de kart por stint de una sesión (quality-monitor.js): primer color a
+// las 5 vueltas limpias y color final de cada stint cerrado.
+app.get('/api/kart-quality/:sessionId', readAuth, (req, res) => {
+  const id = parseInt(req.params.sessionId);
+  if (isNaN(id) || String(id) !== req.params.sessionId) return res.status(400).json({ error: 'id inválido' });
+  res.json(db.getQualityStintsBySession(id));
+});
+
 // Relevos de piloto de una sesión (tiempo oficial [h:mm] de Apex en las
 // resistencias por equipos): quién se bajó, quién se subió y sus minutos.
 app.get('/api/drivers/:sessionId', readAuth, (req, res) => {

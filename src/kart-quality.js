@@ -65,6 +65,48 @@
     return clean.filter(t => t >= med * 0.7 && t <= med + 2);
   }
 
+  // Media de las 5 últimas vueltas limpias (igual que _enAvg5 de analysis.js)
+  function avg5(hist) {
+    if (!hist || hist.length < 2) return null;
+    const last5 = cleanLaps(hist).slice(-5);
+    if (last5.length < 2) return null;
+    return last5.reduce((a, b) => a + b, 0) / last5.length;
+  }
+
+  // Vueltas sin las marcadas como tráfico (tren/bloqueo, ver en-traffic.js). Si
+  // quitarlas deja menos de 3, se usan todas (red de seguridad).
+  function trafficFilter(traffic, dorsal, laps) {
+    if (!traffic || !laps || !laps.length) return laps;
+    const kept = laps.filter(t => !traffic.isTraffic(dorsal, t));
+    return kept.length >= 3 ? kept : laps;
+  }
+
+  // Media de pista: media recortada al 10 % de la M5v de cada kart en pista.
+  // Fuera: en boxes, saliendo de boxes, M5v ≥ 180 s y lo que diga opts.skip(e)
+  // (exclusiones manuales del panel). opts.lapsOf(e) = vueltas a usar (p.ej.
+  // sin tráfico); por defecto e.lapHistory. opts.avg5Of(e) sustituye a
+  // avg5(lapsOf(e)) para quien guarde la M5v de cada kart (el logger: solo
+  // cambia la del kart que cruza meta). null con menos de 2 karts.
+  function trackAvg(equipos, opts) {
+    const o = opts || {}, lapsOf = o.lapsOf || (e => e.lapHistory), skip = o.skip || (() => false);
+    const m5Of = o.avg5Of || (e => avg5(lapsOf(e)));
+    const laps = [];
+    (equipos || []).forEach(e => {
+      const m5 = m5Of(e);
+      if (m5 && m5 < 180 && !e.pit && e.pitState !== 'out' && !skip(e)) laps.push(m5);
+    });
+    if (laps.length < 2) return null;
+    laps.sort((a, b) => a - b);
+    const cut = Math.max(1, Math.round(laps.length * 0.1));
+    const trimmed = laps.length >= 3 ? laps.slice(cut, laps.length - cut) : laps;
+    return trimmed.reduce((a, b) => a + b, 0) / trimmed.length;
+  }
+
+  // Clave canónica de un nombre de piloto (sin acentos, espacios simples, mayúsculas)
+  function canonName(n) {
+    return String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
+  }
+
   function newState() { return { quality: null, badCount: 0, stintStartIdx: 0 }; }
 
   // Sigue el kart físico del dorsal: pit in (apunta la norma del stint que
@@ -215,5 +257,5 @@
   }
 
   return { WARMUP, NORM_MIN_LAPS, NORM_MIN_STINTS, NORM_THR, GOOD_THR, TRACK_THR, MIN_CLEAN, LEAN_THR, GOOD_GRACE,
-    median, cleanLaps, newState, trackStint, calc, decide, isLean };
+    median, cleanLaps, avg5, trafficFilter, trackAvg, canonName, newState, trackStint, calc, decide, isLean };
 });

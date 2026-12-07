@@ -8,6 +8,7 @@ const db         = require('./db');
 const apexHttpSampler = require('./apex-http-sampler');
 const GapFill    = require('./gap-fill');
 const ApexArchive = require('./apex-archive');
+const { createQualityMonitor } = require('./quality-monitor');
 
 const BROADCAST_INTERVAL_MS   = 200; // throttle live updates a 5 fps
 const APEX_SAMPLE_INTERVAL_MS = 5 * 60 * 1000; // frecuencia del muestreo .P (investigación)
@@ -240,6 +241,12 @@ class CircuitMonitor {
     // Último countdown recibido de Apex ({ms, mode, at}) — para reenviar a subscriptores
     // y reconstruir el reloj en el snapshot al conectar a mitad de sesión.
     this._lastClock = null;
+
+    // Calidad de kart calculada aquí con la regla del panel (quality-monitor.js):
+    // va con cada kart en 'live' (kq) y cada stint cerrado se guarda en la BD.
+    // El panel aún NO la usa (fase 2): sirve para comparar con lo que calcula él.
+    this._quality = createQualityMonitor({ onStintEnd: (r) => this._onQualityStint(r) });
+    this._qualityErr = 0;
 
     // Vueltas desde la última salida de box, por dorsal (para el móvil del piloto)
     this._stintLaps = new Map();
@@ -662,6 +669,12 @@ class CircuitMonitor {
     this._trackStintLap(dorsal, lapMs, category, isPitLap);
   }
 
+  _onQualityStint(r) {
+    if (!this.recording || !this.sessionId) return;
+    try { db.insertQualityStint(this.sessionId, r); }
+    catch (e) { if (this._qualityErr++ < 5) console.error(`[${this.slug}] Calidad: no se pudo guardar el stint:`, e.message); }
+  }
+
   _trackStintLap(dorsal, lapMs, category, isPitLap) {
     const sd = String(dorsal);
     this._stintLaps.set(sd, (this._stintLaps.get(sd) || 0) + 1);
@@ -701,6 +714,11 @@ class CircuitMonitor {
     if (this._saveTimer) clearInterval(this._saveTimer);
     this._saveTimer = setInterval(() => this._saveSnapshot(), 10000);
     console.log(`[${this.slug}] Reanudada sesión #${cand.id} tras reinicio (${this._lapCount} vueltas ya grabadas)`);
+    // Normas de calidad de los stints ya grabados (si no, todo empezaría sin norma)
+    try {
+      const n = this._quality.seed(db.getLapsBySession(cand.id), db.getPitEventsBySession(cand.id), Date.now());
+      if (n) console.log(`[${this.slug}] Calidad: ${n} stints grabados como norma`);
+    } catch (e) { console.error(`[${this.slug}] Calidad: no se pudieron cargar las normas:`, e.message); }
     // Lo que rodó mientras el logger estaba caído: se recupera de Apex.
     this._scheduleGapFill({ from: cand.last_lap_at || (snap && snap.timestamp) || cand.started_at, to: Date.now() });
     return true;
@@ -950,6 +968,10 @@ class CircuitMonitor {
   }
 
   _onState(state) {
+    // Calidad de kart: con CADA estado (no solo los que se emiten), para que el
+    // filtro de tráfico vea todos los pases. Un fallo aquí nunca para el logger.
+    try { this._quality.update(state.equipos); }
+    catch (e) { if (this._qualityErr++ < 5) console.error(`[${this.slug}] Calidad de kart:`, e.message); }
     // Throttle broadcast
     const now = Date.now();
     if (now - this._lastBroadcast < BROADCAST_INTERVAL_MS) return;
@@ -965,6 +987,7 @@ class CircuitMonitor {
         ...e,
         lapHistoryTotal: e.lapTotal ?? (e.lapHistory || []).length,
         lapHistory: (e.lapHistory || []).slice(-10),
+        kq: this._quality.of(e.dorsal),
       })),
     };
     this._broadcast({ type: 'live', data: liveData });
@@ -1058,6 +1081,7 @@ class CircuitMonitor {
     // la sesión nueva (primer grid/vueltas) → un ancla reciente se conserva;
     // una vieja (carrera anterior acabada sin bandera) se descarta.
     this._raceTracker.onNewSession();
+    this._quality.reset();
     if (this._saveTimer) { clearInterval(this._saveTimer); this._saveTimer = null; }
     // Aviso a la app: reinicia su estado derivado (stints, paradas, cola) en vez
     // de arrastrar el de la sesión anterior. Lleva el ancla de salida vigente.
@@ -1210,7 +1234,7 @@ class CircuitMonitor {
     // Contador de vueltas en memoria del parser — fijado ANTES del enriquecido
     // desde BD (que puede alargar lapHistory): los updates live diffean contra
     // este mismo contador, así el primer merge tras el snapshot cuadra.
-    state.equipos.forEach(e => { e.lapHistoryTotal = e.lapTotal ?? (e.lapHistory || []).length; });
+    state.equipos.forEach(e => { e.lapHistoryTotal = e.lapTotal ?? (e.lapHistory || []).length; e.kq = this._quality.of(e.dorsal); });
 
     // Enriquecer lapHistory desde BD — más completo que el estado en memoria
     // (cubre reinicios del servidor o reconexiones a Apex mid-sesión)

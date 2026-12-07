@@ -153,6 +153,29 @@ async function init() {
       timestamp    INTEGER,
       FOREIGN KEY (session_id) REFERENCES sessions(id)
     );
+    -- Calidad de kart por stint, calculada en el logger (quality-monitor.js) con
+    -- la misma regla que el panel. Una fila por stint cerrado (pit in): primer
+    -- color (a las 5 vueltas limpias) y color final, con su Δ frente a la norma
+    -- (own; sin norma, Δ frente a la pista) y el modo (driver/norm/track).
+    CREATE TABLE IF NOT EXISTS kart_quality_stints (
+      id           INTEGER PRIMARY KEY AUTOINCREMENT,
+      session_id   INTEGER NOT NULL,
+      dorsal       TEXT,
+      driver       TEXT,
+      started_at   INTEGER,
+      ended_at     INTEGER,
+      first_q      TEXT,
+      first_own    REAL,
+      first_mode   TEXT,
+      final_q      TEXT,
+      final_own    REAL,
+      mode         TEXT,
+      n_clean      INTEGER,
+      d_norm       REAL,
+      track_avg    REAL,
+      FOREIGN KEY (session_id) REFERENCES sessions(id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_kq_session ON kart_quality_stints(session_id);
     CREATE INDEX IF NOT EXISTS idx_laps_session ON laps(session_id);
     CREATE INDEX IF NOT EXISTS idx_driver_changes_session ON driver_changes(session_id);
     CREATE INDEX IF NOT EXISTS idx_pit_session  ON pit_events(session_id);
@@ -213,6 +236,7 @@ function deleteSession(sessionId) {
     'DELETE FROM laps       WHERE session_id=?',
     'DELETE FROM pit_events WHERE session_id=?',
     'DELETE FROM driver_changes WHERE session_id=?',
+    'DELETE FROM kart_quality_stints WHERE session_id=?',
     'DELETE FROM snapshots  WHERE session_id=?',
     'DELETE FROM sessions   WHERE id=?',
   ]) { db.prepare(sql).run(sessionId); }
@@ -259,6 +283,24 @@ function insertPitEvent(sessionId, dorsal, eventType, standsCount, timestamp, du
 function getPitEventsBySession(sessionId) {
   return db.prepare(
     'SELECT dorsal,event_type,stands_count,timestamp,duration_ms FROM pit_events WHERE session_id=? ORDER BY timestamp ASC'
+  ).all(sessionId);
+}
+
+// ── Calidad de kart por stint (quality-monitor.js) ───────────────────────
+
+function insertQualityStint(sessionId, r) {
+  db.prepare(
+    `INSERT INTO kart_quality_stints (session_id,dorsal,driver,started_at,ended_at,first_q,first_own,first_mode,
+       final_q,final_own,mode,n_clean,d_norm,track_avg) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
+  ).run(sessionId, r.dorsal ?? null, r.driver || null, r.startedAt ?? null, r.endedAt ?? null,
+        r.firstQ || null, r.firstOwn ?? null, r.firstMode || null, r.finalQ || null, r.finalOwn ?? null,
+        r.mode || null, r.nClean ?? null, r.dNorm ?? null, r.trackAvg ?? null);
+}
+
+function getQualityStintsBySession(sessionId) {
+  return db.prepare(
+    `SELECT dorsal,driver,started_at,ended_at,first_q,first_own,first_mode,final_q,final_own,mode,n_clean,d_norm,track_avg
+       FROM kart_quality_stints WHERE session_id=? ORDER BY ended_at ASC`
   ).all(sessionId);
 }
 
@@ -397,6 +439,7 @@ module.exports = {
   insertLap, getLapsBySession, repairLapIdentity,
   insertPitEvent, getPitEventsBySession,
   insertDriverChange, getDriverChangesBySession,
+  insertQualityStint, getQualityStintsBySession,
   saveSnapshot, getSnapshot,
   getAllSessions, getCircuitSessions, getBestLapsByCircuit, getPilotSessionsByCircuit,
   deletePilotFromCircuit, mergePilotsInCircuit, getTotalLapsByCircuit, searchPilotsGlobal,
