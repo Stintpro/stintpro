@@ -94,9 +94,9 @@
   //               se usa hoy: columna Clase PRO-AM vía colMap.class + isValidCategory.)
   //   br*/cr*     tablas laterales de competición: br = mejores por sector,
   //               cr = clasificación acumulada del campeonato. No es resistencia.
-  //   s1/s2/s3    tiempos por sector. SÍ se parsean abajo y viajan en el
-  //               snapshot, pero ningún consumidor los usa hoy (decisión
-  //               tomada 2026-07-20: no se muestran en la app).
+  //   s1/s2/s3    tiempos por sector. Se parsean, viajan en el snapshot y,
+  //               desde 2026-12-07, onLap los pasa con cada vuelta (9º argumento)
+  //               para que el logger los guarde. La app no los muestra.
 
   // ── Mensajes de dirección de carrera (línea msg|) ──────────────────────────
   // Formato real: `msg|<subtipo>|<texto>`, con el subtipo vacío o 'msgp'.
@@ -607,9 +607,13 @@
       }
 
       // ── Sectores ──────────────────────────────────────────────────────
-      if (dtype === 's1') { const x = parseFloat(v); if (!isNaN(x) && x > 0 && x < 120) k.s1 = x; return; }
-      if (dtype === 's2') { const x = parseFloat(v); if (!isNaN(x) && x > 0 && x < 120) k.s2 = x; return; }
-      if (dtype === 's3') { const x = parseFloat(v); if (!isNaN(x) && x > 0 && x < 120) k.s3 = x; return; }
+      // Apex vacía S2 y S3 al empezar la vuelta siguiente (celda sin valor): se
+      // borran también aquí, para no colgar a una vuelta los sectores de otra.
+      if (dtype === 's1' || dtype === 's2' || dtype === 's3') {
+        if (v === '') { k[dtype] = undefined; return; }
+        const x = parseFloat(v); if (!isNaN(x) && x > 0 && x < 120) k[dtype] = x;
+        return;
+      }
 
       // ── Nombre vía drteam (algunos circuitos usan tipo 'drteam' en col llp) ──
       if (type === 'drteam') {
@@ -679,7 +683,7 @@
               if (k.lapHistory.length > 1500) { k.lapHistory.shift(); k._lapDropped = (k._lapDropped || 0) + 1; }
               if (!k.bestLap || t < k.bestLap) k.bestLap = t;
               if (callbacks.onLap && k.dorsal)
-                callbacks.onLap(k.dorsal, k._pilotName || k.name, k._pilotName ? (k.teamName || null) : null, Math.round(t * 1000), _lapTotal(k), Date.now(), k.category || null, isPitLap);
+                callbacks.onLap(k.dorsal, k._pilotName || k.name, k._pilotName ? (k.teamName || null) : null, Math.round(t * 1000), _lapTotal(k), Date.now(), k.category || null, isPitLap, _lapSectors(k, Math.round(t * 1000)));
             }
           }
           k._lapInvalid = false;
@@ -835,7 +839,7 @@
                 if (k.lapHistory.length > 1500) { k.lapHistory.shift(); k._lapDropped = (k._lapDropped || 0) + 1; }
                 if (!k.bestLap || t < k.bestLap) k.bestLap = t;
                 if (callbacks.onLap && k.dorsal)
-                  callbacks.onLap(k.dorsal, k._pilotName || k.name, k._pilotName ? (k.teamName || null) : null, ms, _lapTotal(k), Date.now(), k.category || null, isPitLap);
+                  callbacks.onLap(k.dorsal, k._pilotName || k.name, k._pilotName ? (k.teamName || null) : null, ms, _lapTotal(k), Date.now(), k.category || null, isPitLap, _lapSectors(k, ms));
               }
               // Anti-dedup solo cuando |*| empujó: si llp llega después refina esa entrada
               // Con colMap.llp, |*| no empuja → llp siempre crea entrada nueva (no hay nada que refinar)
@@ -997,6 +1001,16 @@
     // vueltas): contar con ella paraba el nº de vuelta, `tours` y el contador con
     // el que el panel fusiona el historial, que dejaba de recibir vueltas nuevas.
     function _lapTotal(k) { return (k._lapDropped || 0) + (k.lapHistory || []).length; }
+    // Sectores de la vuelta que se acaba de cerrar, en ms, o null. Apex manda el
+    // S3 en el mismo paquete que la vuelta y justo antes, así que al cerrarla los
+    // tres son de esa vuelta; aun así solo se dan si suman el tiempo de vuelta
+    // (±50 ms): un sector que no llegó o uno de la vuelta anterior no cuadra.
+    function _lapSectors(k, lapMs) {
+      const s = [k.s1, k.s2, k.s3].map(x => (x > 0 ? Math.round(x * 1000) : null));
+      if (s.some(x => x == null) || !(lapMs > 0)) return null;
+      if (Math.abs(s[0] + s[1] + s[2] - lapMs) > 50) return null;
+      return { s1: s[0], s2: s[1], s3: s[2] };
+    }
 
     function getState() {
       const now = Date.now();
@@ -1170,7 +1184,7 @@
             k.lastLap = t; k._lastLapAt = _now(); k.lapHistory.push(t); _pushRecent(t);
             if (!k.bestLap || t < k.bestLap) k.bestLap = t;
             if (callbacks.onLap)
-              callbacks.onLap(k.dorsal, k._pilotName || k.name, k._pilotName ? (k.teamName || null) : null, Math.round(t * 1000), _lapTotal(k), Date.now(), k.category || null, false);
+              callbacks.onLap(k.dorsal, k._pilotName || k.name, k._pilotName ? (k.teamName || null) : null, Math.round(t * 1000), _lapTotal(k), Date.now(), k.category || null, false, null);
           }
           if (kg.bestLap && (!k.bestLap || (_resend && kg.bestLap < k.bestLap)) && !isGlitchLap(k.lapHistory, kg.bestLap, _fieldMedian())) k.bestLap = kg.bestLap;
           if (kg.lastLap && !k.lastLap)        k.lastLap      = kg.lastLap;

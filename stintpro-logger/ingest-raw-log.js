@@ -110,12 +110,12 @@ function replayLog(file) {
     now: () => frameTs,
     // El `timestamp` que llega en el argumento es el Date.now() del replay: se ignora
     // a propósito y se sustituye por el del frame en curso.
-    onLap: (dorsal, name, teamName, lapMs, lapNumber, _ts, category, isPitLap) => {
+    onLap: (dorsal, name, teamName, lapMs, lapNumber, _ts, category, isPitLap, sectors) => {
       if (title === null) {
         const st = parser.getState();
         title = [st.title1, st.title2].filter(Boolean).join(' · ') || null;
       }
-      laps.push({ dorsal, name, teamName, lapMs, lapNumber, ts: frameTs, category, isPitLap });
+      laps.push({ dorsal, name, teamName, lapMs, lapNumber, ts: frameTs, category, isPitLap, sectors });
     },
     // 5º argumento: duración oficial de la parada (crono otr) en los 'out'
     onPit: (dorsal, eventType, standsCount, _ts, pitDur) => {
@@ -194,7 +194,7 @@ function ingestRawLog(file, opts = {}) {
   const sessionId = db.createSession(slug, circuitName, title);
   setSessionTimes(sessionId, startedAt, endedAt);
   for (const l of laps) {
-    db.insertLap(sessionId, l.dorsal, l.name, l.teamName, l.lapMs, l.lapNumber, l.ts, l.category, l.isPitLap);
+    db.insertLap(sessionId, l.dorsal, l.name, l.teamName, l.lapMs, l.lapNumber, l.ts, l.category, l.isPitLap, l.sectors || null);
   }
   for (const p of pits) {
     db.insertPitEvent(sessionId, p.dorsal, p.eventType, p.standsCount, p.ts,

@@ -189,7 +189,7 @@ Descifrado al pasar el detector de novedades (2026-07-20). Se documenta para no 
 | `rku` + `rkb`/`rkw`/`rke` | Variación de posiciones vs. parrilla: `rkb`=N ganadas, `rkw`=N perdidas, `rke`=sin cambio | Solo formato competición; ningún circuito de resistencia lo emite |
 | `nat` | Nacionalidad (bandera) | NO siempre vacía (Cronosystem/24H KIP la manda: FRA/POR/ESP…); se mapea en `colMap.nat` pero ningún consumidor la usa aún |
 | Tablas `br*` / `cr*` (`gridb`/`gridc`) | Mejores por sector / clasificación acumulada del campeonato | Formato competición, no resistencia |
-| `s1` / `s2` / `s3` | Tiempos por sector | **Sí se parsean** y viajan en el snapshot, pero ningún consumidor los usa. Decisión: no se muestran en la app |
+| `s1` / `s2` / `s3` | Tiempos por sector | **Se GUARDAN desde 2026-12-07** (`laps.s1_ms/s2_ms/s3_ms`, también desde request.php en el relleno de huecos): `onLap` los pasa como 9º argumento, solo si los tres suman la vuelta ±50 ms (Apex vacía S2/S3 al empezar la vuelta siguiente; el parser también los borra). La app no los muestra; se acumulan para medir si separan kart de piloto. En la HEAT 3A de Sevilla, 167/171 vueltas con sectores; las 4 sin ellos eran vueltas duplicadas o sin S1/S2 |
 | `css\|<clase>\|<reglas>` | Apex define clases CSS al vuelo y las manda como "token" de la celda (a veces con espacio delante) | Es estilo, no protocolo |
 
 Todo ello está catalogado en `stintpro-logger/tools/novelty-baseline.json` para que el detector no lo vuelva a reportar.

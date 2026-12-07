@@ -20,14 +20,20 @@ const num = (s) => {
   return d ? parseInt(d, 10) : null;
 };
 
-// Vueltas de un kart: Map número → { ms }. La vuelta 1 llega vacía y las marcas
-// de mejor tiempo ('g', 'p'…) van pegadas al número.
+// Vueltas de un kart: Map número → { ms, sectors }. Formato `s1|s2|s3|vuelta`
+// en ms; la vuelta 1 llega vacía y las marcas de mejor tiempo ('g', 'p'…) van
+// pegadas al número. sectors = { s1, s2, s3 } solo si los tres llegan y suman la
+// vuelta (±50 ms, la misma regla que en vivo); si no, null.
 function parseLaps(text, id) {
   const out = new Map();
   const re = new RegExp(`^D${id}\\.L(\\d+)#([^\\n]*)$`, 'gm');
   for (const m of String(text || '').matchAll(re)) {
-    const ms = num(m[2].split('|')[3]);
-    if (ms) out.set(parseInt(m[1], 10), { ms });
+    const f = m[2].split('|');
+    const ms = num(f[3]);
+    if (!ms) continue;
+    const [s1, s2, s3] = [num(f[0]), num(f[1]), num(f[2])];
+    const sectors = (s1 && s2 && s3 && Math.abs(s1 + s2 + s3 - ms) <= 50) ? { s1, s2, s3 } : null;
+    out.set(parseInt(m[1], 10), { ms, sectors });
   }
   return out;
 }
@@ -82,7 +88,7 @@ function planLaps({ apexLaps, apexPits = [], dbLaps, window }) {
       if (!lap) return null;              // falta una vuelta en Apex: no se puede situar
       ts += lap.ms;
       if (lap.ms >= MIN_LAP_MS && lap.ms < MAX_LAP_MS)
-        out.push({ lapNumber: n, ms: lap.ms, timestamp: ts, isPitLap: pitLaps.has(n - 1) });
+        out.push({ lapNumber: n, ms: lap.ms, timestamp: ts, isPitLap: pitLaps.has(n - 1), sectors: lap.sectors || null });
     }
     return { laps: out, endTs: ts };
   };

@@ -621,7 +621,7 @@ class CircuitMonitor {
     this._rawLogPath = null;
   }
 
-  _onLap(dorsal, name, teamName, lapMs, lapNumber, timestamp, category, isPitLap) {
+  _onLap(dorsal, name, teamName, lapMs, lapNumber, timestamp, category, isPitLap, sectors) {
     this._lastLapAt = Date.now();
     this._staleReconnects = 0;
     // Raw log por sesión: la 1ª vuelta real confirma actividad → abre el .ndjson
@@ -658,7 +658,7 @@ class CircuitMonitor {
     }
     this._lapCount++;
     const cleanName = (name || '').replace(/\s*\[\d+:\d+\]\s*$/, '').trim();
-    db.insertLap(this.sessionId, dorsal, cleanName, teamName || null, lapMs, lapNumber, timestamp, category || null, !!isPitLap);
+    db.insertLap(this.sessionId, dorsal, cleanName, teamName || null, lapMs, lapNumber, timestamp, category || null, !!isPitLap, sectors || null);
     this._trackStintLap(dorsal, lapMs, category, isPitLap);
   }
 
@@ -927,7 +927,7 @@ class CircuitMonitor {
       const ref = mine[mine.length - 1];
       const category = (equipos.find(e => String(e.dorsal) === a.dorsal) || {}).category || null;
       for (const l of GapFill.planLaps({ apexLaps: a.laps, apexPits: a.pits, dbLaps: mine, window })) {
-        db.insertLap(sid, a.dorsal, ref ? ref.name : null, ref ? ref.team_name : null, l.ms, l.lapNumber, l.timestamp, category, l.isPitLap);
+        db.insertLap(sid, a.dorsal, ref ? ref.name : null, ref ? ref.team_name : null, l.ms, l.lapNumber, l.timestamp, category, l.isPitLap, l.sectors || null);
         laps++;
       }
       const myPits = dbPits.filter(e => String(e.dorsal) === a.dorsal);

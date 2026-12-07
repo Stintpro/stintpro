@@ -60,6 +60,14 @@ function _migrate() {
       db.exec('ALTER TABLE laps ADD COLUMN is_pit_lap INTEGER DEFAULT 0');
       console.log('[DB] Columna is_pit_lap añadida a laps');
     }
+    // Sectores S1-S3 de la vuelta en ms (2026-12-07). NULL si el circuito no
+    // los manda o no cuadran con el tiempo de vuelta.
+    for (const c of ['s1_ms', 's2_ms', 's3_ms']) {
+      if (lapNames.length && !lapNames.includes(c)) {
+        db.exec(`ALTER TABLE laps ADD COLUMN ${c} INTEGER`);
+        console.log(`[DB] Columna ${c} añadida a laps`);
+      }
+    }
   } catch(e) {
     console.warn('[DB] Aviso migración laps:', e.message);
   }
@@ -110,6 +118,9 @@ async function init() {
       lap_number   INTEGER,
       timestamp    INTEGER,
       is_pit_lap   INTEGER DEFAULT 0,
+      s1_ms        INTEGER,
+      s2_ms        INTEGER,
+      s3_ms        INTEGER,
       FOREIGN KEY (session_id) REFERENCES sessions(id)
     );
     CREATE TABLE IF NOT EXISTS pit_events (
@@ -209,11 +220,14 @@ function deleteSession(sessionId) {
 
 // ── Laps ──────────────────────────────────────────────────────────────────
 
-function insertLap(sessionId, dorsal, name, teamName, lapTimeMs, lapNumber, timestamp, category, isPitLap) {
+// sectors: { s1, s2, s3 } en ms (opcional; null si no hay).
+function insertLap(sessionId, dorsal, name, teamName, lapTimeMs, lapNumber, timestamp, category, isPitLap, sectors) {
+  const sec = sectors || {};
   db.prepare(
-    'INSERT INTO laps (session_id,dorsal,name,team_name,category,lap_time_ms,lap_number,timestamp,is_pit_lap) VALUES (?,?,?,?,?,?,?,?,?)'
+    'INSERT INTO laps (session_id,dorsal,name,team_name,category,lap_time_ms,lap_number,timestamp,is_pit_lap,s1_ms,s2_ms,s3_ms) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)'
   ).run(sessionId, dorsal ?? null, _normalizeName(name), teamName ? _normalizeName(teamName) : null,
-        category || null, lapTimeMs ?? null, lapNumber ?? null, timestamp || Date.now(), isPitLap ? 1 : 0);
+        category || null, lapTimeMs ?? null, lapNumber ?? null, timestamp || Date.now(), isPitLap ? 1 : 0,
+        sec.s1 ?? null, sec.s2 ?? null, sec.s3 ?? null);
 }
 
 // Tanda grabada sin parrilla: sus vueltas llevan el rowId de Apex como dorsal y
@@ -228,7 +242,7 @@ function repairLapIdentity(sessionId, fromDorsal, toDorsal, name) {
 
 function getLapsBySession(sessionId) {
   return db.prepare(
-    'SELECT dorsal,name,team_name,lap_time_ms,lap_number,timestamp FROM laps WHERE session_id=? ORDER BY timestamp ASC'
+    'SELECT dorsal,name,team_name,lap_time_ms,lap_number,timestamp,s1_ms,s2_ms,s3_ms FROM laps WHERE session_id=? ORDER BY timestamp ASC'
   ).all(sessionId);
 }
 
