@@ -51,15 +51,15 @@ group('Precondiciones — devuelve null sin datos suficientes', () => {
     assert.equal(_enAutoKartQuality({ dorsal: '1', name: 'X', lapHistory: null, pitState: null }, 65), null);
   });
 
-  test('menos de 3 vueltas → null', () => {
+  test('menos de 5 vueltas → null (no opina hasta 5 limpias)', () => {
     reset();
-    assert.equal(_enAutoKartQuality(kart('1', [65, 65]), 65), null);
+    assert.equal(_enAutoKartQuality(kart('1', [65, 65, 65, 65]), 65), null);
   });
 
-  test('exactamente 3 vueltas → evalúa (no null por falta de datos)', () => {
+  test('exactamente 5 vueltas → evalúa (no null por falta de datos)', () => {
     reset();
-    const result = _enAutoKartQuality(kart('1', [65, 65, 65]), 65);
-    assert.ok(result !== null, 'debería evaluar con 3 vueltas');
+    const result = _enAutoKartQuality(kart('1', [65, 65, 65, 65, 65]), 65);
+    assert.ok(result !== null, 'debería evaluar con 5 vueltas');
   });
 });
 
@@ -162,10 +162,10 @@ group('B1 — gate de vuelta nueva (histéresis por vueltas, no por render)', ()
   const G = 63.8, B = 66.2;   // con norma del equipo en 0 (±0,2); las malas degradan (> mejor + 2 s)
   test('llamar 20 veces sin vueltas nuevas NO degrada el kart bueno', () => {
     reset(); withNorm('1');
-    const e = kart('1', [G, G, G, G, G]);
+    const e = kart('1', [G, G, G, G, G, G]);
     assert.equal(_enAutoKartQuality(e, 65), 'good');
     // La ventana pasa a peor pero SIN vueltas nuevas (misma longitud)
-    e.lapHistory = [G, G, G, G, B];
+    e.lapHistory = [G, G, G, G, G, B];
     let result;
     for (let i = 0; i < 20; i++) result = _enAutoKartQuality(e, 65);
     assert.equal(result, 'good'); // gate: mismo length → badCount NO avanza
@@ -196,9 +196,9 @@ group('B1 — gate de vuelta nueva (histéresis por vueltas, no por render)', ()
   test('reescritura externa de stintStartIdx invalida el caché sin vuelta nueva', () => {
     reset(); withNorm('1');
     // Kart viejo muy lento + kart nuevo rápido en el mismo historial
-    const e = kart('1', [69, 69, 69, 69, 69, 63.5, 63.5, 63.5]);
+    const e = kart('1', [69, 69, 69, 69, 69, 69, 69, 63.5, 63.5, 63.5, 63.5, 63.5]);
     const mixed = _enAutoKartQuality(e, 65);
-    EnSession.kartAutoState['1'].stintStartIdx = 5;   // reconexión: reindexado sin vuelta nueva
+    EnSession.kartAutoState['1'].stintStartIdx = 7;   // reconexión: reindexado sin vuelta nueva
     assert.equal(_enAutoKartQuality(e, 65), 'good');
     assert.notEqual(mixed, 'good');
   });
@@ -266,8 +266,8 @@ group('Pit OUT — reset total solo en la transición', () => {
     reset();
     const e = kart('1', [63.5, 63.5, 63.5, 63.5, 63.5], 'out');
     _enAutoKartQuality(e, 65); // primera llamada: reset + stintStartIdx=5
-    // Añadimos 3 vueltas nuevas del kart nuevo
-    e.lapHistory = [63.5, 63.5, 63.5, 63.5, 63.5, 63.5, 63.5, 63.5];
+    // Añadimos 5 vueltas nuevas del kart nuevo
+    e.lapHistory = [63.5, 63.5, 63.5, 63.5, 63.5, 63.5, 63.5, 63.5, 63.5, 63.5];
     const result = _enAutoKartQuality(e, 65); // no debe resetear stintStartIdx
     assert.ok(result !== null, 'debería evaluar las vueltas nuevas del kart');
   });
@@ -322,8 +322,8 @@ group('_enEffectiveQuality — override manual prevalece sobre auto', () => {
     // Pit out: kart NUEVO. El tracking debe correr aunque el display sea manual.
     e.pitState = 'out';
     _enEffectiveQuality('1', e, 65); // stintStartIdx debe saltar al final (5)
-    // Llegan 4 vueltas rápidas del kart nuevo mientras sigue el override
-    e.lapHistory = [66.5, 66.5, 66.5, 66.5, 66.5, 63.5, 63.5, 63.5, 63.5];
+    // Llegan 5 vueltas rápidas del kart nuevo mientras sigue el override
+    e.lapHistory = [66.5, 66.5, 66.5, 66.5, 66.5, 63.5, 63.5, 63.5, 63.5, 63.5];
     e.pitState = 'sr';
     _enEffectiveQuality('1', e, 65);
     // El usuario vuelve a 'auto': debe evaluar SOLO las vueltas del kart nuevo
@@ -428,8 +428,8 @@ group('Historial lleno (tope de 1500 vueltas) — APP-11', () => {
     const k = { dorsal: '9', name: 'X', pitState: 'out', lapHistory: Array(CAP).fill(70), lastLapAt: t };
     _enAutoKartQuality(k, 65);          // pit out con el historial ya lleno
     k.pitState = null;
-    for (let i = 0; i < 3; i++) { lap(k, t += 65000, 65.0); _enAutoKartQuality(k, 65); }
-    assert.equal(_enAutoKartQuality(k, 65), 'neutral', 'las 3 vueltas del kart nuevo cuentan');
+    for (let i = 0; i < 5; i++) { lap(k, t += 65000, 65.0); _enAutoKartQuality(k, 65); }
+    assert.equal(_enAutoKartQuality(k, 65), 'neutral', 'las 5 vueltas del kart nuevo cuentan');
     for (let i = 0; i < 5; i++) { lap(k, t += 63000, 63.0); _enAutoKartQuality(k, 65); }
     assert.equal(_enAutoKartQuality(k, 65), 'good', 'las vueltas siguientes siguen evaluándose');
   });
@@ -496,8 +496,8 @@ function runStint(k, laps, avg) {
 group('Calentamiento tras la parada', () => {
   test('sin corregir saldría bad; corregido el calentamiento → neutral', () => {
     reset();
-    // +0,9 s y la curva encima: media sin corregir +1,13 (> 1,0) → antes bad
-    const laps = stintLaps(3, 65, 0.9);
+    // +0,9 s y la curva encima: media sin corregir +1,06 (> 1,0) → antes bad
+    const laps = stintLaps(5, 65, 0.9);
     assert.equal(_enAutoKartQuality(kart('1', laps), 65), 'neutral');
   });
 });

@@ -234,7 +234,7 @@ test('sin el dato de la vuelta de cada parada (logger antiguo) queda "sin info",
 
 test('la calidad del kart actual del rival no hereda una siembra del historial entero', () => {
   // Dejó un kart rápido y lleva uno neutro: su kart actual NO debe salir bueno.
-  const D = lateJoin({ withLapIdx: true, leftLaps: 63.0, nowLaps: 66.0, stintLapCount: 3 });
+  const D = lateJoin({ withLapIdx: true, leftLaps: 63.0, nowLaps: 66.0, stintLapCount: 5 });
   const e5 = JSON.stringify(D.run('EnSession.data.equipos').find((e) => e.dorsal === '5'));
   strictEqual(D.run(`_enEffectiveQuality("5", ${e5}, _enTrackAvgLive(EnSession.data.equipos))`), 'neutral');
 });

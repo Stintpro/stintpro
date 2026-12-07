@@ -516,7 +516,7 @@ function _enStintBestOf(e){
 }
 
 function _enQualityOfLaps(e, laps, trackAvg){
-  if(!laps||laps.length<3)return null;
+  if(!laps||laps.length<_EN_MIN_CLEAN)return null;
   const key='__tramo_'+(e&&e.dorsal);
   try{ return _enAutoKartQuality({dorsal:key, name:e&&e.name, lapHistory:laps, pitState:null}, trackAvg); }
   finally{ delete EnSession.kartAutoState[key]; }
@@ -537,6 +537,12 @@ const _EN_NORM_THR=0.2;
 // alguno más»); el malo sigue en 0,2 s.
 const _EN_GOOD_THR=0.15;
 const _EN_TRACK_THR=1.0;      // sin norma: Δ frente a la pista, solo casos claros
+// Vueltas limpias del stint antes de opinar (2026-12-07; antes 3). Banco
+// tools/_replays/detector-banco.js, 6 carreras: con 3 vueltas el detector daba
+// 2,7 malos por cada bueno y los malos acertaban el 48 % (azar 33 %); a 5
+// vueltas, y midiendo el stint igual que la norma, aciertan el 55 % con un 27 %
+// menos de falsas alarmas; los buenos siguen en el 67 %.
+const _EN_MIN_CLEAN=5;
 
 // Prueba neutral (2026-11-10, 10 carreras con nombre de piloto: mismo piloto con
 // karts distintos): comparar a cada piloto con SUS stints anteriores acierta el
@@ -573,7 +579,10 @@ function _enQualityCalc(e, state, clean, trackAvg){
   // Δ del stint para la norma: sin las 2 primeras vueltas, si hay de sobra
   const dNorm=_enMedianOf(corr.length>4?corr.slice(2):corr)-trackAvg;
 
-  const own=med=>_enMedianOf(corr)-trackAvg-med;
+  // El stint actual se mide IGUAL que la norma (sin las 2 primeras vueltas): con
+  // todas, el calentamiento que la tabla no corrige del todo hacía ver el kart
+  // ~0,26 s más lento que su norma de media y sobraban «malos» (banco 2026-12-07).
+  const own=med=>dNorm-med;
   const dn=state?.drvNorms?.[state?.curDrv]||[];
   const multiDrv=state?.drvSeen&&Object.keys(state.drvSeen).length>=2;
   if(multiDrv&&dn.length>=1){
@@ -615,7 +624,7 @@ function _enAutoKartQuality(e, trackAvg){
   const startIdx=Math.min(state.stintStartIdx||0, e.lapHistory.length);
   const stintLaps=_enTrafficFilter(e.dorsal, e.lapHistory.slice(startIdx));
   const clean=_enCleanLaps(stintLaps);
-  if(clean.length<3)return null;
+  if(clean.length<_EN_MIN_CLEAN)return null;
 
   // Gate B1: la histéresis (badCount) y el cálculo avanzan SOLO cuando entra
   // una vuelta nueva. La función se llama 6-8 veces por render (grid +
@@ -750,7 +759,7 @@ function _enQualityTooltip(dorsal, e, trackAvg){
   const cleanStint=_enCleanLaps(stintLaps);
   const n=cleanStint.length;
 
-  if(n<3)return `SIN DATOS\nLleva ${n} vuelta${n===1?'':'s'} con este kart; necesita 3 para opinar.`;
+  if(n<_EN_MIN_CLEAN)return `SIN DATOS\nLleva ${n} vuelta${n===1?'':'s'} con este kart; necesita ${_EN_MIN_CLEAN} para opinar.`;
   if(!trackAvg)return 'SIN DATOS\nAún no hay media de pista con la que comparar.';
 
   const effective=_enEffectiveQuality(dorsal, e, trackAvg);
