@@ -960,7 +960,7 @@ window.showEnduranceDashboard=function(cfg){
             // Reproducir eventos de pit en orden cronológico
             data.pitEvents.forEach(ev=>{
               if(!EnBox.swapped)EnBox.swapped={};
-              // Parada = intercambio en el pit in (la reserva no crece). Ver boxOnPitEvent.
+              // Parada = intercambio en el pit in (la reserva no crece). Ver gridOnPitEvent.
               // En el historial no hay estado "en pista": un si de la misma dorsal más de
               // 30s después del anterior es otra parada (el so de la previa no se grabó).
               if(ev.event==='in'){
@@ -1060,7 +1060,7 @@ window.showEnduranceDashboard=function(cfg){
           // Parada = INTERCAMBIO, hecho en el pit in: el equipo se lleva un kart de la
           // zona accesible y deja el suyo al final → la reserva mantiene su tamaño
           // (una ola de 15 paradas ya no la dispara). El so solo intercambia si no se
-          // vio el si de esa parada. Ver EnBoxModel.boxOnPitEvent.
+          // vio el si de esa parada. Ver EnBoxModel.gridOnPitEvent.
           if(!EnBox.swapped)EnBox.swapped={}; // defensivo: en-state.js cacheado de una versión previa
           if(!EnBox.pending)EnBox.pending={};
           const boxEv=(e.pitState==='in'&&prev!=='in')?'in':(e.pitState==='out'&&prev!=='out')?'out'
