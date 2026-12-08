@@ -135,23 +135,10 @@ function _enCheckAlerts(eq, trackAvg){
     }
   }
 
-  // 4) Ventana buena de parada: cola del box favorable Y ya cumplo mi stint mínimo.
-  if(!onCooldown('window')){
-    const myK=eq.find(e=>e.dorsal===myDorsal);
-    if(myK&&!myK.pit&&EnSession.stintStart&&!EnSession.stintFrozen){
-      const myElapsed=now-EnSession.stintStart;
-      const myCanPit=stintMinMs<=0||myElapsed>=stintMinMs;
-      // Misma métrica que la pestaña Estrategia: probabilidad de que te toque un
-      // kart bueno según el tipo de box (en línea solo cuenta el primero).
-      const queue=EnBox.queue||[];
-      const acc=_enBoxAccess();
-      const goodInQueue=Math.round(acc.good);
-      if(myCanPit&&acc.prob!==null&&acc.prob>=60&&acc.knownShare>=0.5){
-        _enFireAlert('window', { goodInQueue, totalInQueue:queue.length, accessProbPct:acc.prob });
-        return;
-      }
-    }
-  }
+  // (Hubo una 4ª alerta, «ventana buena de parada», que saltaba con la
+  // probabilidad de kart bueno en el box ≥ 60 %. Quitada el 2026-12-08: con 4
+  // carreras reales esa probabilidad acierta como el azar (r ≤ 0,14) — qué kart
+  // te toca es un sorteo — y ya se había quitado de la recomendación táctica.)
 }
 
 // ── Dispara la llamada a la IA para un evento ya detectado localmente ────

@@ -96,8 +96,10 @@ function _enBuildAiSnapshot(){
       }));
   }
 
+  // Karts en boxes: solo el recuento, como dato. NO la probabilidad de que te
+  // toque uno bueno: con 4 carreras reales acierta como el azar (qué kart te
+  // toca es un sorteo) y la IA la citaba como si valiera algo (2026-12-08).
   const goodInQueue=Math.round(EnBox.queue.filter(k=>k.quality==='good').reduce((a,k)=>a+EnBoxModel.weight(k),0));
-  const boxAcc=_enBoxAccess();
   const pilotName=cfg.pilotos?.[EnSession.currentPilot]?.name||null;
 
   return {
@@ -112,7 +114,7 @@ function _enBuildAiSnapshot(){
       currentPilot:   pilotName,
     },
     boxQueue:{ totalInQueue: Math.round(EnBox.queue.reduce((a,k)=>a+EnBoxModel.weight(k),0)), goodInQueue,
-      boxType: EnBox.config.type||'line', accessProbPct: boxAcc.prob },
+      boxType: EnBox.config.type||'line' },
     rivals,
   };
 }

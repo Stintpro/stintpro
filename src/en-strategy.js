@@ -274,7 +274,6 @@ function _enBoxNew(time){
   return EnBoxModel.gridCreate(EnBox.config.type||'line', EnBox.config.positions||4, EnBox.config.columns||2, null, time);
 }
 function _enBoxGrid(){ if(!EnBox.grid)_enBoxSet(_enBoxNew(Date.now())); return EnBox.grid; }
-function _enBoxAccess(){ return EnBoxModel.gridAccess(_enBoxGrid()); }
 // Cambio de tipo/karts/columnas: se rehace el box con las mismas paradas.
 function _enBoxRetopo(){
   if(!EnBox.grid)return;
