@@ -703,7 +703,7 @@ function _enOnNewSession(){
   Object.assign(EnSession.data,{_stintStartTours:null,_myWasIn:false,_myWasOut:false,_lastMyLap:null,_prevPitState:{}});
   EnSession.rivalPitOut={}; EnSession.pitCounts={}; EnSession.pitCosts={};
   EnSession.linePasses={}; EnSession.pitOutPending={}; EnSession.pitInLastPass={};
-  EnSession.kartAutoState={};
+  EnSession.kartAutoState={}; EnSession.kqShadow=null;
   EnSession._liveSince=Date.now(); EnSession._qualityHistSid=null; EnSession._sessData=null;
   EnSession.raceStart=null; EnSession.flag=null; EnSession.raceStopped=false; EnSession.raceEvents=[];
   EnSession._toursCompleto=false; EnSession._toursSuelo=undefined;
@@ -1150,6 +1150,10 @@ window.showEnduranceDashboard=function(cfg){
           EnBoxModel.trackRivalPitOut(EnSession.rivalPitOut, e, now);
         });
 
+        // Calidad del logger EN SOMBRA (fase 3): se compara con la del panel y las
+        // diferencias van a la caja negra; el panel sigue enseñando la suya.
+        _enKqShadowCheck(EnSession.data.equipos, trackAvgNow, cfg, now);
+
         // Detectar pit IN → guardar stint actual
         const myD=cfg.myDorsal;
         const myK=EnSession.data.equipos.find(e=>e.dorsal===myD);
@@ -1283,7 +1287,7 @@ window._enGoBack=function(){
   EnUi.tab='grid';
   EnSession.currentPilot=0;
   EnSession.stintHistory=[];
-  EnSession.kartAutoState={};
+  EnSession.kartAutoState={}; EnSession.kqShadow=null;
   EnSession._liveSince=null; EnSession._qualityHistSid=null; EnSession._sessData=null;
   EnUi.kartQuality={};
   EnUi.pinned=null;
@@ -1397,6 +1401,31 @@ async function _enLoggerSessionData(maxAgeMs){
 }
 
 // ── Normas de calidad desde el historial del logger ─────────────────────────
+// Calidad del logger en sombra (en-kq-shadow.js): compara el `kq` que manda el
+// logger con el color automático del panel, kart a kart. No se comparan mi kart
+// (el panel usa el piloto elegido en la barra) ni nada mientras haya exclusiones
+// en la media de pista (el logger no las conoce). Resumen en la consola:
+// EnSession.kqShadow.stats(). Nunca rompe el tick.
+function _enKqShadowCheck(equipos, trackAvg, cfg, now){
+  try{
+    if(!window.EnKqShadow||!trackAvg)return;
+    const sh=EnSession.kqShadow||(EnSession.kqShadow=EnKqShadow.createShadow());
+    const hayExcl=Object.values(EnUi.excludedFromAvg||{}).some(Boolean)||Object.values(EnUi.excludedCategories||{}).some(Boolean);
+    const myD=cfg&&cfg.myDorsal!=null?String(cfg.myDorsal).trim():null;
+    sh.check(equipos,{
+      now,
+      skip:e=>hayExcl||String(e.dorsal).trim()===myD,
+      local:e=>{
+        const q=_enAutoKartQuality(e, trackAvg);
+        if(q==null)return null;
+        const c=EnSession.kartAutoState[e.dorsal]?.lastCalc;
+        return {q, lean:q==='neutral'&&e.pitState!=='in'&&_KQ.isLean(c), own:c?(c.own??c.delta):null, mode:c?.mode, n:c?.n};
+      },
+      log:(tipo,datos)=>window.Blackbox?.event('kq', tipo, datos),
+    });
+  }catch(err){ window.Blackbox?.event('kq','error',{msg:String(err&&err.message||err).slice(0,200)}); }
+}
+
 // Una vez por sesión del logger: con sus vueltas (con piloto) y paradas se
 // reconstruyen las normas de equipo/piloto de los stints cerrados ANTES de
 // conectar (los posteriores ya los apunta _enTrackKartStint en vivo). Fallo de
